@@ -1,11 +1,14 @@
 /**
- * run_maddie_verification.js — End-to-End Use Case Runner
+ * run_verification.js — End-to-End Use Case Runner
  * ==========================================================
  * Implements Part A (Business Objective) & Part B (Use Cases UC01-UC16)
  * for patient Maddie Johnson across "Patient Information" and
  * "Ordering Physician Information" sections based on the 30 Nov specification.
  *
- * Usage: npm start
+ * Usage:
+ *   npm start                                    (defaults to maddie_johnson_reference.json)
+ *   node scripts/run_verification.js <name> (e.g., john_doe, john_doe_reference.json, or "John Doe")
+ *   PATIENT_REF=<name> npm start
  */
 
 const { chromium } = require('playwright');
@@ -20,10 +23,34 @@ const DigitizedFormPage = require('../pages/DigitizedFormPage');
 
 require('dotenv').config();
 
-const activeRefFileName = 'maddie_johnson_reference.json';
-const refFile = path.resolve(__dirname, `../data/${activeRefFileName}`);
+function resolveReferenceFiles(input) {
+  const dataDir = path.resolve(__dirname, '../data');
+  const raw = (input || 'maddie_johnson_reference.json').trim();
+  const normalized = raw.toLowerCase().replace(/\s+/g, '_');
+
+  const candidates = raw.endsWith('.json')
+    ? [raw, normalized]
+    : [`${normalized}_reference.json`, `${normalized}.json`];
+
+  const matchedFile = candidates.find(name => fs.existsSync(path.join(dataDir, name)));
+  if (!matchedFile) {
+    throw new Error(
+      `Reference file not found in ${dataDir}. Tried: ${candidates.join(', ')}`
+    );
+  }
+
+  const baseName = matchedFile.replace(/(_reference)?\.json$/i, '');
+  return {
+    activeRefFileName: matchedFile,
+    refFile: path.join(dataDir, matchedFile),
+    auditReportFile: path.join(dataDir, `${baseName}_audit_report.json`),
+  };
+}
+
+const { activeRefFileName, refFile, auditReportFile } = resolveReferenceFiles(
+  process.argv[2] || process.env.PATIENT_REF
+);
 const authFile = path.resolve(__dirname, '../auth.json');
-const auditReportFile = path.resolve(__dirname, '../data/maddie_johnson_audit_report.json');
 
 (async () => {
   // Load Reference Dataset

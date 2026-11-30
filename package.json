@@ -2,9 +2,9 @@
   "name": "onymos-automation",
   "version": "1.0.0",
   "description": "DocKnow Playwright Automation Framework",
-  "main": "scripts/run_maddie_verification.js",
+  "main": "scripts/run_verification.js",
   "scripts": {
-    "start": "node scripts/run_maddie_verification.js",
+    "start": "node scripts/run_verification.js",
     "test": "cucumber-js",
     "test:maddie": "cucumber-js features/docknow_maddie_johnson.feature",
     "report": "start cucumber-report.html"
