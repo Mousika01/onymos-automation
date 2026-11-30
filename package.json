@@ -7,6 +7,7 @@
     "start": "node scripts/run_verification.js",
     "test": "cucumber-js",
     "test:maddie": "cucumber-js features/docknow_maddie_johnson.feature",
+    "test:casey": "cucumber-js features/docknow_casey_fossum.feature",
     "report": "start cucumber-report.html"
   },
   "keywords": [

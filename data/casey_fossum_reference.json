@@ -1,0 +1,500 @@
+{
+  "patient": "Casey Fossum",
+  "document": "Casey Fossum - 05.06.1976",
+  "folder": "North Valley Medical Center",
+  "application": {
+    "url": "https://demo-docknow.onymos.net/"
+  },
+  "sections": [
+    {
+      "id": "section-patient-information",
+      "name": "Patient Information"
+    },
+    {
+      "id": "section-ordering-physician",
+      "name": "Ordering Physician Information"
+    },
+    {
+      "id": "section-primary-insurance",
+      "name": "Primary Insurance Information"
+    },
+    {
+      "id": "section-secondary-insurance",
+      "name": "Secondary Insurance Information"
+    },
+    {
+      "id": "section-bill-to-patient",
+      "name": "Bill to Patient"
+    }
+  ],
+  "preAnalysis": {
+    "description": "Validates initial form state before clicking the Magic Wand / Magic Pen icon for Casey Fossum.",
+    "fields": [
+      {
+        "id": "specimenCollectionDateMmddyyyy",
+        "label": "Specimen Collection Date",
+        "section": "Patient Information",
+        "selector": "#specimenCollectionDateMmddyyyy, [name='specimenCollectionDateMmddyyyy']",
+        "expected": "05/06/1976",
+        "expectedBlank": false,
+        "expectedValidationError": "Specimen collection date cannot be the same as date of birth (ERR_COLLECTION_EQ_DOB)"
+      },
+      {
+        "id": "firstName",
+        "label": "First Name",
+        "section": "Patient Information",
+        "selector": "#firstName, [name='firstName']",
+        "expected": "Casey",
+        "expectedBlank": false
+      },
+      {
+        "id": "mI",
+        "label": "MI",
+        "section": "Patient Information",
+        "selector": "#mI, [name='mI']",
+        "expected": "L",
+        "expectedBlank": false
+      },
+      {
+        "id": "lastName",
+        "label": "Last Name",
+        "section": "Patient Information",
+        "selector": "#lastName, [name='lastName']",
+        "expected": "Fossum",
+        "expectedBlank": false
+      },
+      {
+        "id": "dateOfBirthMmddyyyy",
+        "label": "Date of Birth",
+        "section": "Patient Information",
+        "selector": "#dateOfBirthMmddyyyy, [name='dateOfBirthMmddyyyy']",
+        "expected": "05/06/1976",
+        "expectedBlank": false,
+        "expectedValidationError": "Date of birth cannot be the same as specimen collection date (ERR_DOB_EQ_COLLECTION)"
+      },
+      {
+        "id": "medicalRecord",
+        "label": "Medical Record #",
+        "section": "Patient Information",
+        "selector": "#medicalRecord, #medicalRecordNumber, [name='medicalRecordNumber']",
+        "expected": "MR-10432",
+        "expectedBlank": false
+      },
+      {
+        "id": "male",
+        "label": "Male",
+        "section": "Patient Information",
+        "selector": "#male, [name='male']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox",
+        "expectedValidationError": "Please select one option"
+      },
+      {
+        "id": "female",
+        "label": "Female",
+        "section": "Patient Information",
+        "selector": "#female, [name='female']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox",
+        "expectedValidationError": "Please select one option"
+      },
+      {
+        "id": "phone",
+        "label": "Phone",
+        "section": "Patient Information",
+        "selector": "#phone, [name='phone']",
+        "expected": "(415) 589-0142",
+        "expectedBlank": false
+      },
+      {
+        "id": "email",
+        "label": "Email",
+        "section": "Patient Information",
+        "selector": "#email, [name='email']",
+        "expected": "casey.fozzy@gmail.com",
+        "expectedBlank": false
+      },
+      {
+        "id": "address",
+        "label": "Address",
+        "section": "Patient Information",
+        "selector": "#address, [name='address']",
+        "expected": "88 Ridgeview Dr",
+        "expectedBlank": false
+      },
+      {
+        "id": "city",
+        "label": "City",
+        "section": "Patient Information",
+        "selector": "#city, [name='city']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "state",
+        "label": "State",
+        "section": "Patient Information",
+        "selector": "#state, [name='state']",
+        "expected": "CA",
+        "expectedBlank": false
+      },
+      {
+        "id": "zipCode",
+        "label": "Zip Code",
+        "section": "Patient Information",
+        "selector": "#zipCode, [name='zipCode']",
+        "expected": "91840",
+        "expectedBlank": false
+      },
+      {
+        "id": "country",
+        "label": "Country",
+        "section": "Patient Information",
+        "selector": "#country, [name='country']",
+        "expected": "US",
+        "expectedBlank": false
+      },
+      {
+        "id": "orderingPhysicianFullLegal",
+        "label": "Ordering Physician",
+        "section": "Ordering Physician Information",
+        "selector": "#orderingPhysicianFullLegal, #orderingPhysician, [name='orderingPhysician']",
+        "expected": "Dr. Robert Kant",
+        "expectedBlank": false
+      },
+      {
+        "id": "institution",
+        "label": "Institution",
+        "section": "Ordering Physician Information",
+        "selector": "#institution, [name='institution']",
+        "expected": "Bayside Oncology Associat",
+        "expectedBlank": false
+      },
+      {
+        "id": "npi",
+        "label": "NPI #",
+        "section": "Ordering Physician Information",
+        "selector": "#npi, #npiNumber, [name='npiNumber']",
+        "expected": "1999999984",
+        "expectedBlank": false
+      },
+      {
+        "id": "account",
+        "label": "Account #",
+        "section": "Ordering Physician Information",
+        "selector": "#account, [name='account']",
+        "expected": "BOA-2217",
+        "expectedBlank": false
+      },
+      {
+        "id": "phone1",
+        "label": "Phone",
+        "section": "Ordering Physician Information",
+        "selector": "#phone1, #physicianPhone, [name='phone1']",
+        "expected": "(415) 587-0220",
+        "expectedBlank": false
+      },
+      {
+        "id": "email1",
+        "label": "Email",
+        "section": "Ordering Physician Information",
+        "selector": "#email1, #physicianEmail, [name='email1']",
+        "expected": "T.Kane@provider.com",
+        "expectedBlank": false
+      },
+      {
+        "id": "institutionAddress",
+        "label": "Institution Address",
+        "section": "Ordering Physician Information",
+        "selector": "#institutionAddress, [name='institutionAddress']",
+        "expected": "320 Marina Blvd",
+        "expectedBlank": false
+      },
+      {
+        "id": "city1",
+        "label": "City",
+        "section": "Ordering Physician Information",
+        "selector": "#city1, #physicianCity, [name='city1']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "state1",
+        "label": "State",
+        "section": "Ordering Physician Information",
+        "selector": "#state1, #physicianState, [name='state1']",
+        "expected": "CA",
+        "expectedBlank": false
+      },
+      {
+        "id": "zipCode1",
+        "label": "Zip Code",
+        "section": "Ordering Physician Information",
+        "selector": "#zipCode1, #physicianZipCode, [name='zipCode1']",
+        "expected": "91241",
+        "expectedBlank": false
+      },
+      {
+        "id": "country1",
+        "label": "Country",
+        "section": "Ordering Physician Information",
+        "selector": "#country1, #physicianCountry, [name='country1']",
+        "expected": "US",
+        "expectedBlank": false
+      },
+      {
+        "id": "billToInsuranceAttachFront",
+        "label": "BILL TO INSURANCE",
+        "section": "Primary Insurance Information",
+        "selector": "#billToInsuranceAttachFront, [name='billToInsuranceAttachFront']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "self",
+        "label": "Self",
+        "section": "Primary Insurance Information",
+        "selector": "[name='self'], #self",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "spouse",
+        "label": "Spouse",
+        "section": "Primary Insurance Information",
+        "selector": "[name='spouse'], #spouse",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "child",
+        "label": "Child",
+        "section": "Primary Insurance Information",
+        "selector": "[name='child'], #child",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "other",
+        "label": "Other",
+        "section": "Primary Insurance Information",
+        "selector": "[name='other'], #other",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "policyHolderFirstName",
+        "label": "Policy Holder's First Name *",
+        "section": "Primary Insurance Information",
+        "selector": "#policyHolderFirstName, [name='policyHolderFirstName']",
+        "expected": "Casey",
+        "expectedBlank": false
+      },
+      {
+        "id": "policyHolderLastName",
+        "label": "Policy Holder's Last Name *",
+        "section": "Primary Insurance Information",
+        "selector": "#policyHolderLastName, [name='policyHolderLastName']",
+        "expected": "Fossum",
+        "expectedBlank": false
+      },
+      {
+        "id": "policyHolderDob",
+        "label": "Date of Birth *",
+        "section": "Primary Insurance Information",
+        "selector": "#policyHolderDob, #dateOfBirthMmddyyyy1, [name='policyHolderDob']",
+        "expected": "05/06/1976",
+        "expectedBlank": false
+      },
+      {
+        "id": "insuranceCompany",
+        "label": "Insurance Company *",
+        "section": "Primary Insurance Information",
+        "selector": "#insuranceCompany, [name='insuranceCompany']",
+        "expected": "Cigna",
+        "expectedBlank": false
+      },
+      {
+        "id": "policyNumber",
+        "label": "Policy # *",
+        "section": "Primary Insurance Information",
+        "selector": "#policyNumber, #policy, [name='policyNumber']",
+        "expected": "5841298",
+        "expectedBlank": false
+      },
+      {
+        "id": "groupId",
+        "label": "Group ID *",
+        "section": "Primary Insurance Information",
+        "selector": "#groupId, [name='groupId']",
+        "expected": "CG-88214",
+        "expectedBlank": false
+      },
+      {
+        "id": "priorAuthorizationCode",
+        "label": "Prior Authorization Code *",
+        "section": "Primary Insurance Information",
+        "selector": "#priorAuthorizationCode, [name='priorAuthorizationCode']",
+        "expected": "",
+        "expectedBlank": true,
+        "expectedValidationError": "Field cannot be empty"
+      },
+      {
+        "id": "self1",
+        "label": "Self",
+        "section": "Secondary Insurance Information",
+        "selector": "[name='self1'], #self1",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "spouse1",
+        "label": "Spouse",
+        "section": "Secondary Insurance Information",
+        "selector": "[name='spouse1'], #spouse1",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "child1",
+        "label": "Child",
+        "section": "Secondary Insurance Information",
+        "selector": "[name='child1'], #child1",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "other1",
+        "label": "Other",
+        "section": "Secondary Insurance Information",
+        "selector": "[name='other1'], #other1",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "policyHolderFirstName1",
+        "label": "Policy Holder's First Name",
+        "section": "Secondary Insurance Information",
+        "selector": "#policyHolderFirstName1, [name='policyHolderFirstName1']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "policyHolderLastName1",
+        "label": "Policy Holder's Last Name",
+        "section": "Secondary Insurance Information",
+        "selector": "#policyHolderLastName1, [name='policyHolderLastName1']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "policyHolderDob1",
+        "label": "Date of Birth",
+        "section": "Secondary Insurance Information",
+        "selector": "#policyHolderDob1, #dateOfBirthMmddyyyy2, [name='policyHolderDob1']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "insuranceCompany1",
+        "label": "Insurance Company",
+        "section": "Secondary Insurance Information",
+        "selector": "#insuranceCompany1, [name='insuranceCompany1']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "policyNumber1",
+        "label": "Policy #",
+        "section": "Secondary Insurance Information",
+        "selector": "#policyNumber1, #policy1, [name='policyNumber1']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "groupId1",
+        "label": "Group ID",
+        "section": "Secondary Insurance Information",
+        "selector": "#groupId1, [name='groupId1']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "priorAuthorizationCode1",
+        "label": "Prior Authorization Code",
+        "section": "Secondary Insurance Information",
+        "selector": "#priorAuthorizationCode1, [name='priorAuthorizationCode1']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "billToPatientSelfPay",
+        "label": "BILL TO PATIENT (SELF-PAY)",
+        "section": "Bill to Patient",
+        "selector": "#billToPatientSelfPay, [name='billToPatientSelfPay'], #billToPatient",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "cardholdersFirstName",
+        "label": "Cardholders First Name",
+        "section": "Bill to Patient",
+        "selector": "#cardholdersFirstName, [name='cardholdersFirstName']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "cardholdersLastName",
+        "label": "Cardholder's Last Name",
+        "section": "Bill to Patient",
+        "selector": "#cardholdersLastName, [name='cardholdersLastName']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "creditCardNumber",
+        "label": "Credit Card #",
+        "section": "Bill to Patient",
+        "selector": "#creditCardNumber, #creditCard, [name='creditCardNumber']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "expMmYy",
+        "label": "Exp. (MM/YY)",
+        "section": "Bill to Patient",
+        "selector": "#expMmYy, #expirationDate, [name='expMmYy']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "cvv",
+        "label": "CVV",
+        "section": "Bill to Patient",
+        "selector": "#cvv, [name='cvv']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "zipCode2",
+        "label": "Zip Code",
+        "section": "Bill to Patient",
+        "selector": "#zipCode2, [name='zipCode2']",
+        "expected": "",
+        "expectedBlank": true
+      }
+    ]
+  }
+}

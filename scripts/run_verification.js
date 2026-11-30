@@ -1,14 +1,14 @@
 /**
- * run_verification.js — End-to-End Use Case Runner
- * ==========================================================
- * Implements Part A (Business Objective) & Part B (Use Cases UC01-UC16)
- * for patient Maddie Johnson across "Patient Information" and
- * "Ordering Physician Information" sections based on the 30 Nov specification.
+ * run_verification.js — Automated Patient Verification Pipeline
+ * ==============================================================
+ * Automates form validation across multiple patients sequentially:
+ *   1. Maddie Johnson (maddie_johnson_reference.json)
+ *   2. Casey Fossum   (casey_fossum_reference.json)
  *
  * Usage:
- *   npm start                                    (defaults to maddie_johnson_reference.json)
- *   node scripts/run_verification.js <name> (e.g., john_doe, john_doe_reference.json, or "John Doe")
- *   PATIENT_REF=<name> npm start
+ *   npm start                                  -> Runs Maddie Johnson, then automatically runs Casey Fossum
+ *   node scripts/run_verification.js maddie    -> Runs Maddie Johnson only
+ *   node scripts/run_verification.js casey     -> Runs Casey Fossum only
  */
 
 const { chromium } = require('playwright');
@@ -23,57 +23,184 @@ const DigitizedFormPage = require('../pages/DigitizedFormPage');
 
 require('dotenv').config();
 
-function resolveReferenceFiles(input) {
-  const dataDir = path.resolve(__dirname, '../data');
-  const raw = (input || 'maddie_johnson_reference.json').trim();
-  const normalized = raw.toLowerCase().replace(/\s+/g, '_');
+const dataDir = path.resolve(__dirname, '../data');
+const authFile = path.resolve(__dirname, '../auth.json');
 
+// Default automated pipeline: Maddie Johnson followed automatically by Casey Fossum
+const DEFAULT_PIPELINE = [
+  'maddie_johnson_reference.json',
+  'casey_fossum_reference.json',
+];
+
+function resolvePatientList(arg) {
+  if (!arg || arg.trim().toLowerCase() === 'all') {
+    return DEFAULT_PIPELINE.map(file => ({
+      fileName: file,
+      filePath: path.join(dataDir, file),
+      reportPath: path.join(dataDir, file.replace(/(_reference)?\.json$/i, '_audit_report.json')),
+    }));
+  }
+
+  const raw = arg.trim();
+  const normalized = raw.toLowerCase().replace(/\s+/g, '_');
   const candidates = raw.endsWith('.json')
     ? [raw, normalized]
     : [`${normalized}_reference.json`, `${normalized}.json`];
 
-  const matchedFile = candidates.find(name => fs.existsSync(path.join(dataDir, name)));
-  if (!matchedFile) {
-    throw new Error(
-      `Reference file not found in ${dataDir}. Tried: ${candidates.join(', ')}`
-    );
+  const matched = candidates.find(name => fs.existsSync(path.join(dataDir, name)));
+  if (!matched) {
+    throw new Error(`Reference file not found in ${dataDir}. Tried: ${candidates.join(', ')}`);
   }
 
-  const baseName = matchedFile.replace(/(_reference)?\.json$/i, '');
+  return [{
+    fileName: matched,
+    filePath: path.join(dataDir, matched),
+    reportPath: path.join(dataDir, matched.replace(/(_reference)?\.json$/i, '_audit_report.json')),
+  }];
+}
+
+async function verifyPatient(page, patientConfig, isFirstPatient) {
+  const { fileName, filePath, reportPath } = patientConfig;
+  const ref = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+
+  const loginPage = new LoginPage(page);
+  const settingsPage = new SettingsPage(page);
+  const docCenterPage = new DocumentCenterPage(page);
+  const docViewPage = new DocumentViewPage(page);
+  const digitizedFormPage = new DigitizedFormPage(page);
+
+  const preFieldCount = Array.isArray(ref.preAnalysis.fields)
+    ? ref.preAnalysis.fields.length
+    : Object.keys(ref.preAnalysis.fields).length;
+  const hasPostAnalysis = ref.postAnalysis && ref.postAnalysis.fields;
+
+  console.log('\n' + '#'.repeat(70));
+  console.log(`  STARTING PATIENT VERIFICATION: ${ref.patient.toUpperCase()}`);
+  console.log('#'.repeat(70));
+  console.log(`[CONFIG] Reference File : ${fileName}`);
+  console.log(`[CONFIG] Patient Target : ${ref.patient}`);
+  console.log(`[CONFIG] Document       : ${ref.document || ref.patient}`);
+  console.log(`[CONFIG] Folder         : ${ref.folder || 'North Valley Medical Center'}`);
+  console.log(`[CONFIG] Pre-Analysis   : ${preFieldCount} fields`);
+  console.log(`[CONFIG] Post-Analysis  : ${hasPostAnalysis ? Object.keys(ref.postAnalysis.fields).length + ' fields' : 'None (Pre-Analysis only mode)'}`);
+  console.log('='.repeat(70) + '\n');
+
+  // Step 1: Navigate to application and ensure session is active
+  if (isFirstPatient) {
+    console.log('[STEP 1] Navigating to portal & validating login session...');
+    await loginPage.navigateTo(ref.application.url);
+    await loginPage.loginWithMicrosoft(
+      process.env.LOGIN_EMAIL || 'mousika.ganesan@piquota.com',
+      process.env.LOGIN_PASSWORD || '2003@Trichy',
+      authFile
+    );
+  } else {
+    console.log('[STEP 1] Returning to Document Center for next patient...');
+    await loginPage.navigateTo(ref.application.url);
+    await page.waitForTimeout(3000);
+  }
+
+  // Step 2: Open folder & locate patient document
+  console.log('\n[STEP 2] Locating folder and patient document...');
+  const folderName = ref.folder || 'North Valley Medical Center';
+  await settingsPage.pinFolder(folderName);
+  await docCenterPage.openFolder(folderName);
+
+  // Step 3: Click Analyze on target patient row
+  console.log(`\n[STEP 3] Opening document for "${ref.patient}"...`);
+  await docCenterPage.clickAnalyzeDocument(
+    ref.patient,
+    ref.actions ? ref.actions.analyzeButton : null
+  );
+
+  // Step 4: Click "Digitize this Form"
+  console.log('\n[STEP 4] Clicking "Digitize this Form"...');
+  await docViewPage.clickDigitizeForm();
+
+  // Step 5: Validate Sections if configured in reference JSON
+  let sectionResults = [];
+  if (ref.sections && ref.sections.length > 0) {
+    console.log('\n[STEP 5] Validating form sections...');
+    sectionResults = await digitizedFormPage.validateSections(ref.sections);
+  }
+
+  // Step 6: Validate Pre-Analysis Fields
+  console.log('\n[STEP 6] Validating Pre-Analysis Form Fields...');
+  const preResults = await digitizedFormPage.validatePreAnalysisFields(ref.preAnalysis.fields);
+
+  // Step 7: Post-Analysis (if present)
+  let postResults = { totalSupportingDocs: 0, fieldResults: [] };
+  if (hasPostAnalysis) {
+    console.log('\n[STEP 7] Executing Magic Pen & Post-Analysis validation...');
+    await digitizedFormPage.clickMagicPen();
+    postResults = await digitizedFormPage.validatePostAnalysisFields(ref.postAnalysis.fields);
+  } else {
+    console.log('\n[POST-ANALYSIS SKIPPED] Reference data contains Pre-Analysis only.');
+  }
+
+  // Step 8: Generate Audit Report
+  const passedPre = preResults.filter(r => r.pass).length;
+  const failedPre = preResults.filter(r => !r.pass);
+  const failedPost = postResults.fieldResults.filter(r => !r.pass);
+
+  const report = {
+    executionTimestamp: new Date().toISOString(),
+    patient: ref.patient,
+    document: ref.document,
+    folder: ref.folder,
+    sectionsValidation: {
+      total: sectionResults.length,
+      allLoaded: sectionResults.every(s => s.isLoaded),
+      details: sectionResults,
+    },
+    preAnalysisValidation: {
+      totalChecked: preResults.length,
+      passed: passedPre,
+      failed: failedPre.length,
+      failures: failedPre.map(f => ({
+        field: f.label,
+        id: f.id,
+        expected: f.expected,
+        actual: f.actual,
+        status: 'FAIL',
+        reason: f.failureReason || (f.expectedBlank ? 'Field was expected to be empty but had value' : 'Value mismatch'),
+      })),
+      details: preResults,
+    },
+    postAnalysisValidation: {
+      totalSupportingDocsDetected: postResults.totalSupportingDocs,
+      fieldCandidates: postResults.fieldResults,
+    },
+  };
+
+  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2), 'utf-8');
+
+  console.log('\n' + '='.repeat(65));
+  console.log(`  PATIENT SUMMARY: ${ref.patient.toUpperCase()}`);
+  console.log('='.repeat(65));
+  console.log(`  Pre-Analysis Fields Checked : ${preResults.length}`);
+  console.log(`  Passed                      : ${passedPre}`);
+  console.log(`  Failed                      : ${failedPre.length}`);
+  console.log(`  Audit Report Saved          : ${reportPath}`);
+  console.log('='.repeat(65) + '\n');
+
   return {
-    activeRefFileName: matchedFile,
-    refFile: path.join(dataDir, matchedFile),
-    auditReportFile: path.join(dataDir, `${baseName}_audit_report.json`),
+    patient: ref.patient,
+    totalFields: preResults.length,
+    passed: passedPre,
+    failed: failedPre.length,
+    auditReport: reportPath,
   };
 }
 
-const { activeRefFileName, refFile, auditReportFile } = resolveReferenceFiles(
-  process.argv[2] || process.env.PATIENT_REF
-);
-const authFile = path.resolve(__dirname, '../auth.json');
-
 (async () => {
-  // Load Reference Dataset
-  const ref = JSON.parse(fs.readFileSync(refFile, 'utf-8'));
+  const patientPipeline = resolvePatientList(process.argv[2] || process.env.PATIENT_REF);
 
   console.log('============================================================');
-  console.log(`  DocKnow Automation — Patient Form Verification`);
-  console.log(`  Target Patient: ${ref.patient}`);
-  console.log(`  Mode: GOLD STANDARD ACTUAL FORM BASELINE`);
-  console.log('  Specification: Onymos UI Form Validation (30 Nov 2026)');
-  console.log('============================================================');
-
-  console.log(`[CONFIG] Reference File : ${activeRefFileName}`);
-  console.log(`[CONFIG] Patient Target : ${ref.patient}`);
-  console.log(`[CONFIG] Document       : ${ref.document}`);
-  console.log(`[CONFIG] Folder         : ${ref.folder}`);
-  const preFieldCount = Array.isArray(ref.preAnalysis.fields) ? ref.preAnalysis.fields.length : Object.keys(ref.preAnalysis.fields).length;
-  console.log(`[CONFIG] Pre-Analysis   : ${preFieldCount} fields`);
-  const hasPostAnalysis = ref.postAnalysis && ref.postAnalysis.fields;
-  console.log(`[CONFIG] Post-Analysis  : ${hasPostAnalysis ? Object.keys(ref.postAnalysis.fields).length + ' fields' : 'None (Pre-Analysis only mode)'}`);
+  console.log('  DocKnow Automation — Multi-Patient Sequential Execution');
+  console.log(`  Pipeline Queue: ${patientPipeline.map(p => p.fileName).join(' -> ')}`);
   console.log('============================================================\n');
 
-  // Launch Edge Browser with saved session
   const hasAuth = fs.existsSync(authFile);
   console.log(`[AUTH] Checking auth.json session: ${hasAuth ? 'Active session available' : 'Will authenticate'}`);
 
@@ -98,153 +225,38 @@ const authFile = path.resolve(__dirname, '../auth.json');
   const page = await context.newPage();
   page.setDefaultTimeout(60000);
 
-  const loginPage = new LoginPage(page);
-  const settingsPage = new SettingsPage(page);
-  const docCenterPage = new DocumentCenterPage(page);
-  const docViewPage = new DocumentViewPage(page);
-  const digitizedFormPage = new DigitizedFormPage(page);
+  const pipelineResults = [];
 
   try {
-    // ── UC01 & UC02: Application Availability & Login Validation ─────────────
-    console.log('\n[UC01 & UC02] Navigating to DocKnow & validating session...');
-    await loginPage.navigateTo(ref.application.url);
-    await loginPage.loginWithMicrosoft(
-      process.env.LOGIN_EMAIL || 'mousika.ganesan@piquota.com',
-      process.env.LOGIN_PASSWORD || '2003@Trichy',
-      authFile
-    );
+    for (let i = 0; i < patientPipeline.length; i++) {
+      const patientConfig = patientPipeline[i];
+      const isFirst = i === 0;
 
-    // ── UC03: Page Navigation ────────────────────────────────────────────────
-    console.log('\n[UC03] Navigating to folder and patient document...');
-    await settingsPage.pinFolder(ref.folder);
-    await docCenterPage.openFolder(ref.folder);
-    await docCenterPage.clickAnalyzeDocument(ref.patient, ref.actions ? ref.actions.analyzeButton : null);
-    await docViewPage.clickDigitizeForm();
+      const result = await verifyPatient(page, patientConfig, isFirst);
+      pipelineResults.push(result);
 
-    // ── Validate Sections (Patient Info & Ordering Physician Info) ───────────
-    const sectionResults = await digitizedFormPage.validateSections(ref.sections);
-
-    // ── UC04, UC05, UC06, UC07: Pre-Analysis Field Validation ─────────────────
-    // Validates initial field values, verifies lastName is empty, checks IDs
-    const preResults = await digitizedFormPage.validatePreAnalysisFields(ref.preAnalysis.fields);
-
-    let postResults = { totalSupportingDocs: 0, fieldResults: [] };
-    if (hasPostAnalysis) {
-      // ── UC08: Click Magic Pen Button ─────────────────────────────────────────
-      // Clicks the Magic Pen icon highlighted in the user's screenshot
-      await digitizedFormPage.clickMagicPen();
-
-      // ── UC09, UC10, UC11, UC12: Post-Analysis Field Validation ───────────────
-      // Validates suggested candidate lists, occurrence counts & resolved values
-      postResults = await digitizedFormPage.validatePostAnalysisFields(ref.postAnalysis.fields);
-    } else {
-      console.log('\n[POST-ANALYSIS SKIPPED] Reference JSON contains preAnalysis only.');
-    }
-
-    // ── UC16: Complete Failure & Audit Reporting ─────────────────────────────
-    console.log('\n' + '='.repeat(65));
-    console.log('  GENERATING AUDIT REPORT (UC16)');
-    console.log('='.repeat(65));
-
-    const passedPre = preResults.filter(r => r.pass).length;
-    const failedPre = preResults.filter(r => !r.pass);
-
-    const report = {
-      executionTimestamp: new Date().toISOString(),
-      patient: ref.patient,
-      document: ref.document,
-      folder: ref.folder,
-      sectionsValidation: {
-        total: sectionResults.length,
-        allLoaded: sectionResults.every(s => s.isLoaded),
-        details: sectionResults,
-      },
-      preAnalysisValidation: {
-        totalChecked: preResults.length,
-        passed: passedPre,
-        failed: failedPre.length,
-        failures: failedPre.map(f => ({
-          field: f.label,
-          id: f.id,
-          expected: f.expected,
-          actual: f.actual,
-          status: 'FAIL',
-          reason: f.failureReason || (f.expectedBlank ? 'Field was expected to be empty but had value' : 'Value mismatch'),
-        })),
-        details: preResults,
-      },
-      postAnalysisValidation: {
-        totalSupportingDocsDetected: postResults.totalSupportingDocs,
-        fieldCandidates: postResults.fieldResults,
-      },
-    };
-
-    const failedPost = postResults.fieldResults.filter(r => !r.pass);
-
-    fs.writeFileSync(auditReportFile, JSON.stringify(report, null, 2), 'utf-8');
-
-    console.log(`\n  [SUMMARY] Sections Verified     : ${sectionResults.length} / ${sectionResults.length}`);
-    console.log(`  [SUMMARY] Pre-Analysis Fields   : ${passedPre} / ${preResults.length} matched`);
-    if (failedPre.length > 0) {
-      console.log(`  [SUMMARY] Pre-Analysis Failures : ${failedPre.length}`);
-    }
-    console.log(`  [SUMMARY] Magic Pen Action      : Mode Activated`);
-    console.log(`  [SUMMARY] Supporting Docs Found : ${postResults.totalSupportingDocs} item(s)`);
-    console.log(`  [SUMMARY] Post-Analysis Fields  : ${postResults.fieldResults.length - failedPost.length} / ${postResults.fieldResults.length} passed`);
-    if (failedPost.length > 0) {
-      console.log(`  [SUMMARY] Post-Analysis Failures: ${failedPost.length}`);
-    }
-    console.log(`  [SUMMARY] Audit Report Saved    : ${auditReportFile}`);
-
-    if (failedPre.length > 0 || failedPost.length > 0) {
-      console.log('\n' + '='.repeat(65));
-      console.log('  FAILURE AUDIT REPORT (UC16 - Failure Reporting)');
-      console.log('='.repeat(65));
-
-      if (failedPre.length > 0) {
-        console.log('\n  --- [PRE-ANALYSIS FAILURES] ---');
-        failedPre.forEach((f, idx) => {
-          const failureType = f.expectedBlank ? 'Empty Field Mismatch (UC02 / UC06)' : 'Field Value Mismatch (UC01 / UC05 / UC15)';
-          const reason = f.expectedBlank
-            ? 'Field was expected to be empty before Magic Pen analysis, but contained a pre-populated value.'
-            : 'Extracted form value does not match expected reference data.';
-          console.log(`  ${idx + 1}. Field Name     : ${f.label} (ID: #${f.id})`);
-          console.log(`     Failure Type   : ${failureType}`);
-          console.log(`     Expected Value : "${f.expected}"`);
-          console.log(`     Actual Value   : "${f.actual}"`);
-          console.log(`     Reason         : ${reason}\n`);
-        });
+      if (i < patientPipeline.length - 1) {
+        console.log(`\n>>> Patient "${result.patient}" completed. Transitioning to next patient in 3 seconds...\n`);
+        await page.waitForTimeout(3000);
       }
-
-      if (failedPost.length > 0) {
-        console.log('  --- [POST-ANALYSIS FAILURES (MAGIC PEN)] ---');
-        failedPost.forEach((f, idx) => {
-          console.log(`  ${idx + 1}. Field Name              : #${f.id}`);
-          console.log(`     Failure Type            : ${f.mismatchType} (UC04 / UC11 / UC12)`);
-          console.log(`     Form Value (Input)      : "${f.currentValue}"`);
-          console.log(`     Expected Candidates     : ${JSON.stringify(f.expectedValues)} (Expected Count: ${f.expectedCount})`);
-          console.log(`     Supporting Doc Received : ${JSON.stringify(f.candidateTexts)} (Actual Count: ${f.actualCount})`);
-          console.log(`     Reason                  : ${f.mismatchReason}\n`);
-        });
-      }
-      console.log('='.repeat(65));
-      console.log('  TEST RESULT: FAILED WITH DETECTED MISMATCHES (AUDITED)');
-      console.log('='.repeat(65) + '\n');
-    } else {
-      console.log('\n' + '='.repeat(65));
-      console.log('  TEST RESULT: ALL CHECKS PASSED (100% SPECIFICATION COMPLIANT)');
-      console.log('='.repeat(65) + '\n');
     }
 
-    await page.waitForTimeout(6000);
+    // Final Overall Summary
+    console.log('\n' + '='.repeat(70));
+    console.log('  AUTOMATION PIPELINE COMPLETED — ALL PATIENTS PROCESSED');
+    console.log('='.repeat(70));
+    console.table(pipelineResults);
+    console.log('='.repeat(70) + '\n');
+
+    await page.waitForTimeout(3000);
 
   } catch (err) {
-    console.error('\n[ERROR] Automation failed:', err.message);
-    const errScreenshot = path.resolve(__dirname, `../screenshots/${Date.now()}_error.png`);
+    console.error('\n[ERROR] Automation pipeline error:', err.message);
+    const errScreenshot = path.resolve(__dirname, `../screenshots/${Date.now()}_pipeline_error.png`);
     await page.screenshot({ path: errScreenshot, fullPage: true }).catch(() => {});
     console.error(`[ERROR] Screenshot saved to: ${errScreenshot}`);
   } finally {
     await browser.close();
-    console.log('[BROWSER] Edge closed.');
+    console.log('[BROWSER] Browser closed cleanly.');
   }
 })();
