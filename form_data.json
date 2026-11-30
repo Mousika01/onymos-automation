@@ -1,0 +1,1240 @@
+{
+  "timestamp": "2026-11-30T06:22:52.484Z",
+  "patient": "Maddie Johnson",
+  "folder": "North Valley Medical Center",
+  "totalFields": 154,
+  "fields": [
+    {
+      "id": "toggleSwitch",
+      "label": "Data View",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"toggleSwitch\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "specimenCollectionDateMmddyyyy",
+      "label": "Specimen Collection Date",
+      "type": "text",
+      "value": "07/22/2010",
+      "selector": "#specimenCollectionDateMmddyyyy",
+      "placeholder": ""
+    },
+    {
+      "id": "firstName",
+      "label": "First Name",
+      "type": "text",
+      "value": "Madeline",
+      "selector": "#firstName",
+      "placeholder": ""
+    },
+    {
+      "id": "mI",
+      "label": "MI",
+      "type": "text",
+      "value": "R",
+      "selector": "#mI",
+      "placeholder": ""
+    },
+    {
+      "id": "lastName",
+      "label": "Last Name",
+      "type": "text",
+      "value": "",
+      "selector": "#lastName",
+      "placeholder": ""
+    },
+    {
+      "id": "dateOfBirthMmddyyyy",
+      "label": "Date of Birth",
+      "type": "text",
+      "value": "07/22/2010",
+      "selector": "#dateOfBirthMmddyyyy",
+      "placeholder": ""
+    },
+    {
+      "id": "medicalRecord",
+      "label": "Medical Record #",
+      "type": "text",
+      "value": "MR-00821",
+      "selector": "#medicalRecord",
+      "placeholder": ""
+    },
+    {
+      "id": "male",
+      "label": "Male",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"male\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "female",
+      "label": "Female",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"female\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "phone",
+      "label": "Phone",
+      "type": "text",
+      "value": "(607) 589-4421",
+      "selector": "#phone",
+      "placeholder": ""
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "type": "text",
+      "value": "maddie Atjohson.co",
+      "selector": "#email",
+      "placeholder": ""
+    },
+    {
+      "id": "address",
+      "label": "Address",
+      "type": "text",
+      "value": "742 Eurgren Ter",
+      "selector": "#address",
+      "placeholder": ""
+    },
+    {
+      "id": "city",
+      "label": "City",
+      "type": "text",
+      "value": "Springflé",
+      "selector": "#city",
+      "placeholder": ""
+    },
+    {
+      "id": "state",
+      "label": "State",
+      "type": "text",
+      "value": "Cal",
+      "selector": "#state",
+      "placeholder": ""
+    },
+    {
+      "id": "zipCode",
+      "label": "Zip Code",
+      "type": "text",
+      "value": "91835",
+      "selector": "#zipCode",
+      "placeholder": ""
+    },
+    {
+      "id": "country",
+      "label": "Country",
+      "type": "text",
+      "value": "USA",
+      "selector": "#country",
+      "placeholder": ""
+    },
+    {
+      "id": "orderingPhysicianFullLegal",
+      "label": "Ordering Physician",
+      "type": "text",
+      "value": "Jonathan Smith",
+      "selector": "#orderingPhysicianFullLegal",
+      "placeholder": ""
+    },
+    {
+      "id": "institution",
+      "label": "Institution",
+      "type": "text",
+      "value": "Springfield Oncology Center",
+      "selector": "#institution",
+      "placeholder": ""
+    },
+    {
+      "id": "npi",
+      "label": "NPI # *",
+      "type": "text",
+      "value": "25",
+      "selector": "#npi",
+      "placeholder": ""
+    },
+    {
+      "id": "account",
+      "label": "Account #",
+      "type": "text",
+      "value": "NV-36925",
+      "selector": "#account",
+      "placeholder": ""
+    },
+    {
+      "id": "phone1",
+      "label": "Phone",
+      "type": "text",
+      "value": "(607) 596-2862",
+      "selector": "#phone1",
+      "placeholder": ""
+    },
+    {
+      "id": "email1",
+      "label": "Email",
+      "type": "text",
+      "value": "",
+      "selector": "#email1",
+      "placeholder": ""
+    },
+    {
+      "id": "institutionAddress",
+      "label": "Institution Address",
+      "type": "text",
+      "value": "455 Cancer Care Blvd",
+      "selector": "#institutionAddress",
+      "placeholder": ""
+    },
+    {
+      "id": "city1",
+      "label": "City",
+      "type": "text",
+      "value": "Springfield",
+      "selector": "#city1",
+      "placeholder": ""
+    },
+    {
+      "id": "state1",
+      "label": "State",
+      "type": "text",
+      "value": "CA",
+      "selector": "#state1",
+      "placeholder": ""
+    },
+    {
+      "id": "zipCode1",
+      "label": "Zip Code",
+      "type": "text",
+      "value": "91234",
+      "selector": "#zipCode1",
+      "placeholder": ""
+    },
+    {
+      "id": "country1",
+      "label": "Country",
+      "type": "text",
+      "value": "USA",
+      "selector": "#country1",
+      "placeholder": ""
+    },
+    {
+      "id": "billToInsuranceAttachFront",
+      "label": "BILL TO INSURANCE",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"billToInsuranceAttachFront\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "self",
+      "label": "Self",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"self\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "spouse",
+      "label": "Spouse",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"spouse\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "child",
+      "label": "Child",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"child\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"other\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "field_33",
+      "label": "Validate",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "policyHoldersFirstName",
+      "label": "Policy Holder's First Name *",
+      "type": "text",
+      "value": "Maddie",
+      "selector": "#policyHoldersFirstName",
+      "placeholder": ""
+    },
+    {
+      "id": "policyHoldersLastName",
+      "label": "Policy Holder's Last Name *",
+      "type": "text",
+      "value": "Johnson",
+      "selector": "#policyHoldersLastName",
+      "placeholder": ""
+    },
+    {
+      "id": "dateOfBirth",
+      "label": "Date of Birth *",
+      "type": "text",
+      "value": "07/22/2015",
+      "selector": "#dateOfBirth",
+      "placeholder": ""
+    },
+    {
+      "id": "insuranceCompany",
+      "label": "Insurance Company *",
+      "type": "text",
+      "value": "Cigna",
+      "selector": "#insuranceCompany",
+      "placeholder": ""
+    },
+    {
+      "id": "policy",
+      "label": "Policy # *",
+      "type": "text",
+      "value": "1296-C",
+      "selector": "#policy",
+      "placeholder": ""
+    },
+    {
+      "id": "groupId",
+      "label": "Group ID *",
+      "type": "text",
+      "value": "G-6154",
+      "selector": "#groupId",
+      "placeholder": ""
+    },
+    {
+      "id": "priorAuthorizationCode",
+      "label": "Prior Authorization Code *",
+      "type": "text",
+      "value": "N/A",
+      "selector": "#priorAuthorizationCode",
+      "placeholder": ""
+    },
+    {
+      "id": "self1",
+      "label": "Self",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"self1\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "spouse1",
+      "label": "Spouse",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"spouse1\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "child1",
+      "label": "Child",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"child1\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "other1",
+      "label": "Other",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"other1\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "policyHoldersFirstName1",
+      "label": "Policy Holder's First Name",
+      "type": "text",
+      "value": "",
+      "selector": "#policyHoldersFirstName1",
+      "placeholder": ""
+    },
+    {
+      "id": "policyHoldersLastName1",
+      "label": "Policy Holder's Last Name",
+      "type": "text",
+      "value": "",
+      "selector": "#policyHoldersLastName1",
+      "placeholder": ""
+    },
+    {
+      "id": "dateOfBirth1",
+      "label": "Date of Birth",
+      "type": "text",
+      "value": "",
+      "selector": "#dateOfBirth1",
+      "placeholder": ""
+    },
+    {
+      "id": "insuranceCompany1",
+      "label": "Insurance Company",
+      "type": "text",
+      "value": "",
+      "selector": "#insuranceCompany1",
+      "placeholder": ""
+    },
+    {
+      "id": "policy1",
+      "label": "Policy #",
+      "type": "text",
+      "value": "",
+      "selector": "#policy1",
+      "placeholder": ""
+    },
+    {
+      "id": "groupId1",
+      "label": "Group ID",
+      "type": "text",
+      "value": "",
+      "selector": "#groupId1",
+      "placeholder": ""
+    },
+    {
+      "id": "priorAuthorizationCode1",
+      "label": "Prior Authorization Code",
+      "type": "text",
+      "value": "",
+      "selector": "#priorAuthorizationCode1",
+      "placeholder": ""
+    },
+    {
+      "id": "billToPatientSelfpayMake",
+      "label": "BILL TO PATIENT (SELF-PAY)",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"billToPatientSelfpayMake\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "cardholdersFirstName",
+      "label": "Cardholders First Name *",
+      "type": "text",
+      "value": "Madeline",
+      "selector": "#cardholdersFirstName",
+      "placeholder": ""
+    },
+    {
+      "id": "cardholdersLastName",
+      "label": "Cardholder's Last Name *",
+      "type": "text",
+      "value": "Johnson",
+      "selector": "#cardholdersLastName",
+      "placeholder": ""
+    },
+    {
+      "id": "creditCard",
+      "label": "Credit Card # *",
+      "type": "text",
+      "value": "4111 1111 4555 11",
+      "selector": "#creditCard",
+      "placeholder": ""
+    },
+    {
+      "id": "expMmyy",
+      "label": "Exp. (MM/YY) *",
+      "type": "text",
+      "value": "3/30",
+      "selector": "#expMmyy",
+      "placeholder": ""
+    },
+    {
+      "id": "cvv",
+      "label": "CVV *",
+      "type": "text",
+      "value": "73",
+      "selector": "#cvv",
+      "placeholder": ""
+    },
+    {
+      "id": "zipCode2",
+      "label": "Zip Code *",
+      "type": "text",
+      "value": "91235",
+      "selector": "#zipCode2",
+      "placeholder": ""
+    },
+    {
+      "id": "biliaryTract",
+      "label": "Biliary Tract",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"biliaryTract\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "bladder",
+      "label": "Bladder",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"bladder\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "breast",
+      "label": "Breast",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"breast\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "cervical",
+      "label": "Cervical",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"cervical\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "centNervous",
+      "label": "Cent. Nervous",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"centNervous\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "colorectal",
+      "label": "Colorectal",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"colorectal\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "endometrial",
+      "label": "Endometrial",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"endometrial\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "esophageal",
+      "label": "Esophageal",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"esophageal\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "gastric",
+      "label": "Gastric",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"gastric\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "headAndNeck",
+      "label": "Head and Neck",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"headAndNeck\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "hematologic",
+      "label": "Hematologic",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"hematologic\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "hepatocellular",
+      "label": "Hepatocellular",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"hepatocellular\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "melanomaskin",
+      "label": "Melanoma/Skin",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"melanomaskin\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "nonsmallCellLung",
+      "label": "N-Small Cell Lung Cancer",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"nonsmallCellLung\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "ovarian",
+      "label": "Ovarian",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"ovarian\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "pancreatic",
+      "label": "Pancreatic",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"pancreatic\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "prostate",
+      "label": "Prostate",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"prostate\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "renalkidney",
+      "label": "Renal/Kidney",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"renalkidney\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "sarcoma",
+      "label": "Sarcoma",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"sarcoma\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "thyroid",
+      "label": "Thyroid",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"thyroid\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "unknown",
+      "label": "Unknown Primary (CUP)",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"unknown\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "other2",
+      "label": "Other",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"other2\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "otherText",
+      "label": "Other Text",
+      "type": "text",
+      "value": "",
+      "selector": "#otherText",
+      "placeholder": ""
+    },
+    {
+      "id": "activeDiseaseMetastaticRelapsed",
+      "label": "Active disease (metastatic, relapsed, or refractory)",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"activeDiseaseMetastaticRelapsed\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "stableDiseaseOrUnderActive",
+      "label": "Stable Disease or Under Active Treatment",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"stableDiseaseOrUnderActive\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "noEvidenceOfDisease",
+      "label": "No evidence of disease",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"noEvidenceOfDisease\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "other3",
+      "label": "Other",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"other3\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "otherText1",
+      "label": "Other Text",
+      "type": "text",
+      "value": "",
+      "selector": "#otherText1",
+      "placeholder": ""
+    },
+    {
+      "id": "stage",
+      "label": "Stage",
+      "type": "text",
+      "value": "IV",
+      "selector": "#stage",
+      "placeholder": ""
+    },
+    {
+      "id": "no",
+      "label": "No",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"no\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "yes",
+      "label": "Yes",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"yes\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "unknown1",
+      "label": "Unknown",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"unknown1\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "pleaseSpecifyTestsIfKnown",
+      "label": "Please specify test(s) (if known):",
+      "type": "text",
+      "value": "Vx 312",
+      "selector": "#pleaseSpecifyTestsIfKnown",
+      "placeholder": ""
+    },
+    {
+      "id": "dateOfMostRecentTests",
+      "label": "Date Of Most Recent Tests",
+      "type": "text",
+      "value": "1/10/2025",
+      "selector": "#dateOfMostRecentTests",
+      "placeholder": ""
+    },
+    {
+      "id": "primaryIcd10Codes",
+      "label": "Primary ICD-10 Codes",
+      "type": "text",
+      "value": "A01.00",
+      "selector": "#primaryIcd10Codes",
+      "placeholder": ""
+    },
+    {
+      "id": "secondaryIcd10Codes",
+      "label": "Secondary ICD-10 Codes",
+      "type": "text",
+      "value": "C50.911",
+      "selector": "#secondaryIcd10Codes",
+      "placeholder": ""
+    },
+    {
+      "id": "comprehensiveDnaPanelRnaExpression",
+      "label": "Comprehensive DNA Panel, RNA Expressi Panel, and Pathology-Driven Biomarker Analysis",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"comprehensiveDnaPanelRnaExpression\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "lag3Expression",
+      "label": "LAG-3 Expressi",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"lag3Expression\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "tim3Expression",
+      "label": "TIM-3 Expressi",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"tim3Expression\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "ctla4Expression",
+      "label": "CTLA-4 Expressi",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"ctla4Expression\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "tmbTumorMutationalBurden",
+      "label": "TMB (Tumor Mutatial Burden)",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"tmbTumorMutationalBurden\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "reportAsMutationsPerMegabase",
+      "label": "Report as mutatis per megabase",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"reportAsMutationsPerMegabase\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "tieredLowIntermediateHigh",
+      "label": "Tiered: Low/Intermediate/High",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"tieredLowIntermediateHigh\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "includeFdaCheckpointTherapy",
+      "label": "Include FDA checkpoint therapy eligibility flag",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"includeFdaCheckpointTherapy\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "tissuelinkedMrdPanel",
+      "label": "Tissue-Linked MRD Panel",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"tissuelinkedMrdPanel\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "tissuefreeMrdPanelCrcspecific",
+      "label": "Tissue-Free MRD Panel (CRC-Specific)",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"tissuefreeMrdPanelCrcspecific\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "combinedMrdPanelTissueLiquid",
+      "label": "Combined MRD Panel (Tissue + Liquid Biopsy)",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"combinedMrdPanelTissueLiquid\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "monthlyEvery4Weeks",
+      "label": "Mthly (every 4 weeks)",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"monthlyEvery4Weeks\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "quarterlyEvery3Months",
+      "label": "Quarterly (every 3 mths)",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"quarterlyEvery3Months\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "bimonthlyEvery8Weeks",
+      "label": "Bi-mthly (every 8 weeks)",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"bimonthlyEvery8Weeks\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "semiannualEvery6Months",
+      "label": "Semi-annual (every 6 mths)",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"semiannualEvery6Months\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "totalNumberOfCollections",
+      "label": "Total number of collections:",
+      "type": "number",
+      "value": "4",
+      "selector": "#totalNumberOfCollections",
+      "placeholder": ""
+    },
+    {
+      "id": "comprehensiveDnarnaAnalysis",
+      "label": "Comprehensive DNA+RNA Analysis (Tumor + Normal)",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"comprehensiveDnarnaAnalysis\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "dnarnaTumoronlyStudy",
+      "label": "DNA+RNA Tumor-Only Study",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"dnarnaTumoronlyStudy\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "dnaTumoronlyStudy",
+      "label": "DNA Tumor-Only Study",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"dnaTumoronlyStudy\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "hematologicDnaStudy",
+      "label": "Hematologic DNA Study",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"hematologicDnaStudy\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "rnaStudySolidOrHeme",
+      "label": "RNA Study (Solid or Heme)",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"rnaStudySolidOrHeme\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "liquidBiopsyCirculatingDna",
+      "label": "Liquid Biopsy (Circulating DNA)",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"liquidBiopsyCirculatingDna\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "hereditaryCancerPanel",
+      "label": "Hereditary Cancer Panel",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"hereditaryCancerPanel\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "extendedHereditaryCancerPanel",
+      "label": "Extended Hereditary Cancer Panel",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"extendedHereditaryCancerPanel\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "ashkenaziJewish",
+      "label": "Ashkenazi Jewish",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"ashkenaziJewish\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "asian",
+      "label": "Asian",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"asian\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "blackafrican",
+      "label": "Black/African",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"blackafrican\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "hispaniclatino",
+      "label": "Hispanic/Latino",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"hispaniclatino\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "middleEastern",
+      "label": "Middle Eastern",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"middleEastern\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "nativeAmerican",
+      "label": "Native American",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"nativeAmerican\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "pacificIslander",
+      "label": "Pacific Islander",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"pacificIslander\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "whiteNonhispanic",
+      "label": "White (N-Hispanic)",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"whiteNonhispanic\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "other4",
+      "label": "Other",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"other4\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "otherPleaseSpecify",
+      "label": "Other (please specify):",
+      "type": "text",
+      "value": "",
+      "selector": "#otherPleaseSpecify",
+      "placeholder": ""
+    },
+    {
+      "id": "none",
+      "label": "Ne",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"none\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "adopted",
+      "label": "Adopted",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"adopted\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "field_132",
+      "label": "Mother",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "field_134",
+      "label": "Mother",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "field_139",
+      "label": "Mother",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "field_141",
+      "label": "Mother",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "field_146",
+      "label": "Mother",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "field_148",
+      "label": "Mother",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "field_153",
+      "label": "Mother",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "field_155",
+      "label": "Mother",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "providerSignature",
+      "label": "Provider Signature",
+      "type": "text",
+      "value": "SIGNED",
+      "selector": "#providerSignature",
+      "placeholder": ""
+    },
+    {
+      "id": "field_160",
+      "label": "Validate",
+      "type": "checkbox",
+      "value": "on",
+      "selector": "[name=\"\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "providerSignatureDate",
+      "label": "Provider Signature Date",
+      "type": "text",
+      "value": "31/52/025",
+      "selector": "#providerSignatureDate",
+      "placeholder": ""
+    },
+    {
+      "id": "pathologyName",
+      "label": "Pathology Institution Name",
+      "type": "text",
+      "value": "",
+      "selector": "#pathologyName",
+      "placeholder": ""
+    },
+    {
+      "id": "pathologyAddress",
+      "label": "Pathology Institution Address",
+      "type": "text",
+      "value": "",
+      "selector": "#pathologyAddress",
+      "placeholder": ""
+    },
+    {
+      "id": "pathologyCity",
+      "label": "Pathology Institution City",
+      "type": "text",
+      "value": "",
+      "selector": "#pathologyCity",
+      "placeholder": ""
+    },
+    {
+      "id": "pathologyState",
+      "label": "Pathology Institution State",
+      "type": "text",
+      "value": "CA",
+      "selector": "#pathologyState",
+      "placeholder": ""
+    },
+    {
+      "id": "pathologyZip",
+      "label": "Pathology Institution Zip",
+      "type": "text",
+      "value": "",
+      "selector": "#pathologyZip",
+      "placeholder": ""
+    },
+    {
+      "id": "pathologyPhone",
+      "label": "Pathology Institution Phone",
+      "type": "text",
+      "value": "",
+      "selector": "#pathologyPhone",
+      "placeholder": ""
+    },
+    {
+      "id": "pathologyEmail",
+      "label": "Pathology Institution Email",
+      "type": "text",
+      "value": "",
+      "selector": "#pathologyEmail",
+      "placeholder": ""
+    },
+    {
+      "id": "currentMedications",
+      "label": "currentMedications",
+      "type": "textarea",
+      "value": "",
+      "selector": "#currentMedications",
+      "placeholder": ""
+    },
+    {
+      "id": "currentMedications_170",
+      "label": "currentMedications_170",
+      "type": "textarea",
+      "value": "",
+      "selector": "#currentMedications",
+      "placeholder": ""
+    },
+    {
+      "id": "barcode-0",
+      "label": "QR Code #1*",
+      "type": "text",
+      "value": "https://onymos.com/",
+      "selector": "#barcode-0",
+      "placeholder": ""
+    },
+    {
+      "id": "barcode-1",
+      "label": "Code 39 Barcode #1*",
+      "type": "text",
+      "value": "446576469439",
+      "selector": "#barcode-1",
+      "placeholder": ""
+    },
+    {
+      "id": "field_173",
+      "label": "Maddie Johnson - 07.22.2010.pdf",
+      "type": "text",
+      "value": "Maddie Johnson - 07.22.2010.pdf",
+      "selector": "[name=\"\"]",
+      "placeholder": ""
+    },
+    {
+      "id": "field_174",
+      "label": "​",
+      "type": "text",
+      "value": "0",
+      "selector": "[name=\"\"]",
+      "placeholder": ""
+    }
+  ]
+}

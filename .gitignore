@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Environment and sensitive credentials
+.env
+auth.json
+
+# Scratch & temporary test files
+scratch/
+screenshots/
+*.png
+maddie_johnson_audit_report.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

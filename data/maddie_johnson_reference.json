@@ -1,0 +1,1412 @@
+{
+  "patient": "Maddie Johnson",
+  "document": "Maddie Johnson - 07.22.2010",
+  "folder": "North Valley Medical Center",
+  "application": {
+    "url": "https://demo-docknow.onymos.net/"
+  },
+  "sections": [
+    {
+      "id": "section-patient-information",
+      "name": "Patient Information",
+      "expectedBadgeCount": 4
+    },
+    {
+      "id": "section-ordering-physician",
+      "name": "Ordering Physician Information",
+      "expectedBadgeCount": 0
+    }
+  ],
+  "preAnalysis": {
+    "description": "Validates initial form state before clicking the Magic Wand / Magic Pen icon. Verifies expected values and ensures fields that should be blank (e.g. lastName) remain empty (UC04, UC05, UC06, UC07).",
+    "fields": [
+      {
+        "id": "specimenCollectionDateMmddyyyy",
+        "label": "Specimen Collection Date",
+        "section": "Patient Information",
+        "selector": "#specimenCollectionDateMmddyyyy",
+        "expected": "07/22/2010",
+        "expectedBlank": false,
+        "expectedValidationError": "Specimen collection date cannot be the same as date of birth (ERR_COLLECTION_EQ_DOB)"
+      },
+      {
+        "id": "firstName",
+        "label": "First Name",
+        "section": "Patient Information",
+        "selector": "#firstName",
+        "expected": "Madeline",
+        "expectedBlank": false
+      },
+      {
+        "id": "mI",
+        "label": "MI",
+        "section": "Patient Information",
+        "selector": "#mI",
+        "expected": "R",
+        "expectedBlank": false
+      },
+      {
+        "id": "lastName",
+        "label": "Last Name",
+        "section": "Patient Information",
+        "selector": "#lastName",
+        "expected": "",
+        "expectedBlank": true,
+        "note": "UC06: Field expected to be empty initially before Magic Wand analysis."
+      },
+      {
+        "id": "dateOfBirthMmddyyyy",
+        "label": "Date of Birth",
+        "section": "Patient Information",
+        "selector": "#dateOfBirthMmddyyyy",
+        "expected": "07/22/2010",
+        "expectedBlank": false
+      },
+      {
+        "id": "medicalRecord",
+        "label": "Medical Record #",
+        "section": "Patient Information",
+        "selector": "#medicalRecord, #medicalRecordNumber",
+        "expected": "MR-00821",
+        "expectedBlank": false
+      },
+      {
+        "id": "male",
+        "label": "Male",
+        "section": "Patient Information",
+        "selector": "#male, [name='male']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox",
+        "expectedValidationError": "Please select one option",
+        "note": "Meeting min 03:30: 'Someone selected both male and female. You expected male to be selected, expected female to be selected. Yes, it worked.'"
+      },
+      {
+        "id": "female",
+        "label": "Female",
+        "section": "Patient Information",
+        "selector": "#female, [name='female']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox",
+        "expectedValidationError": "Please select one option",
+        "note": "Meeting min 03:30: Expected both Male and Female selected with 'Please select one option' alert."
+      },
+      {
+        "id": "phone",
+        "label": "Phone",
+        "section": "Patient Information",
+        "selector": "#phone",
+        "expected": "(607) 589-4421",
+        "expectedBlank": false
+      },
+      {
+        "id": "email",
+        "label": "Email",
+        "section": "Patient Information",
+        "selector": "#email",
+        "expected": "maddie Atjohson.co",
+        "expectedBlank": false,
+        "note": "Gold standard baseline: DocNow OCR extracts 'maddie Atjohson.co' as discussed in the Nov 30 meeting."
+      },
+      {
+        "id": "address",
+        "label": "Address",
+        "section": "Patient Information",
+        "selector": "#address",
+        "expected": "742 Eurgren Ter",
+        "expectedBlank": false,
+        "note": "Gold standard baseline: DocNow OCR extracts '742 Eurgren Ter'."
+      },
+      {
+        "id": "city",
+        "label": "City",
+        "section": "Patient Information",
+        "selector": "#city",
+        "expected": "Springflé",
+        "expectedBlank": false,
+        "note": "Gold standard baseline: DocNow OCR extracts 'Springflé'."
+      },
+      {
+        "id": "state",
+        "label": "State",
+        "section": "Patient Information",
+        "selector": "#state",
+        "expected": "Cal",
+        "expectedBlank": false
+      },
+      {
+        "id": "zipCode",
+        "label": "Zip Code",
+        "section": "Patient Information",
+        "selector": "#zipCode",
+        "expected": "91835",
+        "expectedBlank": false
+      },
+      {
+        "id": "country",
+        "label": "Country",
+        "section": "Patient Information",
+        "selector": "#country",
+        "expected": "USA",
+        "expectedBlank": false
+      },
+      {
+        "id": "orderingPhysicianFullLegal",
+        "label": "Ordering Physician",
+        "section": "Ordering Physician Information",
+        "selector": "#orderingPhysicianFullLegal, #orderingPhysician",
+        "expected": "Jonathan Smith",
+        "expectedBlank": false
+      },
+      {
+        "id": "institution",
+        "label": "Institution",
+        "section": "Ordering Physician Information",
+        "selector": "#institution",
+        "expected": "Springfield Oncology Center",
+        "expectedBlank": false
+      },
+      {
+        "id": "npi",
+        "label": "NPI #",
+        "section": "Ordering Physician Information",
+        "selector": "#npi, #npiNumber",
+        "expected": "25",
+        "expectedBlank": false,
+        "note": "Gold standard baseline: DocNow extracts '25'."
+      },
+      {
+        "id": "account",
+        "label": "Account #",
+        "section": "Ordering Physician Information",
+        "selector": "#account",
+        "expected": "NV-36925",
+        "expectedBlank": false
+      },
+      {
+        "id": "phone1",
+        "label": "Phone",
+        "section": "Ordering Physician Information",
+        "selector": "#phone1, #physicianPhone",
+        "expected": "(607) 596-2862",
+        "expectedBlank": false,
+        "note": "Gold standard baseline: DocNow extracts '(607) 596-2862'."
+      },
+      {
+        "id": "email1",
+        "label": "Email",
+        "section": "Ordering Physician Information",
+        "selector": "#email1, #physicianEmail",
+        "expected": "",
+        "expectedBlank": true,
+        "note": "UC06: Ordering physician email field is initially empty."
+      },
+      {
+        "id": "institutionAddress",
+        "label": "Institution Address",
+        "section": "Ordering Physician Information",
+        "selector": "#institutionAddress",
+        "expected": "455 Cancer Care Blvd",
+        "expectedBlank": false
+      },
+      {
+        "id": "city1",
+        "label": "City",
+        "section": "Ordering Physician Information",
+        "selector": "#city1, #physicianCity",
+        "expected": "Springfield",
+        "expectedBlank": false
+      },
+      {
+        "id": "state1",
+        "label": "State",
+        "section": "Ordering Physician Information",
+        "selector": "#state1, #physicianState",
+        "expected": "CA",
+        "expectedBlank": false
+      },
+      {
+        "id": "zipCode1",
+        "label": "Zip Code",
+        "section": "Ordering Physician Information",
+        "selector": "#zipCode1, #physicianZipCode",
+        "expected": "91234",
+        "expectedBlank": false
+      },
+      {
+        "id": "country1",
+        "label": "Country",
+        "section": "Ordering Physician Information",
+        "selector": "#country1, #physicianCountry",
+        "expected": "USA",
+        "expectedBlank": false
+      },
+      {
+        "id": "billToInsuranceAttachFront",
+        "label": "BILL TO INSURANCE",
+        "section": "Primary Insurance Information",
+        "selector": "#billToInsuranceAttachFront, [name='billToInsuranceAttachFront']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox",
+        "expectedValidationError": "Bill to Insurance cannot be checked if Bill to Patient is checked (WARN_INSURANCE_WITH_SELF_PAY)"
+      },
+      {
+        "id": "self",
+        "label": "Self",
+        "section": "Primary Insurance Information",
+        "selector": "[name='self'], #self",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "spouse",
+        "label": "Spouse",
+        "section": "Primary Insurance Information",
+        "selector": "[name='spouse'], #spouse",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "child",
+        "label": "Child",
+        "section": "Primary Insurance Information",
+        "selector": "[name='child'], #child",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "other",
+        "label": "Other",
+        "section": "Primary Insurance Information",
+        "selector": "[name='other'], #other",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "field_33",
+        "label": "Validate",
+        "section": "Primary Insurance Information",
+        "selector": "[name='field_33'], [name=''], #validate",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "policyHoldersFirstName",
+        "label": "Policy Holder's First Name *",
+        "section": "Primary Insurance Information",
+        "selector": "#policyHoldersFirstName",
+        "expected": "Maddie",
+        "expectedBlank": false
+      },
+      {
+        "id": "policyHoldersLastName",
+        "label": "Policy Holder's Last Name *",
+        "section": "Primary Insurance Information",
+        "selector": "#policyHoldersLastName",
+        "expected": "Johnson",
+        "expectedBlank": false
+      },
+      {
+        "id": "dateOfBirth",
+        "label": "Date of Birth *",
+        "section": "Primary Insurance Information",
+        "selector": "#dateOfBirth",
+        "expected": "07/22/2015",
+        "expectedBlank": false,
+        "expectedValidationError": "Patient is less than 18 years old so insurance is invalid (ERR_PRIMARY_INSURED_UNDER_18)"
+      },
+      {
+        "id": "insuranceCompany",
+        "label": "Insurance Company *",
+        "section": "Primary Insurance Information",
+        "selector": "#insuranceCompany",
+        "expected": "Cigna",
+        "expectedBlank": false
+      },
+      {
+        "id": "policy",
+        "label": "Policy # *",
+        "section": "Primary Insurance Information",
+        "selector": "#policy",
+        "expected": "1296-C",
+        "expectedBlank": false
+      },
+      {
+        "id": "groupId",
+        "label": "Group ID *",
+        "section": "Primary Insurance Information",
+        "selector": "#groupId",
+        "expected": "G-6154",
+        "expectedBlank": false
+      },
+      {
+        "id": "priorAuthorizationCode",
+        "label": "Prior Authorization Code *",
+        "section": "Primary Insurance Information",
+        "selector": "#priorAuthorizationCode",
+        "expected": "N/A",
+        "expectedBlank": false
+      },
+      {
+        "id": "self1",
+        "label": "Self",
+        "section": "Secondary Insurance Information",
+        "selector": "[name='self1'], #self1",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "spouse1",
+        "label": "Spouse",
+        "section": "Secondary Insurance Information",
+        "selector": "[name='spouse1'], #spouse1",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "child1",
+        "label": "Child",
+        "section": "Secondary Insurance Information",
+        "selector": "[name='child1'], #child1",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "other1",
+        "label": "Other",
+        "section": "Secondary Insurance Information",
+        "selector": "[name='other1'], #other1",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "policyHoldersFirstName1",
+        "label": "Policy Holder's First Name",
+        "section": "Secondary Insurance Information",
+        "selector": "#policyHoldersFirstName1",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "policyHoldersLastName1",
+        "label": "Policy Holder's Last Name",
+        "section": "Secondary Insurance Information",
+        "selector": "#policyHoldersLastName1",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "dateOfBirth1",
+        "label": "Date of Birth",
+        "section": "Secondary Insurance Information",
+        "selector": "#dateOfBirth1",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "insuranceCompany1",
+        "label": "Insurance Company",
+        "section": "Secondary Insurance Information",
+        "selector": "#insuranceCompany1",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "policy1",
+        "label": "Policy #",
+        "section": "Secondary Insurance Information",
+        "selector": "#policy1",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "groupId1",
+        "label": "Group ID",
+        "section": "Secondary Insurance Information",
+        "selector": "#groupId1",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "priorAuthorizationCode1",
+        "label": "Prior Authorization Code",
+        "section": "Secondary Insurance Information",
+        "selector": "#priorAuthorizationCode1",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "billToPatientSelfpayMake",
+        "label": "BILL TO PATIENT (SELF-PAY)",
+        "section": "Bill to Patient",
+        "selector": "#billToPatientSelfpayMake, [name='billToPatientSelfpayMake']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox",
+        "expectedValidationError": "Bill to Patient cannot be checked if Bill to Insurance is checked (WARN_SELF_PAY_WITH_INSURANCE)"
+      },
+      {
+        "id": "cardholdersFirstName",
+        "label": "Cardholders First Name *",
+        "section": "Bill to Patient",
+        "selector": "#cardholdersFirstName",
+        "expected": "Madeline",
+        "expectedBlank": false
+      },
+      {
+        "id": "cardholdersLastName",
+        "label": "Cardholder's Last Name *",
+        "section": "Bill to Patient",
+        "selector": "#cardholdersLastName",
+        "expected": "Johnson",
+        "expectedBlank": false
+      },
+      {
+        "id": "creditCard",
+        "label": "Credit Card # *",
+        "section": "Bill to Patient",
+        "selector": "#creditCard",
+        "expected": "4111 1111 4555 11",
+        "expectedBlank": false,
+        "expectedValidationError": "Invalid credit card number"
+      },
+      {
+        "id": "expMmyy",
+        "label": "Exp. (MM/YY) *",
+        "section": "Bill to Patient",
+        "selector": "#expMmyy",
+        "expected": "3/30",
+        "expectedBlank": false
+      },
+      {
+        "id": "cvv",
+        "label": "CVV *",
+        "section": "Bill to Patient",
+        "selector": "#cvv",
+        "expected": "73",
+        "expectedBlank": false,
+        "expectedValidationError": "Invalid CVV"
+      },
+      {
+        "id": "zipCode2",
+        "label": "Zip Code *",
+        "section": "Bill to Patient",
+        "selector": "#zipCode2",
+        "expected": "91235",
+        "expectedBlank": false
+      },
+      {
+        "id": "biliaryTract",
+        "label": "Biliary Tract",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='biliaryTract'], #biliaryTract",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "bladder",
+        "label": "Bladder",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='bladder'], #bladder",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "breast",
+        "label": "Breast",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='breast'], #breast",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "cervical",
+        "label": "Cervical",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='cervical'], #cervical",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "centNervous",
+        "label": "Cent. Nervous",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='centNervous'], #centNervous",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "colorectal",
+        "label": "Colorectal",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='colorectal'], #colorectal",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "endometrial",
+        "label": "Endometrial",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='endometrial'], #endometrial",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "esophageal",
+        "label": "Esophageal",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='esophageal'], #esophageal",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "gastric",
+        "label": "Gastric",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='gastric'], #gastric",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "headAndNeck",
+        "label": "Head and Neck",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='headAndNeck'], #headAndNeck",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "hematologic",
+        "label": "Hematologic",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='hematologic'], #hematologic",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "hepatocellular",
+        "label": "Hepatocellular",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='hepatocellular'], #hepatocellular",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "melanomaskin",
+        "label": "Melanoma/Skin",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='melanomaskin'], #melanomaskin",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "nonsmallCellLung",
+        "label": "Non-Small Cell Lung Cancer",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='nonsmallCellLung'], #nonsmallCellLung",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "ovarian",
+        "label": "Ovarian",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='ovarian'], #ovarian",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "pancreatic",
+        "label": "Pancreatic",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='pancreatic'], #pancreatic",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "prostate",
+        "label": "Prostate",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='prostate'], #prostate",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "renalkidney",
+        "label": "Renal/Kidney",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='renalkidney'], #renalkidney",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "sarcoma",
+        "label": "Sarcoma",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='sarcoma'], #sarcoma",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "thyroid",
+        "label": "Thyroid",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='thyroid'], #thyroid",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "unknown",
+        "label": "Unknown Primary (CUP)",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='unknown'], #unknown",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "other2",
+        "label": "Other",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='other2'], #other2",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "otherText",
+        "label": "Other Text",
+        "section": "Current Cancer Diagnosis",
+        "selector": "#otherText",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "activeDiseaseMetastaticRelapsed",
+        "label": "Active disease (metastatic, relapsed, or refractory)",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='activeDiseaseMetastaticRelapsed']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "stableDiseaseOrUnderActive",
+        "label": "Stable Disease or Under Active Treatment",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='stableDiseaseOrUnderActive']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "noEvidenceOfDisease",
+        "label": "No evidence of disease",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='noEvidenceOfDisease']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "other3",
+        "label": "Other",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='other3'], #other3",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "otherText1",
+        "label": "Other Text",
+        "section": "Current Cancer Diagnosis",
+        "selector": "#otherText1",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "stage",
+        "label": "Stage",
+        "section": "Current Cancer Diagnosis",
+        "selector": "#stage",
+        "expected": "IV",
+        "expectedBlank": false
+      },
+      {
+        "id": "no",
+        "label": "No",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='no'], #no",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "yes",
+        "label": "Yes",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='yes'], #yes",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "unknown1",
+        "label": "Unknown",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='unknown1'], #unknown1",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "pleaseSpecifyTestsIfKnown",
+        "label": "Please specify test(s) (if known):",
+        "section": "Current Cancer Diagnosis",
+        "selector": "#pleaseSpecifyTestsIfKnown",
+        "expected": "Vx 312",
+        "expectedBlank": false
+      },
+      {
+        "id": "dateOfMostRecentTests",
+        "label": "Date Of Most Recent Tests",
+        "section": "Current Cancer Diagnosis",
+        "selector": "#dateOfMostRecentTests",
+        "expected": "1/10/2025",
+        "expectedBlank": false
+      },
+      {
+        "id": "primaryIcd10Codes",
+        "label": "Primary ICD-10 Codes",
+        "section": "Current Cancer Diagnosis",
+        "selector": "#primaryIcd10Codes",
+        "expected": "A01.00",
+        "expectedBlank": false,
+        "expectedValidationError": "ICD-10 codes for breast cancer fall between range C50–C50.9 (ERR_PRIMARY_ICD_BREAST_RANGE)"
+      },
+      {
+        "id": "secondaryIcd10Codes",
+        "label": "Secondary ICD-10 Codes",
+        "section": "Current Cancer Diagnosis",
+        "selector": "#secondaryIcd10Codes",
+        "expected": "C50.911",
+        "expectedBlank": false
+      },
+      {
+        "id": "comprehensiveDnaPanelRnaExpression",
+        "label": "Comprehensive DNA Panel, RNA Expression Panel, and Pathology-Driven Biomarker Analysis",
+        "section": "Testing Options",
+        "selector": "[name='comprehensiveDnaPanelRnaExpression']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "lag3Expression",
+        "label": "LAG-3 Expression",
+        "section": "Testing Options",
+        "selector": "[name='lag3Expression']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "tim3Expression",
+        "label": "TIM-3 Expression",
+        "section": "Testing Options",
+        "selector": "[name='tim3Expression']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "ctla4Expression",
+        "label": "CTLA-4 Expression",
+        "section": "Testing Options",
+        "selector": "[name='ctla4Expression']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "tmbTumorMutationalBurden",
+        "label": "TMB (Tumor Mutational Burden)",
+        "section": "Testing Options",
+        "selector": "[name='tmbTumorMutationalBurden']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "reportAsMutationsPerMegabase",
+        "label": "Report as mutations per megabase",
+        "section": "Testing Options",
+        "selector": "[name='reportAsMutationsPerMegabase']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "tieredLowIntermediateHigh",
+        "label": "Tiered: Low/Intermediate/High",
+        "section": "Testing Options",
+        "selector": "[name='tieredLowIntermediateHigh']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "includeFdaCheckpointTherapy",
+        "label": "Include FDA checkpoint therapy eligibility flag",
+        "section": "Testing Options",
+        "selector": "[name='includeFdaCheckpointTherapy']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "tissuelinkedMrdPanel",
+        "label": "Tissue-Linked MRD Panel",
+        "section": "Testing Options",
+        "selector": "[name='tissuelinkedMrdPanel']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "tissuefreeMrdPanelCrcspecific",
+        "label": "Tissue-Free MRD Panel (CRC-Specific)",
+        "section": "Testing Options",
+        "selector": "[name='tissuefreeMrdPanelCrcspecific']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "combinedMrdPanelTissueLiquid",
+        "label": "Combined MRD Panel (Tissue + Liquid Biopsy)",
+        "section": "Testing Options",
+        "selector": "[name='combinedMrdPanelTissueLiquid']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "monthlyEvery4Weeks",
+        "label": "Monthly (every 4 weeks)",
+        "section": "Testing Options",
+        "selector": "[name='monthlyEvery4Weeks']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "quarterlyEvery3Months",
+        "label": "Quarterly (every 3 months)",
+        "section": "Testing Options",
+        "selector": "[name='quarterlyEvery3Months']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "bimonthlyEvery8Weeks",
+        "label": "Bi-monthly (every 8 weeks)",
+        "section": "Testing Options",
+        "selector": "[name='bimonthlyEvery8Weeks']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "semiannualEvery6Months",
+        "label": "Semi-annual (every 6 months)",
+        "section": "Testing Options",
+        "selector": "[name='semiannualEvery6Months']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "totalNumberOfCollections",
+        "label": "Total number of collections:",
+        "section": "Testing Options",
+        "selector": "#totalNumberOfCollections",
+        "expected": "4",
+        "expectedBlank": false
+      },
+      {
+        "id": "comprehensiveDnarnaAnalysis",
+        "label": "Comprehensive DNA+RNA Analysis (Tumor + Normal)",
+        "section": "Testing Options",
+        "selector": "[name='comprehensiveDnarnaAnalysis']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "dnarnaTumoronlyStudy",
+        "label": "DNA+RNA Tumor-Only Study",
+        "section": "Testing Options",
+        "selector": "[name='dnarnaTumoronlyStudy']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "dnaTumoronlyStudy",
+        "label": "DNA Tumor-Only Study",
+        "section": "Testing Options",
+        "selector": "[name='dnaTumoronlyStudy']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "hematologicDnaStudy",
+        "label": "Hematologic DNA Study",
+        "section": "Testing Options",
+        "selector": "[name='hematologicDnaStudy']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "rnaStudySolidOrHeme",
+        "label": "RNA Study (Solid or Heme)",
+        "section": "Testing Options",
+        "selector": "[name='rnaStudySolidOrHeme']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "liquidBiopsyCirculatingDna",
+        "label": "Liquid Biopsy (Circulating DNA)",
+        "section": "Testing Options",
+        "selector": "[name='liquidBiopsyCirculatingDna']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "hereditaryCancerPanel",
+        "label": "Hereditary Cancer Panel",
+        "section": "Testing Options",
+        "selector": "[name='hereditaryCancerPanel']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox",
+        "expectedValidationError": "Hereditary Cancer Panel must be checked if Ashkenazi Jewish is checked (ERR_HEREDITARY_PANEL_REQUIRED)"
+      },
+      {
+        "id": "extendedHereditaryCancerPanel",
+        "label": "Extended Hereditary Cancer Panel",
+        "section": "Testing Options",
+        "selector": "[name='extendedHereditaryCancerPanel']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox",
+        "expectedValidationError": "Extended Hereditary Cancer Panel must be checked if Ashkenazi Jewish is checked (ERR_EXTENDED_HEREDITARY_PANEL_REQUIRED)"
+      },
+      {
+        "id": "ashkenaziJewish",
+        "label": "Ashkenazi Jewish",
+        "section": "Ancestry",
+        "selector": "[name='ashkenaziJewish']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "asian",
+        "label": "Asian",
+        "section": "Ancestry",
+        "selector": "[name='asian']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "blackafrican",
+        "label": "Black/African",
+        "section": "Ancestry",
+        "selector": "[name='blackafrican']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "hispaniclatino",
+        "label": "Hispanic/Latino",
+        "section": "Ancestry",
+        "selector": "[name='hispaniclatino']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "middleEastern",
+        "label": "Middle Eastern",
+        "section": "Ancestry",
+        "selector": "[name='middleEastern']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "nativeAmerican",
+        "label": "Native American",
+        "section": "Ancestry",
+        "selector": "[name='nativeAmerican']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "pacificIslander",
+        "label": "Pacific Islander",
+        "section": "Ancestry",
+        "selector": "[name='pacificIslander']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "whiteNonhispanic",
+        "label": "White (Non-Hispanic)",
+        "section": "Ancestry",
+        "selector": "[name='whiteNonhispanic']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "other4",
+        "label": "Other",
+        "section": "Ancestry",
+        "selector": "[name='other4'], #other4",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "otherPleaseSpecify",
+        "label": "Other (please specify):",
+        "section": "Ancestry",
+        "selector": "#otherPleaseSpecify",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "none",
+        "label": "None",
+        "section": "History",
+        "selector": "[name='none']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "adopted",
+        "label": "Adopted",
+        "section": "History",
+        "selector": "[name='adopted']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "history_row1_relationship",
+        "label": "Family History Row 1 - Relationship",
+        "section": "History",
+        "selector": "tbody tr:nth-child(1) td:nth-child(2) input, tr:nth-child(1) input[type='text'], tr:nth-child(1) td:nth-child(2)",
+        "expected": "Mother",
+        "expectedBlank": false
+      },
+      {
+        "id": "history_row1_maternal",
+        "label": "Family History Row 1 - Maternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(1) td:nth-child(3) input[type='checkbox'], tr:nth-child(1) [name*='maternal']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "history_row1_paternal",
+        "label": "Family History Row 1 - Paternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(1) td:nth-child(4) input[type='checkbox'], tr:nth-child(1) [name*='paternal']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "history_row1_age",
+        "label": "Family History Row 1 - Age at Diagnosis",
+        "section": "History",
+        "selector": "tbody tr:nth-child(1) td:nth-child(5) input, tr:nth-child(1) td:nth-child(5)",
+        "expected": "45",
+        "expectedBlank": false
+      },
+      {
+        "id": "history_row1_details",
+        "label": "Family History Row 1 - Relevant Details",
+        "section": "History",
+        "selector": "tbody tr:nth-child(1) td:nth-child(6) input, tr:nth-child(1) td:nth-child(6)",
+        "expected": "Ovarian Cancer",
+        "expectedBlank": false
+      },
+      {
+        "id": "history_row2_relationship",
+        "label": "Family History Row 2 - Relationship",
+        "section": "History",
+        "selector": "tbody tr:nth-child(2) td:nth-child(2) input, tr:nth-child(2) input[type='text'], tr:nth-child(2) td:nth-child(2)",
+        "expected": "Father",
+        "expectedBlank": false
+      },
+      {
+        "id": "history_row2_maternal",
+        "label": "Family History Row 2 - Maternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(2) td:nth-child(3) input[type='checkbox'], tr:nth-child(2) [name*='maternal']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "history_row2_paternal",
+        "label": "Family History Row 2 - Paternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(2) td:nth-child(4) input[type='checkbox'], tr:nth-child(2) [name*='paternal']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "history_row2_age",
+        "label": "Family History Row 2 - Age at Diagnosis",
+        "section": "History",
+        "selector": "tbody tr:nth-child(2) td:nth-child(5) input, tr:nth-child(2) td:nth-child(5)",
+        "expected": "60",
+        "expectedBlank": false
+      },
+      {
+        "id": "history_row2_details",
+        "label": "Family History Row 2 - Relevant Details",
+        "section": "History",
+        "selector": "tbody tr:nth-child(2) td:nth-child(6) input, tr:nth-child(2) td:nth-child(6)",
+        "expected": "Prostate Cancer",
+        "expectedBlank": false
+      },
+      {
+        "id": "history_row3_relationship",
+        "label": "Family History Row 3 - Relationship",
+        "section": "History",
+        "selector": "tbody tr:nth-child(3) td:nth-child(2) input, tr:nth-child(3) input[type='text'], tr:nth-child(3) td:nth-child(2)",
+        "expected": "Great Aunt",
+        "expectedBlank": false
+      },
+      {
+        "id": "history_row3_maternal",
+        "label": "Family History Row 3 - Maternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(3) td:nth-child(3) input[type='checkbox'], tr:nth-child(3) [name*='maternal']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "history_row3_paternal",
+        "label": "Family History Row 3 - Paternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(3) td:nth-child(4) input[type='checkbox'], tr:nth-child(3) [name*='paternal']",
+        "expected": "checked",
+        "expectedBlank": false,
+        "type": "checkbox"
+      },
+      {
+        "id": "history_row3_age",
+        "label": "Family History Row 3 - Age at Diagnosis",
+        "section": "History",
+        "selector": "tbody tr:nth-child(3) td:nth-child(5) input, tr:nth-child(3) td:nth-child(5)",
+        "expected": "63",
+        "expectedBlank": false
+      },
+      {
+        "id": "history_row3_details",
+        "label": "Family History Row 3 - Relevant Details",
+        "section": "History",
+        "selector": "tbody tr:nth-child(3) td:nth-child(6) input, tr:nth-child(3) td:nth-child(6)",
+        "expected": "Breast Cancer",
+        "expectedBlank": false
+      },
+      {
+        "id": "history_row4_relationship",
+        "label": "Family History Row 4 - Relationship",
+        "section": "History",
+        "selector": "tbody tr:nth-child(4) td:nth-child(2) input, tr:nth-child(4) td:nth-child(2)",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "history_row4_maternal",
+        "label": "Family History Row 4 - Maternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(4) td:nth-child(3) input[type='checkbox'], tr:nth-child(4) [name*='maternal']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "history_row4_paternal",
+        "label": "Family History Row 4 - Paternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(4) td:nth-child(4) input[type='checkbox'], tr:nth-child(4) [name*='paternal']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "history_row4_age",
+        "label": "Family History Row 4 - Age at Diagnosis",
+        "section": "History",
+        "selector": "tbody tr:nth-child(4) td:nth-child(5) input, tr:nth-child(4) td:nth-child(5)",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "history_row4_details",
+        "label": "Family History Row 4 - Relevant Details",
+        "section": "History",
+        "selector": "tbody tr:nth-child(4) td:nth-child(6) input, tr:nth-child(4) td:nth-child(6)",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "providerSignature",
+        "label": "Provider Signature",
+        "section": "Authorization and Consent Information",
+        "selector": "#providerSignature, [name='providerSignature']",
+        "expected": "SIGNED",
+        "expectedBlank": false,
+        "expectedValidationError": "Validation required"
+      },
+      {
+        "id": "providerSignatureDate",
+        "label": "Provider Signature Date",
+        "section": "Authorization and Consent Information",
+        "selector": "#providerSignatureDate, #providerSignatureDateMmddyyyy, [name='providerSignatureDate']",
+        "expected": "31/52/025",
+        "expectedBlank": false,
+        "expectedValidationError": "Invalid date"
+      },
+      {
+        "id": "validateProviderSignature",
+        "label": "Validate",
+        "section": "Authorization and Consent Information",
+        "selector": "#validate, [name='validate']",
+        "expected": "unchecked",
+        "expectedBlank": true,
+        "type": "checkbox"
+      },
+      {
+        "id": "pathologyInstitutionName",
+        "label": "Pathology Institution Name",
+        "section": "Pathology Information",
+        "selector": "#pathologyInstitutionName, [name='pathologyInstitutionName']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "pathologyInstitutionAddress",
+        "label": "Pathology Institution Address",
+        "section": "Pathology Information",
+        "selector": "#pathologyInstitutionAddress, [name='pathologyInstitutionAddress']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "pathologyInstitutionCity",
+        "label": "Pathology Institution City",
+        "section": "Pathology Information",
+        "selector": "#pathologyInstitutionCity, [name='pathologyInstitutionCity']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "pathologyInstitutionState",
+        "label": "Pathology Institution State",
+        "section": "Pathology Information",
+        "selector": "#pathologyInstitutionState, [name='pathologyInstitutionState']",
+        "expected": "CA",
+        "expectedBlank": false
+      },
+      {
+        "id": "pathologyInstitutionZip",
+        "label": "Pathology Institution Zip",
+        "section": "Pathology Information",
+        "selector": "#pathologyInstitutionZip, [name='pathologyInstitutionZip']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "pathologyInstitutionPhone",
+        "label": "Pathology Institution Phone",
+        "section": "Pathology Information",
+        "selector": "#pathologyInstitutionPhone, [name='pathologyInstitutionPhone']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "pathologyInstitutionEmail",
+        "label": "Pathology Institution Email",
+        "section": "Pathology Information",
+        "selector": "#pathologyInstitutionEmail, [name='pathologyInstitutionEmail']",
+        "expected": "",
+        "expectedBlank": true
+      },
+      {
+        "id": "currentMedications",
+        "label": "Current Medications",
+        "section": "Pathology Information",
+        "selector": "#currentMedications, [name='currentMedications']",
+        "expected": "",
+        "expectedBlank": true
+      }
+    ]
+  }
+}
