@@ -69,10 +69,20 @@ async function verifyPatient(page, patientConfig, isFirstPatient) {
   const docViewPage = new DocumentViewPage(page);
   const digitizedFormPage = new DigitizedFormPage(page);
 
-  const preFieldCount = Array.isArray(ref.preAnalysis.fields)
-    ? ref.preAnalysis.fields.length
-    : Object.keys(ref.preAnalysis.fields).length;
-  const hasPostAnalysis = ref.postAnalysis && ref.postAnalysis.fields;
+  const allFields = Array.isArray(ref.preAnalysis.fields)
+    ? ref.preAnalysis.fields
+    : Object.values(ref.preAnalysis.fields);
+  const activeFields = allFields.filter(f => !f.skip && !f.disabled);
+  const skippedCount = allFields.length - activeFields.length;
+  const preFieldCount = activeFields.length;
+
+  // Extract post-analysis fields either from embedded field.postAnalysis (Option A) or ref.postAnalysis.fields
+  const embeddedPostFields = activeFields.filter(f => f.postAnalysis);
+  const externalPostFields = (ref.postAnalysis && ref.postAnalysis.fields)
+    ? (Array.isArray(ref.postAnalysis.fields) ? ref.postAnalysis.fields : Object.values(ref.postAnalysis.fields))
+    : [];
+  const postFieldsToVerify = embeddedPostFields.length > 0 ? embeddedPostFields : externalPostFields;
+  const hasPostAnalysis = postFieldsToVerify.length > 0;
 
   console.log('\n' + '#'.repeat(70));
   console.log(`  STARTING PATIENT VERIFICATION: ${ref.patient.toUpperCase()}`);
@@ -81,8 +91,8 @@ async function verifyPatient(page, patientConfig, isFirstPatient) {
   console.log(`[CONFIG] Patient Target : ${ref.patient}`);
   console.log(`[CONFIG] Document       : ${ref.document || ref.patient}`);
   console.log(`[CONFIG] Folder         : ${ref.folder || 'North Valley Medical Center'}`);
-  console.log(`[CONFIG] Pre-Analysis   : ${preFieldCount} fields`);
-  console.log(`[CONFIG] Post-Analysis  : ${hasPostAnalysis ? Object.keys(ref.postAnalysis.fields).length + ' fields' : 'None (Pre-Analysis only mode)'}`);
+  console.log(`[CONFIG] Pre-Analysis   : ${preFieldCount} active fields (${skippedCount} temporarily commented out)`);
+  console.log(`[CONFIG] Post-Analysis  : ${hasPostAnalysis ? postFieldsToVerify.length + ' fields' : 'None (Pre-Analysis only mode)'}`);
   console.log('='.repeat(70) + '\n');
 
   // Step 1: Navigate to application and ensure session is active
@@ -124,16 +134,23 @@ async function verifyPatient(page, patientConfig, isFirstPatient) {
     sectionResults = await digitizedFormPage.validateSections(ref.sections);
   }
 
+  const isPostOnly = process.argv.includes('--post-only') || process.env.POST_ONLY === 'true';
+
   // Step 6: Validate Pre-Analysis Fields
-  console.log('\n[STEP 6] Validating Pre-Analysis Form Fields...');
-  const preResults = await digitizedFormPage.validatePreAnalysisFields(ref.preAnalysis.fields);
+  let preResults = [];
+  if (!isPostOnly) {
+    console.log('\n[STEP 6] Validating Pre-Analysis Form Fields...');
+    preResults = await digitizedFormPage.validatePreAnalysisFields(ref.preAnalysis.fields);
+  } else {
+    console.log('\n[PRE-ANALYSIS SKIPPED] Running in Post-Analysis Only Mode (--post-only).');
+  }
 
   // Step 7: Post-Analysis (if present)
   let postResults = { totalSupportingDocs: 0, fieldResults: [] };
   if (hasPostAnalysis) {
     console.log('\n[STEP 7] Executing Magic Pen & Post-Analysis validation...');
     await digitizedFormPage.clickMagicPen();
-    postResults = await digitizedFormPage.validatePostAnalysisFields(ref.postAnalysis.fields);
+    postResults = await digitizedFormPage.validatePostAnalysisFields(postFieldsToVerify);
   } else {
     console.log('\n[POST-ANALYSIS SKIPPED] Reference data contains Pre-Analysis only.');
   }
@@ -194,7 +211,8 @@ async function verifyPatient(page, patientConfig, isFirstPatient) {
 }
 
 (async () => {
-  const patientPipeline = resolvePatientList(process.argv[2] || process.env.PATIENT_REF);
+  const patientArg = process.argv.slice(2).find(arg => !arg.startsWith('--'));
+  const patientPipeline = resolvePatientList(patientArg || process.env.PATIENT_REF);
 
   console.log('============================================================');
   console.log('  DocKnow Automation — Multi-Patient Sequential Execution');

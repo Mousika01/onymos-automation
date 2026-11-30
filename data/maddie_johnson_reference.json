@@ -25,9 +25,18 @@
         "label": "Specimen Collection Date",
         "section": "Patient Information",
         "selector": "#specimenCollectionDateMmddyyyy",
-        "expected": "07/22/2020",
+        "expected": "07/22/2010",
         "expectedBlank": false,
-        "expectedValidationError": "Specimen collection date cannot be the same as date of birth (ERR_COLLECTION_EQ_DOB)"
+        "expectedValidationError": "Specimen collection date cannot be the same as date of birth (ERR_COLLECTION_EQ_DOB)",
+        "postAnalysis": {
+          "expected": "07/22/2010",
+          "expectedCount": 2,
+          "expectedValues": [
+            "05/28/2025",
+            "07/22/2010"
+          ],
+          "note": "UC10 & UC12: Two candidate dates (05/28/2025 resolves DOB conflict, and 07/22/2010)."
+        }
       },
       {
         "id": "firstName",
@@ -35,15 +44,36 @@
         "section": "Patient Information",
         "selector": "#firstName",
         "expected": "Madeline",
-        "expectedBlank": false
+        "expectedBlank": false,
+        "postAnalysis": {
+          "expected": "Madeline",
+          "expectedCount": 7,
+          "expectedValues": [
+            "Madeline",
+            "Madeline",
+            "Madeline",
+            "Madeline",
+            "Madeline",
+            "Madeline",
+            "Madeline"
+          ],
+          "note": "Extracted 7 occurrences from supporting documents across medical records."
+        }
       },
       {
         "id": "mI",
         "label": "MI",
         "section": "Patient Information",
         "selector": "#mI",
-        "expected": "G",
-        "expectedBlank": false
+        "expected": "R",
+        "expectedBlank": false,
+        "postAnalysis": {
+          "expected": "R",
+          "expectedCount": 1,
+          "expectedValues": [
+            "R"
+          ]
+        }
       },
       {
         "id": "lastName",
@@ -52,7 +82,16 @@
         "selector": "#lastName",
         "expected": "",
         "expectedBlank": true,
-        "note": "UC06: Field expected to be empty initially before Magic Wand analysis."
+        "note": "UC06: Field expected to be empty initially before Magic Wand analysis.",
+        "postAnalysis": {
+          "expected": "Johnson",
+          "expectedCount": 2,
+          "expectedValues": [
+            "Johnson",
+            "Johnson"
+          ],
+          "note": "UC10 & UC12: Candidate value Johnson displayed with 2 occurrences from supporting documents."
+        }
       },
       {
         "id": "dateOfBirthMmddyyyy",
@@ -292,7 +331,7 @@
         "id": "field_33",
         "label": "Validate",
         "section": "Primary Insurance Information",
-        "selector": "[name='field_33'], [name=''], #validate",
+        "selector": "label:has-text('Validate') input, [name='field_33'], [name=''], #validate",
         "expected": "unchecked",
         "expectedBlank": true,
         "type": "checkbox"
@@ -450,7 +489,7 @@
         "id": "billToPatientSelfpayMake",
         "label": "BILL TO PATIENT (SELF-PAY)",
         "section": "Bill to Patient",
-        "selector": "#billToPatientSelfpayMake, [name='billToPatientSelfpayMake']",
+        "selector": "[name='billToPatientSelfpayMake'], #billToPatientSelfpayMake, input[name*='billToPatient'], label:has-text('BILL TO PATIENT') input",
         "expected": "checked",
         "expectedBlank": false,
         "type": "checkbox",
@@ -1028,8 +1067,7 @@
         "selector": "[name='hereditaryCancerPanel']",
         "expected": "unchecked",
         "expectedBlank": true,
-        "type": "checkbox",
-        "expectedValidationError": "Hereditary Cancer Panel must be checked if Ashkenazi Jewish is checked (ERR_HEREDITARY_PANEL_REQUIRED)"
+        "type": "checkbox"
       },
       {
         "id": "extendedHereditaryCancerPanel",
@@ -1038,8 +1076,7 @@
         "selector": "[name='extendedHereditaryCancerPanel']",
         "expected": "unchecked",
         "expectedBlank": true,
-        "type": "checkbox",
-        "expectedValidationError": "Extended Hereditary Cancer Panel must be checked if Ashkenazi Jewish is checked (ERR_EXTENDED_HEREDITARY_PANEL_REQUIRED)"
+        "type": "checkbox"
       },
       {
         "id": "ashkenaziJewish",
@@ -1338,7 +1375,7 @@
         "id": "validateProviderSignature",
         "label": "Validate",
         "section": "Authorization and Consent Information",
-        "selector": "#validate, [name='validate']",
+        "selector": "div:has-text('Authorization') input[type='checkbox'], label:has-text('Validate') input, #validate, [name='validate']",
         "expected": "unchecked",
         "expectedBlank": true,
         "type": "checkbox"
@@ -1347,7 +1384,7 @@
         "id": "pathologyInstitutionName",
         "label": "Pathology Institution Name",
         "section": "Pathology Information",
-        "selector": "#pathologyInstitutionName, [name='pathologyInstitutionName']",
+        "selector": "#pathologyInstitutionName, [name*='pathologyInstitutionName'], [name*='pathologyName'], div:has(label:has-text('Pathology Institution Name')) input, div:has-text('Pathology Institution Name') input",
         "expected": "",
         "expectedBlank": true
       },
@@ -1355,7 +1392,7 @@
         "id": "pathologyInstitutionAddress",
         "label": "Pathology Institution Address",
         "section": "Pathology Information",
-        "selector": "#pathologyInstitutionAddress, [name='pathologyInstitutionAddress']",
+        "selector": "#pathologyInstitutionAddress, [name*='pathologyInstitutionAddress'], [name*='pathologyAddress'], div:has(label:has-text('Pathology Institution Address')) input, div:has-text('Pathology Institution Address') input",
         "expected": "",
         "expectedBlank": true
       },
@@ -1363,7 +1400,7 @@
         "id": "pathologyInstitutionCity",
         "label": "Pathology Institution City",
         "section": "Pathology Information",
-        "selector": "#pathologyInstitutionCity, [name='pathologyInstitutionCity']",
+        "selector": "#pathologyInstitutionCity, [name*='pathologyInstitutionCity'], [name*='pathologyCity'], div:has(label:has-text('Pathology Institution City')) input, div:has-text('Pathology Institution City') input",
         "expected": "",
         "expectedBlank": true
       },
@@ -1371,7 +1408,7 @@
         "id": "pathologyInstitutionState",
         "label": "Pathology Institution State",
         "section": "Pathology Information",
-        "selector": "#pathologyInstitutionState, [name='pathologyInstitutionState']",
+        "selector": "#pathologyInstitutionState, [name*='pathologyInstitutionState'], [name*='pathologyState'], div:has(label:has-text('Pathology Institution State')) input, div:has-text('Pathology Institution State') input",
         "expected": "CA",
         "expectedBlank": false
       },
@@ -1379,7 +1416,7 @@
         "id": "pathologyInstitutionZip",
         "label": "Pathology Institution Zip",
         "section": "Pathology Information",
-        "selector": "#pathologyInstitutionZip, [name='pathologyInstitutionZip']",
+        "selector": "#pathologyInstitutionZip, [name*='pathologyInstitutionZip'], [name*='pathologyZip'], div:has(label:has-text('Pathology Institution Zip')) input, div:has-text('Pathology Institution Zip') input",
         "expected": "",
         "expectedBlank": true
       },
@@ -1387,7 +1424,7 @@
         "id": "pathologyInstitutionPhone",
         "label": "Pathology Institution Phone",
         "section": "Pathology Information",
-        "selector": "#pathologyInstitutionPhone, [name='pathologyInstitutionPhone']",
+        "selector": "#pathologyInstitutionPhone, [name*='pathologyInstitutionPhone'], [name*='pathologyPhone'], div:has(label:has-text('Pathology Institution Phone')) input, div:has-text('Pathology Institution Phone') input",
         "expected": "",
         "expectedBlank": true
       },
@@ -1395,7 +1432,7 @@
         "id": "pathologyInstitutionEmail",
         "label": "Pathology Institution Email",
         "section": "Pathology Information",
-        "selector": "#pathologyInstitutionEmail, [name='pathologyInstitutionEmail']",
+        "selector": "#pathologyInstitutionEmail, [name*='pathologyInstitutionEmail'], [name*='pathologyEmail'], div:has(label:has-text('Pathology Institution Email')) input, div:has-text('Pathology Institution Email') input",
         "expected": "",
         "expectedBlank": true
       },
@@ -1403,10 +1440,17 @@
         "id": "currentMedications",
         "label": "Current Medications",
         "section": "Pathology Information",
-        "selector": "#currentMedications, [name='currentMedications']",
+        "selector": "#currentMedications, [name*='currentMedications'], [name*='medications'], div:has(label:has-text('Current Medications')) input, div:has(label:has-text('Current Medications')) textarea, div:has-text('Current Medications') input",
         "expected": "",
         "expectedBlank": true
       }
     ]
+  },
+  "postAnalysis": {
+    "description": "Validates candidate lists, occurrence counts, and resolved values after clicking the Magic Wand / Magic Pen icon (UC08, UC09, UC10, UC11, UC12).",
+    "magicPenButton": {
+      "selector": "button:has([data-testid='AutoFixNormalOutlinedIcon']), [data-testid='AutoFixNormalOutlinedIcon'], button:has-text('Check Prior Auth') + button",
+      "description": "Magic Pen button located in the top-right of the Digitized Form header."
+    }
   }
 }

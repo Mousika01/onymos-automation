@@ -59,9 +59,10 @@
         "id": "lastName",
         "label": "Last Name",
         "section": "Patient Information",
-        "selector": "#lastName, [name='lastName']",
+        "selector": "#lastName, [name=\"lastName\"], div:has(label:has-text(\"Last Name\")) input",
         "expected": "Fossum",
-        "expectedBlank": false
+        "expectedBlank": false,
+        "note": "UC06: Field expected to be empty initially before Magic Wand analysis."
       },
       {
         "id": "dateOfBirthMmddyyyy",
@@ -169,7 +170,7 @@
         "label": "Institution",
         "section": "Ordering Physician Information",
         "selector": "#institution, [name='institution']",
-        "expected": "Bayside Oncology Associat",
+        "expected": "Bayside Oncology Associates",
         "expectedBlank": false
       },
       {
@@ -290,26 +291,26 @@
         "type": "checkbox"
       },
       {
-        "id": "policyHolderFirstName",
+        "id": "policyHoldersFirstName",
         "label": "Policy Holder's First Name *",
         "section": "Primary Insurance Information",
-        "selector": "#policyHolderFirstName, [name='policyHolderFirstName']",
+        "selector": "#policyHoldersFirstName, #policyHolderFirstName",
         "expected": "Casey",
         "expectedBlank": false
       },
       {
-        "id": "policyHolderLastName",
+        "id": "policyHoldersLastName",
         "label": "Policy Holder's Last Name *",
         "section": "Primary Insurance Information",
-        "selector": "#policyHolderLastName, [name='policyHolderLastName']",
+        "selector": "#policyHoldersLastName, #policyHolderLastName",
         "expected": "Fossum",
         "expectedBlank": false
       },
       {
-        "id": "policyHolderDob",
+        "id": "dateOfBirth",
         "label": "Date of Birth *",
         "section": "Primary Insurance Information",
-        "selector": "#policyHolderDob, #dateOfBirthMmddyyyy1, [name='policyHolderDob']",
+        "selector": "#dateOfBirth, #policyHolderDob",
         "expected": "05/06/1976",
         "expectedBlank": false
       },
@@ -317,15 +318,15 @@
         "id": "insuranceCompany",
         "label": "Insurance Company *",
         "section": "Primary Insurance Information",
-        "selector": "#insuranceCompany, [name='insuranceCompany']",
+        "selector": "#insuranceCompany",
         "expected": "Cigna",
         "expectedBlank": false
       },
       {
-        "id": "policyNumber",
+        "id": "policy",
         "label": "Policy # *",
         "section": "Primary Insurance Information",
-        "selector": "#policyNumber, #policy, [name='policyNumber']",
+        "selector": "#policy, #policyNumber",
         "expected": "5841298",
         "expectedBlank": false
       },
@@ -333,7 +334,7 @@
         "id": "groupId",
         "label": "Group ID *",
         "section": "Primary Insurance Information",
-        "selector": "#groupId, [name='groupId']",
+        "selector": "#groupId",
         "expected": "CG-88214",
         "expectedBlank": false
       },
@@ -341,7 +342,7 @@
         "id": "priorAuthorizationCode",
         "label": "Prior Authorization Code *",
         "section": "Primary Insurance Information",
-        "selector": "#priorAuthorizationCode, [name='priorAuthorizationCode']",
+        "selector": "#priorAuthorizationCode",
         "expected": "",
         "expectedBlank": true,
         "expectedValidationError": "Field cannot be empty"
@@ -383,26 +384,26 @@
         "type": "checkbox"
       },
       {
-        "id": "policyHolderFirstName1",
+        "id": "policyHoldersFirstName1",
         "label": "Policy Holder's First Name",
         "section": "Secondary Insurance Information",
-        "selector": "#policyHolderFirstName1, [name='policyHolderFirstName1']",
+        "selector": "#policyHoldersFirstName1, #policyHolderFirstName1",
         "expected": "",
         "expectedBlank": true
       },
       {
-        "id": "policyHolderLastName1",
+        "id": "policyHoldersLastName1",
         "label": "Policy Holder's Last Name",
         "section": "Secondary Insurance Information",
-        "selector": "#policyHolderLastName1, [name='policyHolderLastName1']",
+        "selector": "#policyHoldersLastName1, #policyHolderLastName1",
         "expected": "",
         "expectedBlank": true
       },
       {
-        "id": "policyHolderDob1",
+        "id": "dateOfBirth1",
         "label": "Date of Birth",
         "section": "Secondary Insurance Information",
-        "selector": "#policyHolderDob1, #dateOfBirthMmddyyyy2, [name='policyHolderDob1']",
+        "selector": "#dateOfBirth1, #policyHolderDob1",
         "expected": "",
         "expectedBlank": true
       },
@@ -410,15 +411,15 @@
         "id": "insuranceCompany1",
         "label": "Insurance Company",
         "section": "Secondary Insurance Information",
-        "selector": "#insuranceCompany1, [name='insuranceCompany1']",
+        "selector": "#insuranceCompany1",
         "expected": "",
         "expectedBlank": true
       },
       {
-        "id": "policyNumber1",
+        "id": "policy1",
         "label": "Policy #",
         "section": "Secondary Insurance Information",
-        "selector": "#policyNumber1, #policy1, [name='policyNumber1']",
+        "selector": "#policy1, #policyNumber1",
         "expected": "",
         "expectedBlank": true
       },
@@ -426,7 +427,7 @@
         "id": "groupId1",
         "label": "Group ID",
         "section": "Secondary Insurance Information",
-        "selector": "#groupId1, [name='groupId1']",
+        "selector": "#groupId1",
         "expected": "",
         "expectedBlank": true
       },
@@ -434,15 +435,15 @@
         "id": "priorAuthorizationCode1",
         "label": "Prior Authorization Code",
         "section": "Secondary Insurance Information",
-        "selector": "#priorAuthorizationCode1, [name='priorAuthorizationCode1']",
+        "selector": "#priorAuthorizationCode1",
         "expected": "",
         "expectedBlank": true
       },
       {
-        "id": "billToPatientSelfPay",
+        "id": "billToPatientSelfpayMake",
         "label": "BILL TO PATIENT (SELF-PAY)",
         "section": "Bill to Patient",
-        "selector": "#billToPatientSelfPay, [name='billToPatientSelfPay'], #billToPatient",
+        "selector": "[name='billToPatientSelfpayMake'], #billToPatientSelfpayMake, input[name*='billToPatient'], label:has-text('BILL TO PATIENT') input",
         "expected": "unchecked",
         "expectedBlank": true,
         "type": "checkbox"
@@ -451,7 +452,7 @@
         "id": "cardholdersFirstName",
         "label": "Cardholders First Name",
         "section": "Bill to Patient",
-        "selector": "#cardholdersFirstName, [name='cardholdersFirstName']",
+        "selector": "#cardholdersFirstName",
         "expected": "",
         "expectedBlank": true
       },
@@ -459,23 +460,23 @@
         "id": "cardholdersLastName",
         "label": "Cardholder's Last Name",
         "section": "Bill to Patient",
-        "selector": "#cardholdersLastName, [name='cardholdersLastName']",
+        "selector": "#cardholdersLastName",
         "expected": "",
         "expectedBlank": true
       },
       {
-        "id": "creditCardNumber",
+        "id": "creditCard",
         "label": "Credit Card #",
         "section": "Bill to Patient",
-        "selector": "#creditCardNumber, #creditCard, [name='creditCardNumber']",
+        "selector": "#creditCard, #creditCardNumber",
         "expected": "",
         "expectedBlank": true
       },
       {
-        "id": "expMmYy",
+        "id": "expMmyy",
         "label": "Exp. (MM/YY)",
         "section": "Bill to Patient",
-        "selector": "#expMmYy, #expirationDate, [name='expMmYy']",
+        "selector": "#expMmyy, #expMmYy",
         "expected": "",
         "expectedBlank": true
       },
@@ -483,7 +484,7 @@
         "id": "cvv",
         "label": "CVV",
         "section": "Bill to Patient",
-        "selector": "#cvv, [name='cvv']",
+        "selector": "#cvv",
         "expected": "",
         "expectedBlank": true
       },
@@ -491,7 +492,7 @@
         "id": "zipCode2",
         "label": "Zip Code",
         "section": "Bill to Patient",
-        "selector": "#zipCode2, [name='zipCode2']",
+        "selector": "#zipCode2",
         "expected": "",
         "expectedBlank": true
       }

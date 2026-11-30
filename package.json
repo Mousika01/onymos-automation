@@ -5,6 +5,8 @@
   "main": "scripts/run_verification.js",
   "scripts": {
     "start": "node scripts/run_verification.js",
+    "test:post": "node scripts/run_verification.js --post-only",
+    "test:post:maddie": "node scripts/run_verification.js maddie --post-only",
     "test": "cucumber-js",
     "test:maddie": "cucumber-js features/docknow_maddie_johnson.feature",
     "test:casey": "cucumber-js features/docknow_casey_fossum.feature",

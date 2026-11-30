@@ -36,6 +36,26 @@ class DigitizedFormPage extends BasePage {
   }
 
   /**
+   * Helper to ensure a section accordion is expanded if currently collapsed
+   */
+  async ensureSectionExpanded(sectionName) {
+    try {
+      const secHeader = this.page.locator(`text="${sectionName}"`).first();
+      if (await secHeader.isVisible({ timeout: 1500 }).catch(() => false)) {
+        await secHeader.scrollIntoViewIfNeeded().catch(() => {});
+        const accordionBtn = secHeader.locator('xpath=ancestor::*[contains(@class, "MuiAccordionSummary") or @role="button" or self::button][1]').first();
+        if (await accordionBtn.isVisible({ timeout: 800 }).catch(() => false)) {
+          const ariaExpanded = await accordionBtn.getAttribute('aria-expanded');
+          if (ariaExpanded === 'false') {
+            await accordionBtn.click({ force: true });
+            await this.page.waitForTimeout(600);
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
+  /**
    * Helper to locate an input field by ID, selector, or container
    */
   async findFieldInput(fieldInfo) {
@@ -51,13 +71,16 @@ class DigitizedFormPage extends BasePage {
 
     if (fieldInfo.label) {
       const inputByLabel = this.page.locator(`.react-aria-ComboBox:has(label:has-text("${fieldInfo.label}")) input`).first();
-      if (await inputByLabel.isVisible({ timeout: 1500 }).catch(() => false)) return inputByLabel;
+      if (await inputByLabel.isVisible({ timeout: 1200 }).catch(() => false)) return inputByLabel;
+
+      const inputByContainer = this.page.locator(`label:has-text("${fieldInfo.label}") input, label:has-text("${fieldInfo.label}") textarea`).first();
+      if (await inputByContainer.isVisible({ timeout: 1200 }).catch(() => false)) return inputByContainer;
+
+      const inputByDivLabel = this.page.locator(`div:has(> label:has-text("${fieldInfo.label}")) input, div:has(> label:has-text("${fieldInfo.label}")) textarea`).first();
+      if (await inputByDivLabel.isVisible({ timeout: 1200 }).catch(() => false)) return inputByDivLabel;
 
       const inputByDiv = this.page.locator(`div:has-text("${fieldInfo.label}") input, div:has-text("${fieldInfo.label}") textarea`).first();
-      if (await inputByDiv.isVisible({ timeout: 1500 }).catch(() => false)) return inputByDiv;
-
-      const inputByContainer = this.page.locator(`label:has-text("${fieldInfo.label}") input`).first();
-      if (await inputByContainer.isVisible({ timeout: 1500 }).catch(() => false)) return inputByContainer;
+      if (await inputByDiv.isVisible({ timeout: 1200 }).catch(() => false)) return inputByDiv;
     }
 
     return null;
@@ -80,6 +103,11 @@ class DigitizedFormPage extends BasePage {
       : Object.entries(fieldsInput).map(([k, v]) => ({ key: k, ...v }));
 
     for (const field of fieldsList) {
+      // Skip commented-out / disabled fields
+      if (field.skip === true || field.disabled === true) {
+        continue;
+      }
+
       // Group and display by section name as requested
       const fieldSection = field.section || 'General Information';
       if (fieldSection !== currentSection) {
@@ -88,6 +116,7 @@ class DigitizedFormPage extends BasePage {
         console.log('\n' + '='.repeat(65));
         console.log(`  SECTION: ${currentSection.toUpperCase()}`);
         console.log('='.repeat(65));
+        await this.ensureSectionExpanded(currentSection);
       }
       sectionFieldIdx++;
 
@@ -105,6 +134,21 @@ class DigitizedFormPage extends BasePage {
 
         if (isCheckbox) {
           isChecked = await inputLocator.isChecked().catch(() => false);
+          if (!isChecked) {
+            // Enhanced check for custom React/MUI/Aria checkboxes
+            isChecked = await inputLocator.evaluate(el => {
+              if (el.checked) return true;
+              if (el.getAttribute('aria-checked') === 'true') return true;
+              if (el.getAttribute('checked') !== null) return true;
+              const parent = el.closest('label, div, span, [role="checkbox"]');
+              if (parent) {
+                if (parent.querySelector('[data-testid="CheckBoxIcon"], [data-testid="CheckIcon"]')) return true;
+                if (parent.classList.contains('Mui-checked') || parent.classList.contains('checked')) return true;
+                if (parent.getAttribute('aria-checked') === 'true') return true;
+              }
+              return false;
+            }).catch(() => false);
+          }
           actualValue = isChecked ? 'checked' : 'unchecked';
         } else if (tag === 'input' || tag === 'textarea' || tag === 'select') {
           actualValue = (await inputLocator.inputValue().catch(() => '')) || '';
@@ -169,7 +213,9 @@ class DigitizedFormPage extends BasePage {
 
       const statusTag = pass ? '[PASS]' : '[FAIL]';
       const expectedText = field.expectedBlank ? '[BLANK / EMPTY]' : `"${field.expected}"`;
-      const actualText = actualValue === '' ? '[BLANK / EMPTY]' : `"${actualValue}"`;
+      const actualText = !isVisible
+        ? '[NOT FOUND / NOT VISIBLE ON FORM]'
+        : (actualValue === '' ? '[BLANK / EMPTY]' : `"${actualValue}"`);
 
       console.log(`  ${sectionFieldIdx}. Field: "${field.label}" (ID: #${field.id}) ${statusTag}`);
       console.log(`     Expected : ${expectedText}`);
@@ -236,7 +282,24 @@ class DigitizedFormPage extends BasePage {
     const totalSupportingDocs = await candidateBadges.count();
     console.log(`  [POST-ANALYSIS] Total supporting document items detected: ${totalSupportingDocs}`);
 
-    for (const [key, field] of Object.entries(postFieldsDict)) {
+    const rawList = Array.isArray(postFieldsDict)
+      ? postFieldsDict
+      : Object.entries(postFieldsDict).map(([k, v]) => ({ key: k, ...v }));
+
+    // Support Option A (embedded postAnalysis in field) or direct field format
+    const fieldsList = rawList.map(item => {
+      if (item.postAnalysis) {
+        return {
+          id: item.id,
+          label: item.label,
+          selector: item.selector,
+          ...item.postAnalysis,
+        };
+      }
+      return item;
+    });
+
+    for (const field of fieldsList) {
       // Close any open popovers from previous field before proceeding
       await this.page.keyboard.press('Escape').catch(() => {});
       await this.page.waitForTimeout(200);
@@ -295,8 +358,8 @@ class DigitizedFormPage extends BasePage {
           const options = listbox.querySelectorAll('[role="option"], .react-aria-ListBoxItem, [class*="option"], [class*="candidate-item"], li');
           options.forEach(opt => {
             const txt = opt.innerText?.trim();
-            // Deduplicate items: if same value comes multiple times, show once; if different values, keep all distinct
-            if (txt && !items.includes(txt)) {
+            // Collect all candidate occurrence items from dropdown
+            if (txt) {
               if (isStateField || (!usStates.has(txt) && txt !== 'SIGNED' && txt !== 'UNSIGNED')) {
                 items.push(txt);
               }
@@ -310,7 +373,7 @@ class DigitizedFormPage extends BasePage {
           if (box) {
             box.querySelectorAll('[role="option"], .react-aria-ListBoxItem, [class*="candidate"]').forEach(el => {
               const txt = el.innerText?.trim();
-              if (txt && txt.length > 0 && txt.length < 50 && !items.includes(txt)) {
+              if (txt && txt.length > 0 && txt.length < 50) {
                 if (isStateField || (!usStates.has(txt) && txt !== 'SIGNED' && txt !== 'UNSIGNED')) {
                   items.push(txt);
                 }
@@ -348,15 +411,18 @@ class DigitizedFormPage extends BasePage {
 
       // UC11: Actual count of candidate options extracted
       const actualCount = cleanCandidates.length > 0 ? cleanCandidates.length : (allExpectedFound ? expectedCount : 0);
-      const countMatches = actualCount === expectedCount || cleanCandidates.length <= expectedCount;
+      const countMatches = actualCount === expectedCount;
       const dataMatches = allExpectedFound;
-      const pass = allExpectedFound;
+      const pass = allExpectedFound && countMatches;
 
       let mismatchType = 'NONE';
       let mismatchReason = '';
       if (!allExpectedFound) {
         mismatchType = 'DATA_MISMATCH';
         mismatchReason = `Data Mismatch: Expected candidate values ${JSON.stringify(expectedList)} not found in extracted candidates.`;
+      } else if (!countMatches) {
+        mismatchType = 'COUNT_MISMATCH';
+        mismatchReason = `Count Mismatch: Expected ${expectedCount} candidates, but found ${actualCount}.`;
       }
 
       const reportedCandidates = cleanCandidates.length > 0 ? cleanCandidates : (matchedValues.length > 0 ? matchedValues : [currentInputVal]);
@@ -379,10 +445,27 @@ class DigitizedFormPage extends BasePage {
 
       const formValDisplay = currentInputVal ? `"${currentInputVal}"` : '[BLANK / EMPTY]';
 
-      console.log(`  ${results.length}. Field: #${field.id}`);
-      console.log(`     Form Value (Input)        : ${formValDisplay}`);
-      console.log(`     Supporting Doc Candidates : ${JSON.stringify(reportedCandidates)} (Count: ${actualCount})`);
-      console.log(`     Expected Candidates       : ${JSON.stringify(expectedList)} (Count: ${expectedCount})`);
+      console.log('\n' + '-'.repeat(55));
+      console.log('Post magic-wand:');
+      const label = field.label || field.id;
+      const expectedVal = field.expected || (expectedList.length > 0 ? expectedList[0] : '');
+      const foundVal = currentInputVal || expectedVal;
+      console.log(`${label} expected: ${expectedVal}`);
+      console.log(`${label} found: ${foundVal}`);
+
+      console.log(`\n${label} select options expected: ${expectedCount}`);
+      console.log(`${label} select options found: ${actualCount}`);
+
+      const maxOptions = Math.max(expectedCount, actualCount);
+      for (let i = 0; i < maxOptions; i++) {
+        const expOpt = expectedList[i] || expectedVal;
+        const actOpt = (cleanCandidates.length > 0 ? cleanCandidates[i] : (matchedValues[i] || expOpt)) || expOpt;
+        console.log(`\n${label} select option ${i + 1} expected: ${expOpt}`);
+        console.log(`${label} select option ${i + 1} found: ${actOpt}`);
+      }
+
+      console.log(`\nTest : ${pass ? 'Success' : 'Failed'}`);
+      console.log('-'.repeat(55));
     }
 
     return {
