@@ -59,31 +59,67 @@ class DigitizedFormPage extends BasePage {
    * Helper to locate an input field by ID, selector, or container
    */
   async findFieldInput(fieldInfo) {
+    const isExpectedCheckbox = fieldInfo.type === 'checkbox';
+    const isUsableMatch = async (loc, timeoutMs) => {
+      if (!(await loc.isVisible({ timeout: timeoutMs }).catch(() => false))) return false;
+      if (!isExpectedCheckbox) {
+        const t = await loc.getAttribute('type').catch(() => '');
+        if (t === 'checkbox' || t === 'radio') return false;
+      }
+      return true;
+    };
+
     if (fieldInfo.selector) {
-      const inputBySel = this.page.locator(fieldInfo.selector).first();
-      if (await inputBySel.isVisible({ timeout: 1500 }).catch(() => false)) return inputBySel;
+      const selectors = fieldInfo.selector.split(',').map(s => s.trim()).filter(Boolean);
+      for (const sel of selectors) {
+        const inputBySel = this.page.locator(sel).first();
+        if (await isUsableMatch(inputBySel, 500)) return inputBySel;
+      }
     }
 
     if (fieldInfo.id) {
       const inputById = this.page.locator(`#${fieldInfo.id}`).first();
-      if (await inputById.isVisible({ timeout: 1500 }).catch(() => false)) return inputById;
+      if (await isUsableMatch(inputById, 1200)) return inputById;
     }
 
     if (fieldInfo.label) {
       const inputByLabel = this.page.locator(`.react-aria-ComboBox:has(label:has-text("${fieldInfo.label}")) input`).first();
-      if (await inputByLabel.isVisible({ timeout: 1200 }).catch(() => false)) return inputByLabel;
+      if (await isUsableMatch(inputByLabel, 1000)) return inputByLabel;
 
       const inputByContainer = this.page.locator(`label:has-text("${fieldInfo.label}") input, label:has-text("${fieldInfo.label}") textarea`).first();
-      if (await inputByContainer.isVisible({ timeout: 1200 }).catch(() => false)) return inputByContainer;
+      if (await isUsableMatch(inputByContainer, 1000)) return inputByContainer;
 
       const inputByDivLabel = this.page.locator(`div:has(> label:has-text("${fieldInfo.label}")) input, div:has(> label:has-text("${fieldInfo.label}")) textarea`).first();
-      if (await inputByDivLabel.isVisible({ timeout: 1200 }).catch(() => false)) return inputByDivLabel;
+      if (await isUsableMatch(inputByDivLabel, 1000)) return inputByDivLabel;
 
       const inputByDiv = this.page.locator(`div:has-text("${fieldInfo.label}") input, div:has-text("${fieldInfo.label}") textarea`).first();
-      if (await inputByDiv.isVisible({ timeout: 1200 }).catch(() => false)) return inputByDiv;
+      if (await isUsableMatch(inputByDiv, 1000)) return inputByDiv;
     }
 
     return null;
+  }
+
+  /**
+   * Helper to read checked/unchecked state for standard and custom checkboxes
+   */
+  async readCheckboxState(inputLocator) {
+    let isChecked = await inputLocator.isChecked().catch(() => false);
+    if (!isChecked) {
+      // Enhanced check for custom React/MUI/Aria checkboxes
+      isChecked = await inputLocator.evaluate(el => {
+        if (el.checked) return true;
+        if (el.getAttribute('aria-checked') === 'true') return true;
+        if (el.getAttribute('checked') !== null) return true;
+        const parent = el.closest('label, div, span, [role="checkbox"]');
+        if (parent) {
+          if (parent.querySelector('[data-testid="CheckBoxIcon"], [data-testid="CheckIcon"]')) return true;
+          if (parent.classList.contains('Mui-checked') || parent.classList.contains('checked')) return true;
+          if (parent.getAttribute('aria-checked') === 'true') return true;
+        }
+        return false;
+      }).catch(() => false);
+    }
+    return isChecked;
   }
 
   /**
@@ -133,22 +169,7 @@ class DigitizedFormPage extends BasePage {
         isCheckbox = type === 'checkbox' || type === 'radio' || field.type === 'checkbox';
 
         if (isCheckbox) {
-          isChecked = await inputLocator.isChecked().catch(() => false);
-          if (!isChecked) {
-            // Enhanced check for custom React/MUI/Aria checkboxes
-            isChecked = await inputLocator.evaluate(el => {
-              if (el.checked) return true;
-              if (el.getAttribute('aria-checked') === 'true') return true;
-              if (el.getAttribute('checked') !== null) return true;
-              const parent = el.closest('label, div, span, [role="checkbox"]');
-              if (parent) {
-                if (parent.querySelector('[data-testid="CheckBoxIcon"], [data-testid="CheckIcon"]')) return true;
-                if (parent.classList.contains('Mui-checked') || parent.classList.contains('checked')) return true;
-                if (parent.getAttribute('aria-checked') === 'true') return true;
-              }
-              return false;
-            }).catch(() => false);
-          }
+          isChecked = await this.readCheckboxState(inputLocator);
           actualValue = isChecked ? 'checked' : 'unchecked';
         } else if (tag === 'input' || tag === 'textarea' || tag === 'select') {
           actualValue = (await inputLocator.inputValue().catch(() => '')) || '';
@@ -292,32 +313,54 @@ class DigitizedFormPage extends BasePage {
         return {
           id: item.id,
           label: item.label,
+          section: item.section,
           selector: item.selector,
+          type: item.type,
           ...item.postAnalysis,
         };
       }
       return item;
     });
 
+    let currentSection = '';
     for (const field of fieldsList) {
+      if (field.section && field.section !== currentSection) {
+        currentSection = field.section;
+        await this.ensureSectionExpanded(currentSection);
+      }
+
       // Close any open popovers from previous field before proceeding
       await this.page.keyboard.press('Escape').catch(() => {});
       await this.page.waitForTimeout(200);
 
-      const input = await this.findFieldInput({ id: field.id });
+      const input = await this.findFieldInput(field);
       let currentInputVal = '';
+      let isCheckbox = field.type === 'checkbox';
 
       if (input) {
         await input.scrollIntoViewIfNeeded().catch(() => {});
-        currentInputVal = (await input.inputValue().catch(() => '')) || '';
+        const inputType = await input.getAttribute('type').catch(() => '');
+        isCheckbox = isCheckbox || inputType === 'checkbox' || inputType === 'radio';
 
-        // Click the field or combobox button to open the candidate list options
-        await input.click().catch(() => {});
-        await this.page.waitForTimeout(600);
+        if (isCheckbox) {
+          const isChecked = await this.readCheckboxState(input);
+          currentInputVal = isChecked ? 'checked' : 'unchecked';
+        } else {
+          const tag = await input.evaluate(el => el.tagName.toLowerCase()).catch(() => '');
+          if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+            currentInputVal = (await input.inputValue().catch(() => '')) || '';
+          } else {
+            currentInputVal = (await input.innerText().catch(() => '')) || '';
+          }
+
+          // Click the field or combobox button to open the candidate list options
+          await input.click().catch(() => {});
+          await this.page.waitForTimeout(600);
+        }
       }
 
-      // Extract candidate items from opened popover, listbox, or container
-      const candidateTexts = await this.page.evaluate((fieldId) => {
+      // Extract candidate items from opened popover, listbox, or container (skip for checkboxes)
+      const candidateTexts = (isCheckbox || !input) ? [] : await input.evaluate((inputEl, fieldId) => {
         const items = [];
         const usStates = new Set([
           'AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY',
@@ -326,7 +369,6 @@ class DigitizedFormPage extends BasePage {
         ]);
         const isStateField = fieldId.toLowerCase().includes('state');
 
-        const inputEl = document.getElementById(fieldId);
         let listbox = null;
 
         // 1. Check aria-controls or aria-owns on the input
@@ -383,10 +425,12 @@ class DigitizedFormPage extends BasePage {
         }
 
         return items;
-      }, field.id);
+      }, field.id).catch(() => []);
 
-      const expectedList = field.expectedValues || [];
-      const expectedCount = field.expectedCount || expectedList.length;
+      const expectedList = Array.isArray(field.expectedValues) ? field.expectedValues : [];
+      const expectedCount = field.expectedCount !== undefined ? field.expectedCount : expectedList.length;
+      const hasExpectedMain = field.expected !== undefined;
+      const expectedVal = hasExpectedMain ? String(field.expected) : (expectedList.length > 0 ? expectedList[0] : '');
 
       // Filter out any global states/signatures that might have leaked from form selects
       const usStatesJunk = new Set([
@@ -397,45 +441,67 @@ class DigitizedFormPage extends BasePage {
       const isStateField = field.id.toLowerCase().includes('state');
       const cleanCandidates = candidateTexts.filter(c => isStateField || !usStatesJunk.has(c.trim()));
 
-      // Check which expected values are found in candidate list or current value
-      const matchedValues = expectedList.filter(exp =>
-        currentInputVal.toLowerCase().includes(exp.toLowerCase()) ||
-        cleanCandidates.some(c => c.toLowerCase().includes(exp.toLowerCase()))
-      );
+      // 1. Validate main input value against postAnalysis.expected (if configured)
+      const mainValueMatches = !hasExpectedMain
+        ? true
+        : (expectedVal.trim() === ''
+            ? currentInputVal.trim() === ''
+            : currentInputVal.trim().toLowerCase() === expectedVal.trim().toLowerCase());
 
-      // UC10 & UC12: All expected candidates must be present
-      const allExpectedFound = expectedList.every(exp =>
-        currentInputVal.toLowerCase().includes(exp.toLowerCase()) ||
-        cleanCandidates.some(c => c.toLowerCase().includes(exp.toLowerCase()))
-      );
+      // 2. Match expectedValues 1-to-1 against cleanCandidates so duplicate occurrences are verified
+      const remainingActual = cleanCandidates.map(c => c.trim());
+      const matchedValues = [];
+      const missingValues = [];
+      for (const exp of expectedList) {
+        const expNorm = String(exp).trim().toLowerCase();
+        const matchIdx = remainingActual.findIndex(act => {
+          const actNorm = act.toLowerCase();
+          return actNorm === expNorm || actNorm.includes(expNorm);
+        });
+        if (matchIdx !== -1) {
+          matchedValues.push(remainingActual[matchIdx]);
+          remainingActual.splice(matchIdx, 1);
+        } else {
+          missingValues.push(exp);
+        }
+      }
 
-      // UC11: Actual count of candidate options extracted
-      const actualCount = cleanCandidates.length > 0 ? cleanCandidates.length : (allExpectedFound ? expectedCount : 0);
-      const countMatches = actualCount === expectedCount;
-      const dataMatches = allExpectedFound;
-      const pass = allExpectedFound && countMatches;
+      const allExpectedFound = missingValues.length === 0 && (expectedList.length === 0 || remainingActual.length === 0);
+
+      // 3. UC11: Actual count of candidate options extracted from DOM (must match both expectedCount and expectedValues length)
+      const actualCount = cleanCandidates.length;
+      const expectedValuesLengthMatches = expectedList.length === 0 || expectedList.length === expectedCount;
+      const countMatches = actualCount === expectedCount && expectedValuesLengthMatches;
+      const dataMatches = mainValueMatches && allExpectedFound;
+      const pass = mainValueMatches && allExpectedFound && countMatches;
 
       let mismatchType = 'NONE';
       let mismatchReason = '';
-      if (!allExpectedFound) {
+      if (!mainValueMatches) {
+        mismatchType = 'VALUE_MISMATCH';
+        mismatchReason = `Main Value Mismatch: Expected "${expectedVal}", but found "${currentInputVal}".`;
+      } else if (!expectedValuesLengthMatches) {
+        mismatchType = 'CONFIG_COUNT_MISMATCH';
+        mismatchReason = `Expected Values Mismatch: expectedCount is ${expectedCount}, but expectedValues has ${expectedList.length} item(s).`;
+      } else if (!allExpectedFound) {
         mismatchType = 'DATA_MISMATCH';
-        mismatchReason = `Data Mismatch: Expected candidate values ${JSON.stringify(expectedList)} not found in extracted candidates.`;
+        mismatchReason = `Data Mismatch: Expected candidate values ${JSON.stringify(expectedList)}, but found ${JSON.stringify(cleanCandidates)}.`;
       } else if (!countMatches) {
         mismatchType = 'COUNT_MISMATCH';
         mismatchReason = `Count Mismatch: Expected ${expectedCount} candidates, but found ${actualCount}.`;
       }
 
-      const reportedCandidates = cleanCandidates.length > 0 ? cleanCandidates : (matchedValues.length > 0 ? matchedValues : [currentInputVal]);
-
       results.push({
         key: field.key || field.id,
         id: field.id,
+        expectedValue: expectedVal,
         expectedValues: expectedList,
         expectedCount: expectedCount,
         actualCount: actualCount,
         matchedValues: matchedValues,
         currentValue: currentInputVal,
-        candidateTexts: reportedCandidates,
+        candidateTexts: cleanCandidates,
+        mainValueMatches,
         dataMatches,
         countMatches,
         pass: pass,
@@ -443,27 +509,27 @@ class DigitizedFormPage extends BasePage {
         mismatchReason,
       });
 
-      const formValDisplay = currentInputVal ? `"${currentInputVal}"` : '[BLANK / EMPTY]';
-
       console.log('\n' + '-'.repeat(55));
       console.log('Post magic-wand:');
       const label = field.label || field.id;
-      const expectedVal = field.expected || (expectedList.length > 0 ? expectedList[0] : '');
-      const foundVal = currentInputVal || expectedVal;
+      const foundVal = currentInputVal || '[BLANK / EMPTY]';
       console.log(`${label} expected: ${expectedVal}`);
       console.log(`${label} found: ${foundVal}`);
 
       console.log(`\n${label} select options expected: ${expectedCount}`);
       console.log(`${label} select options found: ${actualCount}`);
 
-      const maxOptions = Math.max(expectedCount, actualCount);
+      const maxOptions = Math.max(expectedCount, expectedList.length, actualCount);
       for (let i = 0; i < maxOptions; i++) {
-        const expOpt = expectedList[i] || expectedVal;
-        const actOpt = (cleanCandidates.length > 0 ? cleanCandidates[i] : (matchedValues[i] || expOpt)) || expOpt;
+        const expOpt = i < expectedList.length ? expectedList[i] : '[NOT PROVIDED]';
+        const actOpt = i < cleanCandidates.length ? cleanCandidates[i] : '[NOT FOUND]';
         console.log(`\n${label} select option ${i + 1} expected: ${expOpt}`);
         console.log(`${label} select option ${i + 1} found: ${actOpt}`);
       }
 
+      if (!pass && mismatchReason) {
+        console.log(`\nReason: ${mismatchReason}`);
+      }
       console.log(`\nTest : ${pass ? 'Success' : 'Failed'}`);
       console.log('-'.repeat(55));
     }

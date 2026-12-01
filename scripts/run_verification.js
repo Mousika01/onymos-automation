@@ -14,6 +14,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
+const readline = require('readline');
 
 const LoginPage = require('../pages/LoginPage');
 const SettingsPage = require('../pages/SettingsPage');
@@ -24,6 +25,7 @@ const DigitizedFormPage = require('../pages/DigitizedFormPage');
 require('dotenv').config();
 
 const dataDir = path.resolve(__dirname, '../data');
+const reportDir = path.resolve(__dirname, '../report');
 const authFile = path.resolve(__dirname, '../auth.json');
 
 // Default automated pipeline: Maddie Johnson followed automatically by Casey Fossum
@@ -32,36 +34,109 @@ const DEFAULT_PIPELINE = [
   'casey_fossum_reference.json',
 ];
 
-function resolvePatientList(arg) {
-  if (!arg || arg.trim().toLowerCase() === 'all') {
-    return DEFAULT_PIPELINE.map(file => ({
+function getAvailablePatients() {
+  const files = fs.readdirSync(dataDir)
+    .filter(f => f.endsWith('_reference.json'))
+    .sort((a, b) => {
+      const ia = DEFAULT_PIPELINE.indexOf(a);
+      const ib = DEFAULT_PIPELINE.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b);
+    });
+
+  return files.map(file => {
+    const filePath = path.join(dataDir, file);
+    let patientName = file.replace(/_reference\.json$/i, '').replace(/_/g, ' ');
+    try {
+      const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+      if (parsed.patient) patientName = parsed.patient;
+    } catch (_) {}
+    return {
       fileName: file,
-      filePath: path.join(dataDir, file),
-      reportPath: path.join(dataDir, file.replace(/(_reference)?\.json$/i, '_audit_report.json')),
-    }));
+      filePath,
+      patientName,
+      reportPath: path.join(reportDir, file.replace(/(_reference)?\.json$/i, '_report.txt')),
+    };
+  });
+}
+
+function resolvePatientList(arg, availablePatients = getAvailablePatients()) {
+  if (!arg || arg.trim().toLowerCase() === 'all') {
+    return availablePatients;
   }
 
   const raw = arg.trim();
-  const normalized = raw.toLowerCase().replace(/\s+/g, '_');
-  const candidates = raw.endsWith('.json')
-    ? [raw, normalized]
-    : [`${normalized}_reference.json`, `${normalized}.json`];
+  const lower = raw.toLowerCase();
+  const normalized = lower.replace(/\s+/g, '_');
 
-  const matched = candidates.find(name => fs.existsSync(path.join(dataDir, name)));
-  if (!matched) {
-    throw new Error(`Reference file not found in ${dataDir}. Tried: ${candidates.join(', ')}`);
+  // Match by option number if passed
+  const num = Number(raw);
+  if (Number.isInteger(num) && num >= 1 && num <= availablePatients.length) {
+    return [availablePatients[num - 1]];
+  }
+  if (Number.isInteger(num) && num === availablePatients.length + 1) {
+    return availablePatients;
   }
 
-  return [{
-    fileName: matched,
-    filePath: path.join(dataDir, matched),
-    reportPath: path.join(dataDir, matched.replace(/(_reference)?\.json$/i, '_audit_report.json')),
-  }];
+  // Exact filename or partial patient/filename match
+  const matched = availablePatients.find(p =>
+    p.fileName.toLowerCase() === lower ||
+    p.fileName.toLowerCase() === `${normalized}_reference.json` ||
+    p.patientName.toLowerCase() === lower ||
+    p.patientName.toLowerCase().includes(lower) ||
+    p.fileName.toLowerCase().includes(normalized)
+  );
+
+  if (!matched) {
+    throw new Error(`Patient/reference not found for "${raw}". Available: ${availablePatients.map(p => p.patientName).join(', ')}`);
+  }
+
+  return [matched];
+}
+
+function promptPatientSelection(availablePatients) {
+  return new Promise((resolve) => {
+    console.log('\n============================================================');
+    console.log('  Select Patient to Run (Pre + Post Analysis)');
+    console.log('============================================================');
+    availablePatients.forEach((p, idx) => {
+      console.log(`  ${idx + 1}. ${p.patientName} (${p.fileName})`);
+    });
+    console.log(`  ${availablePatients.length + 1}. All Patients`);
+    console.log('============================================================');
+
+    const rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout,
+    });
+
+    rl.question('\nEnter option number or patient name (e.g. 1, maddie, casey): ', (answer) => {
+      rl.close();
+      const input = answer.trim();
+      if (!input) {
+        console.error('[ERROR] No patient selected. Exiting.');
+        process.exit(1);
+      }
+      resolve(input);
+    });
+  });
 }
 
 async function verifyPatient(page, patientConfig, isFirstPatient) {
   const { fileName, filePath, reportPath } = patientConfig;
   const ref = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+
+  const terminalLines = [];
+  const originalConsoleLog = console.log;
+  console.log = (...args) => {
+    const line = args.map(a => (typeof a === 'string' ? a : JSON.stringify(a))).join(' ');
+    terminalLines.push(line);
+    originalConsoleLog(...args);
+  };
+
+  try {
 
   const loginPage = new LoginPage(page);
   const settingsPage = new SettingsPage(page);
@@ -155,64 +230,44 @@ async function verifyPatient(page, patientConfig, isFirstPatient) {
     console.log('\n[POST-ANALYSIS SKIPPED] Reference data contains Pre-Analysis only.');
   }
 
-  // Step 8: Generate Audit Report
+  // Step 8: Save terminal-style report into report/ folder
   const passedPre = preResults.filter(r => r.pass).length;
   const failedPre = preResults.filter(r => !r.pass);
+  const totalPost = postResults.fieldResults.length;
+  const passedPost = postResults.fieldResults.filter(r => r.pass).length;
   const failedPost = postResults.fieldResults.filter(r => !r.pass);
-
-  const report = {
-    executionTimestamp: new Date().toISOString(),
-    patient: ref.patient,
-    document: ref.document,
-    folder: ref.folder,
-    sectionsValidation: {
-      total: sectionResults.length,
-      allLoaded: sectionResults.every(s => s.isLoaded),
-      details: sectionResults,
-    },
-    preAnalysisValidation: {
-      totalChecked: preResults.length,
-      passed: passedPre,
-      failed: failedPre.length,
-      failures: failedPre.map(f => ({
-        field: f.label,
-        id: f.id,
-        expected: f.expected,
-        actual: f.actual,
-        status: 'FAIL',
-        reason: f.failureReason || (f.expectedBlank ? 'Field was expected to be empty but had value' : 'Value mismatch'),
-      })),
-      details: preResults,
-    },
-    postAnalysisValidation: {
-      totalSupportingDocsDetected: postResults.totalSupportingDocs,
-      fieldCandidates: postResults.fieldResults,
-    },
-  };
-
-  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2), 'utf-8');
 
   console.log('\n' + '='.repeat(65));
   console.log(`  PATIENT SUMMARY: ${ref.patient.toUpperCase()}`);
   console.log('='.repeat(65));
-  console.log(`  Pre-Analysis Fields Checked : ${preResults.length}`);
-  console.log(`  Passed                      : ${passedPre}`);
-  console.log(`  Failed                      : ${failedPre.length}`);
-  console.log(`  Audit Report Saved          : ${reportPath}`);
+  console.log(`  Pre-Analysis  -> Checked: ${preResults.length} | Passed: ${passedPre} | Failed: ${failedPre.length}`);
+  console.log(`  Post-Analysis -> Checked: ${totalPost} | Passed: ${passedPost} | Failed: ${failedPost.length}`);
+  console.log(`  Report Saved  -> ${reportPath}`);
   console.log('='.repeat(65) + '\n');
+
+  fs.mkdirSync(reportDir, { recursive: true });
+  fs.writeFileSync(reportPath, terminalLines.join('\n') + '\n', 'utf-8');
 
   return {
     patient: ref.patient,
-    totalFields: preResults.length,
-    passed: passedPre,
-    failed: failedPre.length,
-    auditReport: reportPath,
+    preTotal: preResults.length,
+    prePassed: passedPre,
+    preFailed: failedPre.length,
+    postTotal: totalPost,
+    postPassed: passedPost,
+    postFailed: failedPost.length,
+    reportFile: reportPath,
   };
+  } finally {
+    console.log = originalConsoleLog;
+  }
 }
 
 (async () => {
+  const availablePatients = getAvailablePatients();
   const patientArg = process.argv.slice(2).find(arg => !arg.startsWith('--'));
-  const patientPipeline = resolvePatientList(patientArg || process.env.PATIENT_REF);
+  const selectedInput = patientArg || process.env.PATIENT_REF || await promptPatientSelection(availablePatients);
+  const patientPipeline = resolvePatientList(selectedInput, availablePatients);
 
   console.log('============================================================');
   console.log('  DocKnow Automation — Multi-Patient Sequential Execution');
