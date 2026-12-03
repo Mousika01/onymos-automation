@@ -11,7 +11,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 
-const SESSION_FILE = path.join(__dirname, 'login_session.json');
+const SESSION_FILE = path.join(__dirname, 'auth.json');
 const APP_URL = 'https://demo-docknow.onymos.net/';
 
 (async () => {
@@ -26,12 +26,21 @@ const APP_URL = 'https://demo-docknow.onymos.net/';
   console.log('     dashboard before saving the session.');
   console.log('------------------------------------------------------------');
 
-  const browser = await chromium.launch({
-    channel: 'msedge',
-    headless: false,
-    slowMo: 200,
-    args: ['--start-maximized']
-  });
+  let browser;
+  try {
+    browser = await chromium.launch({
+      channel: 'msedge',
+      headless: false,
+      slowMo: 200,
+      args: ['--start-maximized']
+    });
+  } catch (_) {
+    browser = await chromium.launch({
+      headless: false,
+      slowMo: 200,
+      args: ['--start-maximized']
+    });
+  }
 
   const context = await browser.newContext({ viewport: null });
   const page = await context.newPage();

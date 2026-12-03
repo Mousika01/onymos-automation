@@ -1,0 +1,3033 @@
+
+######################################################################
+  STARTING PATIENT VERIFICATION: CASEY FOSSUM
+######################################################################
+[CONFIG] Reference File : casey_fossum_reference.json
+[CONFIG] Patient Target : Casey Fossum
+[CONFIG] Document       : Casey Fossum - 05.06.1976
+[CONFIG] Folder         : North Valley Medical Center
+[CONFIG] Pre-Analysis   : 160 active fields (0 temporarily commented out)
+[CONFIG] Post-Analysis  : 160 fields
+======================================================================
+
+[STEP 1] Navigating to portal & validating login session...
+[LOGIN] Current URL: https://demo-docknow.onymos.net/
+[LOGIN] DocKnow page loaded successfully.
+
+[STEP 2] Locating folder and patient document...
+[SETTINGS] Checking and pinning folder: "North Valley Medical Center"
+[SETTINGS] "North Valley Medical Center" is confirmed pinned.
+[DOC CENTER] Opening folder: "North Valley Medical Center"
+
+[STEP 3] Opening document for "Casey Fossum"...
+[DOC CENTER] Locating row for "Casey Fossum" (Action config: {})...
+[DOC CENTER] Row matched using selector: //tr[contains(., "Casey Fossum") and not(contains(., "Commonwell"))]
+[DOC CENTER] Clicking Analyze Flare icon for "Casey Fossum"...
+[DOC CENTER] Document view opened.
+
+[STEP 4] Clicking "Digitize this Form"...
+[DOC VIEW] Waiting for "Digitize this Form" button...
+[DOC VIEW] Clicking "Digitize this Form"...
+[DOC VIEW] Digitized Form view loaded successfully!
+
+[STEP 5] Validating form sections...
+
+[UC03 / SECTIONS] Validating section headers and structure...
+  1. Section: "Patient Information" (Loaded: true)
+  2. Section: "Ordering Physician Information" (Loaded: true)
+  3. Section: "Primary Insurance Information" (Loaded: true)
+  4. Section: "Secondary Insurance Information" (Loaded: true)
+  5. Section: "Bill to Patient" (Loaded: true)
+
+[STEP 6] Validating Pre-Analysis Form Fields...
+
+[PRE-ANALYSIS VALIDATION] (UC04, UC05, UC06, UC07) Checking initial fields before Magic Wand...
+
+=================================================================
+  SECTION: PATIENT INFORMATION
+=================================================================
+  1. Field: "Specimen Collection Date" (ID: #specimenCollectionDateMmddyyyy) [PASS]
+     Expected : "05/06/1976"
+     Actual   : "05/06/1976" (Alert: Specimen collection date cannot be the same as date of birth (ERR_COLLECTION_EQ_DOB))
+     Status   : PASS
+  2. Field: "First Name" (ID: #firstName) [PASS]
+     Expected : "Casey"
+     Actual   : "Casey"
+     Status   : PASS
+  3. Field: "MI" (ID: #mI) [PASS]
+     Expected : "L"
+     Actual   : "L"
+     Status   : PASS
+  4. Field: "Last Name" (ID: #lastName) [PASS]
+     Expected : "Fossum"
+     Actual   : "Fossum"
+     Status   : PASS
+  5. Field: "Date of Birth" (ID: #dateOfBirthMmddyyyy) [PASS]
+     Expected : "05/06/1976"
+     Actual   : "05/06/1976" (Alert: Specimen collection date cannot be the same as date of birth (ERR_COLLECTION_EQ_DOB))
+     Status   : PASS
+  6. Field: "Medical Record #" (ID: #medicalRecord) [PASS]
+     Expected : "MR-10432"
+     Actual   : "MR-10432"
+     Status   : PASS
+  7. Field: "Male" (ID: #male) [PASS]
+     Expected : "checked"
+     Actual   : "checked" (Alert: Specimen collection date cannot be the same as date of birth (ERR_COLLECTION_EQ_DOB))
+     Status   : PASS
+  8. Field: "Female" (ID: #female) [PASS]
+     Expected : "checked"
+     Actual   : "checked" (Alert: Specimen collection date cannot be the same as date of birth (ERR_COLLECTION_EQ_DOB))
+     Status   : PASS
+  9. Field: "Phone" (ID: #phone) [PASS]
+     Expected : "(415) 589-0142"
+     Actual   : "(415) 589-0142"
+     Status   : PASS
+  10. Field: "Email" (ID: #email) [PASS]
+     Expected : "casey.fozzy@gmail.com"
+     Actual   : "casey.fozzy@gmail.com"
+     Status   : PASS
+  11. Field: "Address" (ID: #address) [PASS]
+     Expected : "88 Ridgeview Dr"
+     Actual   : "88 Ridgeview Dr"
+     Status   : PASS
+  12. Field: "City" (ID: #city) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  13. Field: "State" (ID: #state) [PASS]
+     Expected : "CA"
+     Actual   : "CA"
+     Status   : PASS
+  14. Field: "Zip Code" (ID: #zipCode) [PASS]
+     Expected : "91840"
+     Actual   : "91840"
+     Status   : PASS
+  15. Field: "Country" (ID: #country) [PASS]
+     Expected : "US"
+     Actual   : "US"
+     Status   : PASS
+
+=================================================================
+  SECTION: ORDERING PHYSICIAN INFORMATION
+=================================================================
+  1. Field: "Ordering Physician" (ID: #orderingPhysicianFullLegal) [PASS]
+     Expected : "Dr. Robert Kant"
+     Actual   : "Dr. Robert Kant"
+     Status   : PASS
+  2. Field: "Institution" (ID: #institution) [PASS]
+     Expected : "Bayside Oncology Associates"
+     Actual   : "Bayside Oncology Associates"
+     Status   : PASS
+  3. Field: "NPI #" (ID: #npi) [PASS]
+     Expected : "1999999984"
+     Actual   : "1999999984"
+     Status   : PASS
+  4. Field: "Account #" (ID: #account) [PASS]
+     Expected : "BOA-2217"
+     Actual   : "BOA-2217"
+     Status   : PASS
+  5. Field: "Phone" (ID: #phone1) [PASS]
+     Expected : "(415) 587-0220"
+     Actual   : "(415) 587-0220"
+     Status   : PASS
+  6. Field: "Email" (ID: #email1) [PASS]
+     Expected : "T.Kane@provider.com"
+     Actual   : "T.Kane@provider.com"
+     Status   : PASS
+  7. Field: "Institution Address" (ID: #institutionAddress) [PASS]
+     Expected : "320 Marina Blvd"
+     Actual   : "320 Marina Blvd"
+     Status   : PASS
+  8. Field: "City" (ID: #city1) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  9. Field: "State" (ID: #state1) [PASS]
+     Expected : "CA"
+     Actual   : "CA"
+     Status   : PASS
+  10. Field: "Zip Code" (ID: #zipCode1) [PASS]
+     Expected : "91241"
+     Actual   : "91241"
+     Status   : PASS
+  11. Field: "Country" (ID: #country1) [PASS]
+     Expected : "US"
+     Actual   : "US"
+     Status   : PASS
+
+=================================================================
+  SECTION: PRIMARY INSURANCE INFORMATION
+=================================================================
+  1. Field: "BILL TO INSURANCE" (ID: #billToInsuranceAttachFront) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  2. Field: "Self" (ID: #self) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  3. Field: "Spouse" (ID: #spouse) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  4. Field: "Child" (ID: #child) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  5. Field: "Other" (ID: #other) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  6. Field: "Policy Holder's First Name *" (ID: #policyHoldersFirstName) [PASS]
+     Expected : "Casey"
+     Actual   : "Casey"
+     Status   : PASS
+  7. Field: "Policy Holder's Last Name *" (ID: #policyHoldersLastName) [PASS]
+     Expected : "Fossum"
+     Actual   : "Fossum"
+     Status   : PASS
+  8. Field: "Date of Birth *" (ID: #dateOfBirth) [PASS]
+     Expected : "05/06/1976"
+     Actual   : "05/06/1976"
+     Status   : PASS
+  9. Field: "Insurance Company *" (ID: #insuranceCompany) [PASS]
+     Expected : "Cigna"
+     Actual   : "Cigna"
+     Status   : PASS
+  10. Field: "Policy # *" (ID: #policy) [PASS]
+     Expected : "5841298"
+     Actual   : "5841298"
+     Status   : PASS
+  11. Field: "Group ID *" (ID: #groupId) [PASS]
+     Expected : "CG-88214"
+     Actual   : "CG-88214"
+     Status   : PASS
+  12. Field: "Prior Authorization Code *" (ID: #priorAuthorizationCode) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY] (Alert: Specimen collection date cannot be the same as date of birth (ERR_COLLECTION_EQ_DOB))
+     Status   : PASS
+
+=================================================================
+  SECTION: SECONDARY INSURANCE INFORMATION
+=================================================================
+  1. Field: "Self" (ID: #self1) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  2. Field: "Spouse" (ID: #spouse1) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  3. Field: "Child" (ID: #child1) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  4. Field: "Other" (ID: #other1) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  5. Field: "Policy Holder's First Name" (ID: #policyHoldersFirstName1) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  6. Field: "Policy Holder's Last Name" (ID: #policyHoldersLastName1) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  7. Field: "Date of Birth" (ID: #dateOfBirth1) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  8. Field: "Insurance Company" (ID: #insuranceCompany1) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  9. Field: "Policy #" (ID: #policy1) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  10. Field: "Group ID" (ID: #groupId1) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  11. Field: "Prior Authorization Code" (ID: #priorAuthorizationCode1) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+
+=================================================================
+  SECTION: BILL TO PATIENT
+=================================================================
+  1. Field: "BILL TO PATIENT (SELF-PAY)" (ID: #billToPatientSelfpayMake) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  2. Field: "Cardholders First Name" (ID: #cardholdersFirstName) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  3. Field: "Cardholder's Last Name" (ID: #cardholdersLastName) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  4. Field: "Credit Card #" (ID: #creditCard) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  5. Field: "Exp. (MM/YY)" (ID: #expMmyy) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  6. Field: "CVV" (ID: #cvv) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  7. Field: "Zip Code" (ID: #zipCode2) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+
+=================================================================
+  SECTION: CURRENT CANCER DIAGNOSIS
+=================================================================
+  1. Field: "Biliary Tract" (ID: #biliaryTract) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  2. Field: "Bladder" (ID: #bladder) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  3. Field: "Breast" (ID: #breast) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  4. Field: "Cervical" (ID: #cervical) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  5. Field: "Cent. Nervous" (ID: #centNervous) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  6. Field: "Colorectal" (ID: #colorectal) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  7. Field: "Endometrial" (ID: #endometrial) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  8. Field: "Esophageal" (ID: #esophageal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  9. Field: "Gastric" (ID: #gastric) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  10. Field: "Head and Neck" (ID: #headAndNeck) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  11. Field: "Hematologic" (ID: #hematologic) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  12. Field: "Hepatocellular" (ID: #hepatocellular) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  13. Field: "Melanoma/Skin" (ID: #melanomaskin) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  14. Field: "Non-Small Cell Lung Cancer" (ID: #nonsmallCellLung) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  15. Field: "Ovarian" (ID: #ovarian) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  16. Field: "Pancreatic" (ID: #pancreatic) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  17. Field: "Prostate" (ID: #prostate) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  18. Field: "Renal/Kidney" (ID: #renalkidney) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  19. Field: "Sarcoma" (ID: #sarcoma) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  20. Field: "Thyroid" (ID: #thyroid) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  21. Field: "Unknown Primary (CUP)" (ID: #unknown) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  22. Field: "Other" (ID: #other2) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  23. Field: "Other Text" (ID: #otherText) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  24. Field: "Active disease (metastatic, relapsed, or refractory)" (ID: #activeDiseaseMetastaticRelapsed) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  25. Field: "Stable Disease or Under Active Treatment" (ID: #stableDiseaseOrUnderActive) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  26. Field: "No evidence of disease" (ID: #noEvidenceOfDisease) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  27. Field: "Other" (ID: #other3) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  28. Field: "Other Text" (ID: #otherText1) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  29. Field: "Stage" (ID: #stage) [PASS]
+     Expected : "III"
+     Actual   : "III"
+     Status   : PASS
+  30. Field: "No" (ID: #no) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  31. Field: "Yes" (ID: #yes) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  32. Field: "Unknown" (ID: #unknown1) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  33. Field: "Please specify test(s) (if known):" (ID: #pleaseSpecifyTestsIfKnown) [PASS]
+     Expected : "Vx Guard"
+     Actual   : "Vx Guard"
+     Status   : PASS
+  34. Field: "Date Of Most Recent Tests" (ID: #dateOfMostRecentTests) [PASS]
+     Expected : "11/21/2025"
+     Actual   : "11/21/2025"
+     Status   : PASS
+  35. Field: "Primary ICD-10 Codes" (ID: #primaryIcd10Codes) [PASS]
+     Expected : "C18.9"
+     Actual   : "C18.9"
+     Status   : PASS
+  36. Field: "Secondary ICD-10 Codes" (ID: #secondaryIcd10Codes) [PASS]
+     Expected : "C25.2"
+     Actual   : "C25.2"
+     Status   : PASS
+
+=================================================================
+  SECTION: TESTING OPTIONS
+=================================================================
+  1. Field: "Comprehensive DNA Panel, RNA Expression Panel, and Pathology-Driven Biomarker Analysis" (ID: #comprehensiveDnaPanelRnaExpression) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  2. Field: "LAG-3 Expression" (ID: #lag3Expression) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  3. Field: "TIM-3 Expression" (ID: #tim3Expression) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  4. Field: "CTLA-4 Expression" (ID: #ctla4Expression) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  5. Field: "TMB (Tumor Mutational Burden)" (ID: #tmbTumorMutationalBurden) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  6. Field: "Report as mutations per megabase" (ID: #reportAsMutationsPerMegabase) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  7. Field: "Tiered: Low/Intermediate/High" (ID: #tieredLowIntermediateHigh) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  8. Field: "Include FDA checkpoint therapy eligibility flag" (ID: #includeFdaCheckpointTherapy) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  9. Field: "Tissue-Linked MRD Panel" (ID: #tissuelinkedMrdPanel) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  10. Field: "Tissue-Free MRD Panel (CRC-Specific)" (ID: #tissuefreeMrdPanelCrcspecific) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  11. Field: "Combined MRD Panel (Tissue + Liquid Biopsy)" (ID: #combinedMrdPanelTissueLiquid) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  12. Field: "Monthly (every 4 weeks)" (ID: #monthlyEvery4Weeks) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  13. Field: "Quarterly (every 3 months)" (ID: #quarterlyEvery3Months) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  14. Field: "Bi-monthly (every 8 weeks)" (ID: #bimonthlyEvery8Weeks) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  15. Field: "Semi-annual (every 6 months)" (ID: #semiannualEvery6Months) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  16. Field: "Total number of collections:" (ID: #totalNumberOfCollections) [PASS]
+     Expected : "4"
+     Actual   : "4"
+     Status   : PASS
+  17. Field: "Comprehensive DNA+RNA Analysis (Tumor + Normal)" (ID: #comprehensiveDnarnaAnalysis) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  18. Field: "DNA+RNA Tumor-Only Study" (ID: #dnarnaTumoronlyStudy) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  19. Field: "DNA Tumor-Only Study" (ID: #dnaTumoronlyStudy) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  20. Field: "Hematologic DNA Study" (ID: #hematologicDnaStudy) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  21. Field: "RNA Study (Solid or Heme)" (ID: #rnaStudySolidOrHeme) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  22. Field: "Liquid Biopsy (Circulating DNA)" (ID: #liquidBiopsyCirculatingDna) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  23. Field: "Hereditary Cancer Panel" (ID: #hereditaryCancerPanel) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  24. Field: "Extended Hereditary Cancer Panel" (ID: #extendedHereditaryCancerPanel) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+
+=================================================================
+  SECTION: ANCESTRY
+=================================================================
+  1. Field: "Ashkenazi Jewish" (ID: #ashkenaziJewish) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  2. Field: "Asian" (ID: #asian) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  3. Field: "Black/African" (ID: #blackafrican) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  4. Field: "Hispanic/Latino" (ID: #hispaniclatino) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  5. Field: "Middle Eastern" (ID: #middleEastern) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  6. Field: "Native American" (ID: #nativeAmerican) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  7. Field: "Pacific Islander" (ID: #pacificIslander) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  8. Field: "White (Non-Hispanic)" (ID: #whiteNonhispanic) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  9. Field: "Other" (ID: #other4) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  10. Field: "Other (please specify):" (ID: #otherPleaseSpecify) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+
+=================================================================
+  SECTION: HISTORY
+=================================================================
+  1. Field: "None" (ID: #none) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  2. Field: "Adopted" (ID: #adopted) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+
+=================================================================
+  SECTION: PRIMARY INSURANCE INFORMATION
+=================================================================
+  1. Field: "Validate" (ID: #field_33) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+
+=================================================================
+  SECTION: HISTORY
+=================================================================
+  1. Field: "Family History Row 1 - Relationship" (ID: #history_row1_relationship) [PASS]
+     Expected : "Father"
+     Actual   : "Father"
+     Status   : PASS
+  2. Field: "Family History Row 1 - Maternal" (ID: #history_row1_maternal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  3. Field: "Family History Row 1 - Paternal" (ID: #history_row1_paternal) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  4. Field: "Family History Row 1 - Age at Diagnosis" (ID: #history_row1_age) [PASS]
+     Expected : "58"
+     Actual   : "58"
+     Status   : PASS
+  5. Field: "Family History Row 1 - Relevant Details" (ID: #history_row1_details) [PASS]
+     Expected : "Colorectal Cancer"
+     Actual   : "Colorectal Cancer"
+     Status   : PASS
+  6. Field: "Family History Row 2 - Relationship" (ID: #history_row2_relationship) [PASS]
+     Expected : ""
+     Actual   : " "
+     Status   : PASS
+  7. Field: "Family History Row 2 - Maternal" (ID: #history_row2_maternal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  8. Field: "Family History Row 2 - Paternal" (ID: #history_row2_paternal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  9. Field: "Family History Row 2 - Age at Diagnosis" (ID: #history_row2_age) [PASS]
+     Expected : ""
+     Actual   : " "
+     Status   : PASS
+  10. Field: "Family History Row 2 - Relevant Details" (ID: #history_row2_details) [PASS]
+     Expected : ""
+     Actual   : " "
+     Status   : PASS
+  11. Field: "Family History Row 3 - Relationship" (ID: #history_row3_relationship) [PASS]
+     Expected : ""
+     Actual   : " "
+     Status   : PASS
+  12. Field: "Family History Row 3 - Maternal" (ID: #history_row3_maternal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  13. Field: "Family History Row 3 - Paternal" (ID: #history_row3_paternal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  14. Field: "Family History Row 3 - Age at Diagnosis" (ID: #history_row3_age) [PASS]
+     Expected : ""
+     Actual   : " "
+     Status   : PASS
+  15. Field: "Family History Row 3 - Relevant Details" (ID: #history_row3_details) [PASS]
+     Expected : ""
+     Actual   : " "
+     Status   : PASS
+  16. Field: "Family History Row 4 - Relationship" (ID: #history_row4_relationship) [PASS]
+     Expected : ""
+     Actual   : " "
+     Status   : PASS
+  17. Field: "Family History Row 4 - Maternal" (ID: #history_row4_maternal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  18. Field: "Family History Row 4 - Paternal" (ID: #history_row4_paternal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  19. Field: "Family History Row 4 - Age at Diagnosis" (ID: #history_row4_age) [PASS]
+     Expected : ""
+     Actual   : " "
+     Status   : PASS
+  20. Field: "Family History Row 4 - Relevant Details" (ID: #history_row4_details) [PASS]
+     Expected : ""
+     Actual   : " "
+     Status   : PASS
+
+=================================================================
+  SECTION: AUTHORIZATION AND CONSENT INFORMATION
+=================================================================
+  1. Field: "Provider Signature" (ID: #providerSignature) [PASS]
+     Expected : "SIGNED"
+     Actual   : "SIGNED"
+     Status   : PASS
+  2. Field: "Provider Signature Date" (ID: #providerSignatureDate) [PASS]
+     Expected : "61/02/026"
+     Actual   : "61/02/026"
+     Status   : PASS
+  3. Field: "Validate" (ID: #validateProviderSignature) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+
+=================================================================
+  SECTION: PATHOLOGY INFORMATION
+=================================================================
+  1. Field: "Pathology Institution Name" (ID: #pathologyInstitutionName) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  2. Field: "Pathology Institution Address" (ID: #pathologyInstitutionAddress) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  3. Field: "Pathology Institution City" (ID: #pathologyInstitutionCity) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  4. Field: "Pathology Institution State" (ID: #pathologyInstitutionState) [PASS]
+     Expected : "CA"
+     Actual   : "CA"
+     Status   : PASS
+  5. Field: "Pathology Institution Zip" (ID: #pathologyInstitutionZip) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  6. Field: "Pathology Institution Phone" (ID: #pathologyInstitutionPhone) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  7. Field: "Pathology Institution Email" (ID: #pathologyInstitutionEmail) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  8. Field: "Current Medications" (ID: #currentMedications) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+
+[STEP 7] Executing Magic Pen & Post-Analysis validation...
+
+[UC08 - ACTION] Locating and clicking Magic Pen button (top right of Digitized Form)...
+[UC08 - ACTION] Magic Pen clicked using selector: button:has([data-testid="AutoFixNormalOutlinedIcon"])
+
+[POST-ANALYSIS VALIDATION] (UC09, UC10, UC11, UC12) Validating candidate lists, values, and counts...
+  [POST-ANALYSIS] Total supporting document items detected: 74
+
+-------------------------------------------------------
+Post magic-wand:
+Specimen Collection Date expected: 05/06/1976
+Specimen Collection Date found: 05/06/1976
+
+Specimen Collection Date select options expected: 8
+Specimen Collection Date select options found: 8
+
+Specimen Collection Date select option 1 expected: 01/15/2026
+Specimen Collection Date select option 1 found: 05/06/1976
+
+Specimen Collection Date select option 2 expected: 01/15/2026
+Specimen Collection Date select option 2 found: 05/06/1976
+
+Specimen Collection Date select option 3 expected: 01/15/2026
+Specimen Collection Date select option 3 found: 05/06/1976
+
+Specimen Collection Date select option 4 expected: 05/06/1976
+Specimen Collection Date select option 4 found: 05/06/1976
+
+Specimen Collection Date select option 5 expected: 05/06/1976
+Specimen Collection Date select option 5 found: 05/06/1976
+
+Specimen Collection Date select option 6 expected: 05/06/1976
+Specimen Collection Date select option 6 found: 01/15/2026
+
+Specimen Collection Date select option 7 expected: 05/06/1976
+Specimen Collection Date select option 7 found: 01/15/2026
+
+Specimen Collection Date select option 8 expected: 05/06/1976
+Specimen Collection Date select option 8 found: 01/15/2026
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+First Name expected: Casey
+First Name found: Casey
+
+First Name select options expected: 10
+First Name select options found: 10
+
+First Name select option 1 expected: Casey
+First Name select option 1 found: Casey
+
+First Name select option 2 expected: Casey
+First Name select option 2 found: Casey
+
+First Name select option 3 expected: Casey
+First Name select option 3 found: Casey
+
+First Name select option 4 expected: Casey
+First Name select option 4 found: Casey
+
+First Name select option 5 expected: Casey
+First Name select option 5 found: Casey
+
+First Name select option 6 expected: Casey
+First Name select option 6 found: Casey
+
+First Name select option 7 expected: Casey
+First Name select option 7 found: Casey
+
+First Name select option 8 expected: Casey
+First Name select option 8 found: Casey
+
+First Name select option 9 expected: Casey
+First Name select option 9 found: Casey
+
+First Name select option 10 expected: Casey
+First Name select option 10 found: Casey
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+MI expected: L
+MI found: L
+
+MI select options expected: 0
+MI select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Last Name expected: Fossum
+Last Name found: Fossum
+
+Last Name select options expected: 12
+Last Name select options found: 12
+
+Last Name select option 1 expected: Fossum
+Last Name select option 1 found: Fossum
+
+Last Name select option 2 expected: Fossum
+Last Name select option 2 found: Fossum
+
+Last Name select option 3 expected: Fossum
+Last Name select option 3 found: Fossum
+
+Last Name select option 4 expected: Fossum
+Last Name select option 4 found: Fossum
+
+Last Name select option 5 expected: Fossum
+Last Name select option 5 found: Fossum
+
+Last Name select option 6 expected: Fossum
+Last Name select option 6 found: Fossum
+
+Last Name select option 7 expected: Fossum
+Last Name select option 7 found: Fossum
+
+Last Name select option 8 expected: Fossum
+Last Name select option 8 found: Fossum
+
+Last Name select option 9 expected: Fossum
+Last Name select option 9 found: Fossum
+
+Last Name select option 10 expected: Fossum
+Last Name select option 10 found: Fossum
+
+Last Name select option 11 expected: Fossum
+Last Name select option 11 found: Fossum
+
+Last Name select option 12 expected: Fossum
+Last Name select option 12 found: Fossum
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Date of Birth expected: 05/06/1976
+Date of Birth found: 05/06/1976
+
+Date of Birth select options expected: 9
+Date of Birth select options found: 9
+
+Date of Birth select option 1 expected: 05/06/1976
+Date of Birth select option 1 found: 05/06/1976
+
+Date of Birth select option 2 expected: 05/06/1976
+Date of Birth select option 2 found: 05/06/1976
+
+Date of Birth select option 3 expected: 05/06/1976
+Date of Birth select option 3 found: 05/06/1976
+
+Date of Birth select option 4 expected: 05/06/1976
+Date of Birth select option 4 found: 05/06/1976
+
+Date of Birth select option 5 expected: 05/06/1976
+Date of Birth select option 5 found: 05/06/1976
+
+Date of Birth select option 6 expected: 05/06/1976
+Date of Birth select option 6 found: 05/06/1976
+
+Date of Birth select option 7 expected: 05/06/1976
+Date of Birth select option 7 found: 05/06/1976
+
+Date of Birth select option 8 expected: 05/06/1976
+Date of Birth select option 8 found: 05/06/1976
+
+Date of Birth select option 9 expected: 05/06/1976
+Date of Birth select option 9 found: 05/06/1976
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Medical Record # expected: MR-10432
+Medical Record # found: MR-10432
+
+Medical Record # select options expected: 5
+Medical Record # select options found: 5
+
+Medical Record # select option 1 expected: MR-10432
+Medical Record # select option 1 found: MR-10432
+
+Medical Record # select option 2 expected: MR-10432
+Medical Record # select option 2 found: MR-10432
+
+Medical Record # select option 3 expected: MR-10432
+Medical Record # select option 3 found: MR-10432
+
+Medical Record # select option 4 expected: MR-10432
+Medical Record # select option 4 found: MR-10432
+
+Medical Record # select option 5 expected: MR-10432
+Medical Record # select option 5 found: MR-10432
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Male expected: checked
+Male found: checked
+
+Male select options expected: 0
+Male select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Female expected: checked
+Female found: checked
+
+Female select options expected: 0
+Female select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Phone expected: (415) 589-0142
+Phone found: (415) 589-0142
+
+Phone select options expected: 1
+Phone select options found: 1
+
+Phone select option 1 expected: (415) 589-0142
+Phone select option 1 found: (415) 589-0142
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Email expected: casey.fozzy@gmail.com
+Email found: casey.fozzy@gmail.com
+
+Email select options expected: 1
+Email select options found: 1
+
+Email select option 1 expected: casey.fozzy@email.com
+Email select option 1 found: casey.fozzy@email.com
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Address expected: 88 Ridgeview Dr
+Address found: 88 Ridgeview Dr
+
+Address select options expected: 2
+Address select options found: 2
+
+Address select option 1 expected: 88 Ridgeview Dr
+Address select option 1 found: 88 Ridgeview Dr
+
+Address select option 2 expected: 88 Ridgeview Drive
+Address select option 2 found: 88 Ridgeview Drive
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+City expected: Fairview
+City found: Fairview
+
+City select options expected: 4
+City select options found: 4
+
+City select option 1 expected: Fairview
+City select option 1 found: Fairview
+
+City select option 2 expected: Fairview
+City select option 2 found: Fairview
+
+City select option 3 expected: Fairview
+City select option 3 found: Fairview
+
+City select option 4 expected: Fairview
+City select option 4 found: Fairview
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+State expected: CA
+State found: CA
+
+State select options expected: 1
+State select options found: 1
+
+State select option 1 expected: CA
+State select option 1 found: CA
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Zip Code expected: 91840
+Zip Code found: 91840
+
+Zip Code select options expected: 4
+Zip Code select options found: 4
+
+Zip Code select option 1 expected: 91840
+Zip Code select option 1 found: 91840
+
+Zip Code select option 2 expected: 91840
+Zip Code select option 2 found: 91840
+
+Zip Code select option 3 expected: 91840
+Zip Code select option 3 found: 91840
+
+Zip Code select option 4 expected: 91840
+Zip Code select option 4 found: 91840
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Country expected: US
+Country found: US
+
+Country select options expected: 0
+Country select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Ordering Physician expected: Dr. Robert Kant
+Ordering Physician found: Dr. Robert Kant
+
+Ordering Physician select options expected: 4
+Ordering Physician select options found: 4
+
+Ordering Physician select option 1 expected: Robert Kane, MD
+Ordering Physician select option 1 found: Robert Kane, MD
+
+Ordering Physician select option 2 expected: Robert Kane, MD
+Ordering Physician select option 2 found: Robert Kane, MD
+
+Ordering Physician select option 3 expected: Jennifer McAllister, MD
+Ordering Physician select option 3 found: Jennifer McAllister, MD
+
+Ordering Physician select option 4 expected: Jennifer McAllister, MD
+Ordering Physician select option 4 found: Jennifer McAllister, MD
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Institution expected: Bayside Oncology Associates
+Institution found: Bayside Oncology Associates
+
+Institution select options expected: 10
+Institution select options found: 10
+
+Institution select option 1 expected: Bayside Oncology Associates
+Institution select option 1 found: Bayside Oncology Associates
+
+Institution select option 2 expected: Bayside Oncology Associates
+Institution select option 2 found: Bayside Oncology Associates
+
+Institution select option 3 expected: Bayside Oncology Associates
+Institution select option 3 found: Bayside Oncology Associates
+
+Institution select option 4 expected: Bayside Oncology Associates
+Institution select option 4 found: Bayside Oncology Associates
+
+Institution select option 5 expected: Bayside Oncology Associates
+Institution select option 5 found: Bayside Oncology Associates
+
+Institution select option 6 expected: Bayside Oncology Associates
+Institution select option 6 found: Bayside Oncology Associates
+
+Institution select option 7 expected: Bayside Oncology Associates
+Institution select option 7 found: Bayside Oncology Associates
+
+Institution select option 8 expected: Bayside Oncology Associates
+Institution select option 8 found: Bayside Oncology Associates
+
+Institution select option 9 expected: Bayside Oncology Associates
+Institution select option 9 found: Bayside Oncology Associates
+
+Institution select option 10 expected: Bayside Oncology Associates
+Institution select option 10 found: Bayside Oncology Associates
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+NPI # expected: 1999999984
+NPI # found: 1999999984
+
+NPI # select options expected: 3
+NPI # select options found: 3
+
+NPI # select option 1 expected: 1999999984
+NPI # select option 1 found: 1999999984
+
+NPI # select option 2 expected: 1999999984
+NPI # select option 2 found: 1999999984
+
+NPI # select option 3 expected: 1999999984
+NPI # select option 3 found: 1999999984
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Account # expected: BOA-2217
+Account # found: BOA-2217
+
+Account # select options expected: 0
+Account # select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Phone expected: (415) 587-0220
+Phone found: (415) 587-0220
+
+Phone select options expected: 0
+Phone select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Email expected: T.Kane@provider.com
+Email found: T.Kane@provider.com
+
+Email select options expected: 0
+Email select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Institution Address expected: 320 Marina Blvd
+Institution Address found: 320 Marina Blvd
+
+Institution Address select options expected: 5
+Institution Address select options found: 5
+
+Institution Address select option 1 expected: 320 Marina Blvd
+Institution Address select option 1 found: 320 Marina Blvd
+
+Institution Address select option 2 expected: 320 Marina Blvd
+Institution Address select option 2 found: 320 Marina Blvd
+
+Institution Address select option 3 expected: 320 Marina Blvd
+Institution Address select option 3 found: 320 Marina Blvd
+
+Institution Address select option 4 expected: 320 Marina Blvd
+Institution Address select option 4 found: 320 Marina Blvd
+
+Institution Address select option 5 expected: 320 Marina Blvd
+Institution Address select option 5 found: 320 Marina Blvd
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+City expected: Fairview
+City found: Fairview
+
+City select options expected: 4
+City select options found: 4
+
+City select option 1 expected: Fairview
+City select option 1 found: Fairview
+
+City select option 2 expected: Fairview
+City select option 2 found: Fairview
+
+City select option 3 expected: Fairview
+City select option 3 found: Fairview
+
+City select option 4 expected: Fairview
+City select option 4 found: Fairview
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+State expected: CA
+State found: CA
+
+State select options expected: 1
+State select options found: 1
+
+State select option 1 expected: CA
+State select option 1 found: CA
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Zip Code expected: 91241
+Zip Code found: 91241
+
+Zip Code select options expected: 5
+Zip Code select options found: 5
+
+Zip Code select option 1 expected: 91241
+Zip Code select option 1 found: 91241
+
+Zip Code select option 2 expected: 91241
+Zip Code select option 2 found: 91241
+
+Zip Code select option 3 expected: 91241
+Zip Code select option 3 found: 91241
+
+Zip Code select option 4 expected: 91241
+Zip Code select option 4 found: 91241
+
+Zip Code select option 5 expected: 91241
+Zip Code select option 5 found: 91241
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Country expected: US
+Country found: US
+
+Country select options expected: 0
+Country select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+BILL TO INSURANCE expected: checked
+BILL TO INSURANCE found: checked
+
+BILL TO INSURANCE select options expected: 0
+BILL TO INSURANCE select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Self expected: checked
+Self found: checked
+
+Self select options expected: 0
+Self select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Spouse expected: unchecked
+Spouse found: unchecked
+
+Spouse select options expected: 0
+Spouse select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Child expected: unchecked
+Child found: unchecked
+
+Child select options expected: 0
+Child select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Other expected: unchecked
+Other found: unchecked
+
+Other select options expected: 0
+Other select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Policy Holder's First Name * expected: Casey
+Policy Holder's First Name * found: Casey
+
+Policy Holder's First Name * select options expected: 10
+Policy Holder's First Name * select options found: 10
+
+Policy Holder's First Name * select option 1 expected: Casey
+Policy Holder's First Name * select option 1 found: Casey
+
+Policy Holder's First Name * select option 2 expected: Casey
+Policy Holder's First Name * select option 2 found: Casey
+
+Policy Holder's First Name * select option 3 expected: Casey
+Policy Holder's First Name * select option 3 found: Casey
+
+Policy Holder's First Name * select option 4 expected: Casey
+Policy Holder's First Name * select option 4 found: Casey
+
+Policy Holder's First Name * select option 5 expected: Casey
+Policy Holder's First Name * select option 5 found: Casey
+
+Policy Holder's First Name * select option 6 expected: Casey
+Policy Holder's First Name * select option 6 found: Casey
+
+Policy Holder's First Name * select option 7 expected: Casey
+Policy Holder's First Name * select option 7 found: Casey
+
+Policy Holder's First Name * select option 8 expected: Casey
+Policy Holder's First Name * select option 8 found: Casey
+
+Policy Holder's First Name * select option 9 expected: Casey
+Policy Holder's First Name * select option 9 found: Casey
+
+Policy Holder's First Name * select option 10 expected: Casey
+Policy Holder's First Name * select option 10 found: Casey
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Policy Holder's Last Name * expected: Fossum
+Policy Holder's Last Name * found: Fossum
+
+Policy Holder's Last Name * select options expected: 12
+Policy Holder's Last Name * select options found: 12
+
+Policy Holder's Last Name * select option 1 expected: Fossum
+Policy Holder's Last Name * select option 1 found: Fossum
+
+Policy Holder's Last Name * select option 2 expected: Fossum
+Policy Holder's Last Name * select option 2 found: Fossum
+
+Policy Holder's Last Name * select option 3 expected: Fossum
+Policy Holder's Last Name * select option 3 found: Fossum
+
+Policy Holder's Last Name * select option 4 expected: Fossum
+Policy Holder's Last Name * select option 4 found: Fossum
+
+Policy Holder's Last Name * select option 5 expected: Fossum
+Policy Holder's Last Name * select option 5 found: Fossum
+
+Policy Holder's Last Name * select option 6 expected: Fossum
+Policy Holder's Last Name * select option 6 found: Fossum
+
+Policy Holder's Last Name * select option 7 expected: Fossum
+Policy Holder's Last Name * select option 7 found: Fossum
+
+Policy Holder's Last Name * select option 8 expected: Fossum
+Policy Holder's Last Name * select option 8 found: Fossum
+
+Policy Holder's Last Name * select option 9 expected: Fossum
+Policy Holder's Last Name * select option 9 found: Fossum
+
+Policy Holder's Last Name * select option 10 expected: Fossum
+Policy Holder's Last Name * select option 10 found: Fossum
+
+Policy Holder's Last Name * select option 11 expected: Fossum
+Policy Holder's Last Name * select option 11 found: Fossum
+
+Policy Holder's Last Name * select option 12 expected: Fossum
+Policy Holder's Last Name * select option 12 found: Fossum
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Date of Birth * expected: 05/06/1976
+Date of Birth * found: 05/06/1976
+
+Date of Birth * select options expected: 3
+Date of Birth * select options found: 3
+
+Date of Birth * select option 1 expected: 05/06/1976
+Date of Birth * select option 1 found: 05/06/1976
+
+Date of Birth * select option 2 expected: 05/06/1976
+Date of Birth * select option 2 found: 05/06/1976
+
+Date of Birth * select option 3 expected: 05/06/1976
+Date of Birth * select option 3 found: 05/06/1976
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Insurance Company * expected: Cigna
+Insurance Company * found: Cigna
+
+Insurance Company * select options expected: 5
+Insurance Company * select options found: 5
+
+Insurance Company * select option 1 expected: Cigna
+Insurance Company * select option 1 found: Cigna
+
+Insurance Company * select option 2 expected: Cigna
+Insurance Company * select option 2 found: Cigna
+
+Insurance Company * select option 3 expected: Cigna
+Insurance Company * select option 3 found: Cigna
+
+Insurance Company * select option 4 expected: Cigna
+Insurance Company * select option 4 found: Cigna
+
+Insurance Company * select option 5 expected: Cigna
+Insurance Company * select option 5 found: Cigna
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Policy # * expected: 5841298
+Policy # * found: 5841298
+
+Policy # * select options expected: 2
+Policy # * select options found: 2
+
+Policy # * select option 1 expected: 5641296
+Policy # * select option 1 found: 5641296
+
+Policy # * select option 2 expected: 5641296
+Policy # * select option 2 found: 5641296
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Group ID * expected: CG-88214
+Group ID * found: CG-88214
+
+Group ID * select options expected: 4
+Group ID * select options found: 4
+
+Group ID * select option 1 expected: CG-88214
+Group ID * select option 1 found: CG-88214
+
+Group ID * select option 2 expected: CG-88214
+Group ID * select option 2 found: CG-88214
+
+Group ID * select option 3 expected: CG-88214
+Group ID * select option 3 found: CG-88214
+
+Group ID * select option 4 expected: CG-88214
+Group ID * select option 4 found: CG-88214
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Prior Authorization Code * expected: N/A
+Prior Authorization Code * found: N/A
+
+Prior Authorization Code * select options expected: 2
+Prior Authorization Code * select options found: 2
+
+Prior Authorization Code * select option 1 expected: N/A
+Prior Authorization Code * select option 1 found: N/A
+
+Prior Authorization Code * select option 2 expected: N/A
+Prior Authorization Code * select option 2 found: N/A
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Self expected: unchecked
+Self found: unchecked
+
+Self select options expected: 0
+Self select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Spouse expected: unchecked
+Spouse found: unchecked
+
+Spouse select options expected: 0
+Spouse select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Child expected: unchecked
+Child found: unchecked
+
+Child select options expected: 0
+Child select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Other expected: unchecked
+Other found: unchecked
+
+Other select options expected: 0
+Other select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Policy Holder's First Name expected: Casey
+Policy Holder's First Name found: Casey
+
+Policy Holder's First Name select options expected: 4
+Policy Holder's First Name select options found: 4
+
+Policy Holder's First Name select option 1 expected: Casey
+Policy Holder's First Name select option 1 found: Casey
+
+Policy Holder's First Name select option 2 expected: Casey
+Policy Holder's First Name select option 2 found: Casey
+
+Policy Holder's First Name select option 3 expected: Casey
+Policy Holder's First Name select option 3 found: Casey
+
+Policy Holder's First Name select option 4 expected: Casey
+Policy Holder's First Name select option 4 found: Casey
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Policy Holder's Last Name expected: Fossum
+Policy Holder's Last Name found: Fossum
+
+Policy Holder's Last Name select options expected: 5
+Policy Holder's Last Name select options found: 5
+
+Policy Holder's Last Name select option 1 expected: Fossum
+Policy Holder's Last Name select option 1 found: Fossum
+
+Policy Holder's Last Name select option 2 expected: Fossum
+Policy Holder's Last Name select option 2 found: Fossum
+
+Policy Holder's Last Name select option 3 expected: Fossum
+Policy Holder's Last Name select option 3 found: Fossum
+
+Policy Holder's Last Name select option 4 expected: Fossum
+Policy Holder's Last Name select option 4 found: Fossum
+
+Policy Holder's Last Name select option 5 expected: Fossum
+Policy Holder's Last Name select option 5 found: Fossum
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Date of Birth expected: 05/06/1976
+Date of Birth found: 05/06/1976
+
+Date of Birth select options expected: 3
+Date of Birth select options found: 3
+
+Date of Birth select option 1 expected: 05/06/1976
+Date of Birth select option 1 found: 05/06/1976
+
+Date of Birth select option 2 expected: 05/06/1976
+Date of Birth select option 2 found: 05/06/1976
+
+Date of Birth select option 3 expected: 05/06/1976
+Date of Birth select option 3 found: 05/06/1976
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Insurance Company expected: Delta Dental of California
+Insurance Company found: Delta Dental of California
+
+Insurance Company select options expected: 1
+Insurance Company select options found: 1
+
+Insurance Company select option 1 expected: Delta Dental of California
+Insurance Company select option 1 found: Delta Dental of California
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Policy # expected: 1540578239
+Policy # found: 1540578239
+
+Policy # select options expected: 1
+Policy # select options found: 1
+
+Policy # select option 1 expected: 1540578239
+Policy # select option 1 found: 1540578239
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Group ID expected: 102387
+Group ID found: 102387
+
+Group ID select options expected: 1
+Group ID select options found: 1
+
+Group ID select option 1 expected: 102387
+Group ID select option 1 found: 102387
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Prior Authorization Code expected: N/A
+Prior Authorization Code found: N/A
+
+Prior Authorization Code select options expected: 2
+Prior Authorization Code select options found: 2
+
+Prior Authorization Code select option 1 expected: N/A
+Prior Authorization Code select option 1 found: N/A
+
+Prior Authorization Code select option 2 expected: N/A
+Prior Authorization Code select option 2 found: N/A
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+BILL TO PATIENT (SELF-PAY) expected: unchecked
+BILL TO PATIENT (SELF-PAY) found: unchecked
+
+BILL TO PATIENT (SELF-PAY) select options expected: 0
+BILL TO PATIENT (SELF-PAY) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Cardholders First Name expected: Casey
+Cardholders First Name found: Casey
+
+Cardholders First Name select options expected: 4
+Cardholders First Name select options found: 4
+
+Cardholders First Name select option 1 expected: Casey
+Cardholders First Name select option 1 found: Casey
+
+Cardholders First Name select option 2 expected: Casey
+Cardholders First Name select option 2 found: Casey
+
+Cardholders First Name select option 3 expected: Casey
+Cardholders First Name select option 3 found: Casey
+
+Cardholders First Name select option 4 expected: Casey
+Cardholders First Name select option 4 found: Casey
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Cardholder's Last Name expected: Fossum
+Cardholder's Last Name found: Fossum
+
+Cardholder's Last Name select options expected: 5
+Cardholder's Last Name select options found: 5
+
+Cardholder's Last Name select option 1 expected: Fossum
+Cardholder's Last Name select option 1 found: Fossum
+
+Cardholder's Last Name select option 2 expected: Fossum
+Cardholder's Last Name select option 2 found: Fossum
+
+Cardholder's Last Name select option 3 expected: Fossum
+Cardholder's Last Name select option 3 found: Fossum
+
+Cardholder's Last Name select option 4 expected: Fossum
+Cardholder's Last Name select option 4 found: Fossum
+
+Cardholder's Last Name select option 5 expected: Fossum
+Cardholder's Last Name select option 5 found: Fossum
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Credit Card # expected: 
+Credit Card # found: [BLANK / EMPTY]
+
+Credit Card # select options expected: 0
+Credit Card # select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Exp. (MM/YY) expected: 
+Exp. (MM/YY) found: [BLANK / EMPTY]
+
+Exp. (MM/YY) select options expected: 0
+Exp. (MM/YY) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+CVV expected: 
+CVV found: [BLANK / EMPTY]
+
+CVV select options expected: 0
+CVV select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Zip Code expected: 
+Zip Code found: [BLANK / EMPTY]
+
+Zip Code select options expected: 0
+Zip Code select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Biliary Tract expected: unchecked
+Biliary Tract found: unchecked
+
+Biliary Tract select options expected: 0
+Biliary Tract select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Bladder expected: unchecked
+Bladder found: unchecked
+
+Bladder select options expected: 0
+Bladder select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Breast expected: unchecked
+Breast found: unchecked
+
+Breast select options expected: 0
+Breast select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Cervical expected: unchecked
+Cervical found: unchecked
+
+Cervical select options expected: 0
+Cervical select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Cent. Nervous expected: unchecked
+Cent. Nervous found: unchecked
+
+Cent. Nervous select options expected: 0
+Cent. Nervous select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Colorectal expected: checked
+Colorectal found: checked
+
+Colorectal select options expected: 0
+Colorectal select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Endometrial expected: unchecked
+Endometrial found: unchecked
+
+Endometrial select options expected: 0
+Endometrial select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Esophageal expected: unchecked
+Esophageal found: unchecked
+
+Esophageal select options expected: 0
+Esophageal select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Gastric expected: unchecked
+Gastric found: unchecked
+
+Gastric select options expected: 0
+Gastric select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Head and Neck expected: unchecked
+Head and Neck found: unchecked
+
+Head and Neck select options expected: 0
+Head and Neck select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Hematologic expected: unchecked
+Hematologic found: unchecked
+
+Hematologic select options expected: 0
+Hematologic select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Hepatocellular expected: unchecked
+Hepatocellular found: unchecked
+
+Hepatocellular select options expected: 0
+Hepatocellular select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Melanoma/Skin expected: unchecked
+Melanoma/Skin found: unchecked
+
+Melanoma/Skin select options expected: 0
+Melanoma/Skin select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Non-Small Cell Lung Cancer expected: unchecked
+Non-Small Cell Lung Cancer found: unchecked
+
+Non-Small Cell Lung Cancer select options expected: 0
+Non-Small Cell Lung Cancer select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Ovarian expected: unchecked
+Ovarian found: unchecked
+
+Ovarian select options expected: 0
+Ovarian select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Pancreatic expected: unchecked
+Pancreatic found: unchecked
+
+Pancreatic select options expected: 0
+Pancreatic select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Prostate expected: unchecked
+Prostate found: unchecked
+
+Prostate select options expected: 0
+Prostate select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Renal/Kidney expected: unchecked
+Renal/Kidney found: unchecked
+
+Renal/Kidney select options expected: 0
+Renal/Kidney select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Sarcoma expected: unchecked
+Sarcoma found: unchecked
+
+Sarcoma select options expected: 0
+Sarcoma select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Thyroid expected: unchecked
+Thyroid found: unchecked
+
+Thyroid select options expected: 0
+Thyroid select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Unknown Primary (CUP) expected: unchecked
+Unknown Primary (CUP) found: unchecked
+
+Unknown Primary (CUP) select options expected: 0
+Unknown Primary (CUP) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Other expected: unchecked
+Other found: unchecked
+
+Other select options expected: 0
+Other select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Other Text expected: 
+Other Text found: [BLANK / EMPTY]
+
+Other Text select options expected: 0
+Other Text select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Active disease (metastatic, relapsed, or refractory) expected: checked
+Active disease (metastatic, relapsed, or refractory) found: checked
+
+Active disease (metastatic, relapsed, or refractory) select options expected: 0
+Active disease (metastatic, relapsed, or refractory) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Stable Disease or Under Active Treatment expected: unchecked
+Stable Disease or Under Active Treatment found: unchecked
+
+Stable Disease or Under Active Treatment select options expected: 0
+Stable Disease or Under Active Treatment select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+No evidence of disease expected: unchecked
+No evidence of disease found: unchecked
+
+No evidence of disease select options expected: 0
+No evidence of disease select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Other expected: unchecked
+Other found: unchecked
+
+Other select options expected: 0
+Other select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Other Text expected: 
+Other Text found: [BLANK / EMPTY]
+
+Other Text select options expected: 0
+Other Text select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Stage expected: III
+Stage found: III
+
+Stage select options expected: 1
+Stage select options found: 1
+
+Stage select option 1 expected: C18.9 - Malignant neoplasm of colon
+Stage select option 1 found: C18.9 - Malignant neoplasm of colon
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+No expected: unchecked
+No found: unchecked
+
+No select options expected: 0
+No select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Yes expected: checked
+Yes found: checked
+
+Yes select options expected: 0
+Yes select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Unknown expected: unchecked
+Unknown found: unchecked
+
+Unknown select options expected: 0
+Unknown select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Please specify test(s) (if known): expected: Vx Guard
+Please specify test(s) (if known): found: Vx Guard
+
+Please specify test(s) (if known): select options expected: 0
+Please specify test(s) (if known): select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Date Of Most Recent Tests expected: 11/21/2025
+Date Of Most Recent Tests found: 11/21/2025
+
+Date Of Most Recent Tests select options expected: 0
+Date Of Most Recent Tests select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Primary ICD-10 Codes expected: C18.9
+Primary ICD-10 Codes found: C18.9
+
+Primary ICD-10 Codes select options expected: 3
+Primary ICD-10 Codes select options found: 3
+
+Primary ICD-10 Codes select option 1 expected: C18.9
+Primary ICD-10 Codes select option 1 found: C18.9
+
+Primary ICD-10 Codes select option 2 expected: C18.9
+Primary ICD-10 Codes select option 2 found: C18.9
+
+Primary ICD-10 Codes select option 3 expected: C18.9
+Primary ICD-10 Codes select option 3 found: C18.9
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Secondary ICD-10 Codes expected: C25.2
+Secondary ICD-10 Codes found: C25.2
+
+Secondary ICD-10 Codes select options expected: 0
+Secondary ICD-10 Codes select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Comprehensive DNA Panel, RNA Expression Panel, and Pathology-Driven Biomarker Analysis expected: unchecked
+Comprehensive DNA Panel, RNA Expression Panel, and Pathology-Driven Biomarker Analysis found: unchecked
+
+Comprehensive DNA Panel, RNA Expression Panel, and Pathology-Driven Biomarker Analysis select options expected: 0
+Comprehensive DNA Panel, RNA Expression Panel, and Pathology-Driven Biomarker Analysis select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+LAG-3 Expression expected: unchecked
+LAG-3 Expression found: unchecked
+
+LAG-3 Expression select options expected: 0
+LAG-3 Expression select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+TIM-3 Expression expected: unchecked
+TIM-3 Expression found: unchecked
+
+TIM-3 Expression select options expected: 0
+TIM-3 Expression select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+CTLA-4 Expression expected: unchecked
+CTLA-4 Expression found: unchecked
+
+CTLA-4 Expression select options expected: 0
+CTLA-4 Expression select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+TMB (Tumor Mutational Burden) expected: unchecked
+TMB (Tumor Mutational Burden) found: unchecked
+
+TMB (Tumor Mutational Burden) select options expected: 0
+TMB (Tumor Mutational Burden) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Report as mutations per megabase expected: unchecked
+Report as mutations per megabase found: unchecked
+
+Report as mutations per megabase select options expected: 0
+Report as mutations per megabase select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Tiered: Low/Intermediate/High expected: unchecked
+Tiered: Low/Intermediate/High found: unchecked
+
+Tiered: Low/Intermediate/High select options expected: 0
+Tiered: Low/Intermediate/High select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Include FDA checkpoint therapy eligibility flag expected: unchecked
+Include FDA checkpoint therapy eligibility flag found: unchecked
+
+Include FDA checkpoint therapy eligibility flag select options expected: 0
+Include FDA checkpoint therapy eligibility flag select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Tissue-Linked MRD Panel expected: checked
+Tissue-Linked MRD Panel found: checked
+
+Tissue-Linked MRD Panel select options expected: 0
+Tissue-Linked MRD Panel select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Tissue-Free MRD Panel (CRC-Specific) expected: unchecked
+Tissue-Free MRD Panel (CRC-Specific) found: unchecked
+
+Tissue-Free MRD Panel (CRC-Specific) select options expected: 0
+Tissue-Free MRD Panel (CRC-Specific) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Combined MRD Panel (Tissue + Liquid Biopsy) expected: unchecked
+Combined MRD Panel (Tissue + Liquid Biopsy) found: unchecked
+
+Combined MRD Panel (Tissue + Liquid Biopsy) select options expected: 0
+Combined MRD Panel (Tissue + Liquid Biopsy) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Monthly (every 4 weeks) expected: unchecked
+Monthly (every 4 weeks) found: unchecked
+
+Monthly (every 4 weeks) select options expected: 0
+Monthly (every 4 weeks) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Quarterly (every 3 months) expected: checked
+Quarterly (every 3 months) found: checked
+
+Quarterly (every 3 months) select options expected: 0
+Quarterly (every 3 months) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Bi-monthly (every 8 weeks) expected: unchecked
+Bi-monthly (every 8 weeks) found: unchecked
+
+Bi-monthly (every 8 weeks) select options expected: 0
+Bi-monthly (every 8 weeks) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Semi-annual (every 6 months) expected: unchecked
+Semi-annual (every 6 months) found: unchecked
+
+Semi-annual (every 6 months) select options expected: 0
+Semi-annual (every 6 months) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Total number of collections: expected: 4
+Total number of collections: found: 4
+
+Total number of collections: select options expected: 1
+Total number of collections: select options found: 1
+
+Total number of collections: select option 1 expected: 4
+Total number of collections: select option 1 found: 4
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Comprehensive DNA+RNA Analysis (Tumor + Normal) expected: unchecked
+Comprehensive DNA+RNA Analysis (Tumor + Normal) found: unchecked
+
+Comprehensive DNA+RNA Analysis (Tumor + Normal) select options expected: 0
+Comprehensive DNA+RNA Analysis (Tumor + Normal) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+DNA+RNA Tumor-Only Study expected: unchecked
+DNA+RNA Tumor-Only Study found: unchecked
+
+DNA+RNA Tumor-Only Study select options expected: 0
+DNA+RNA Tumor-Only Study select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+DNA Tumor-Only Study expected: unchecked
+DNA Tumor-Only Study found: unchecked
+
+DNA Tumor-Only Study select options expected: 0
+DNA Tumor-Only Study select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Hematologic DNA Study expected: unchecked
+Hematologic DNA Study found: unchecked
+
+Hematologic DNA Study select options expected: 0
+Hematologic DNA Study select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+RNA Study (Solid or Heme) expected: unchecked
+RNA Study (Solid or Heme) found: unchecked
+
+RNA Study (Solid or Heme) select options expected: 0
+RNA Study (Solid or Heme) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Liquid Biopsy (Circulating DNA) expected: unchecked
+Liquid Biopsy (Circulating DNA) found: unchecked
+
+Liquid Biopsy (Circulating DNA) select options expected: 0
+Liquid Biopsy (Circulating DNA) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Hereditary Cancer Panel expected: unchecked
+Hereditary Cancer Panel found: unchecked
+
+Hereditary Cancer Panel select options expected: 0
+Hereditary Cancer Panel select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Extended Hereditary Cancer Panel expected: unchecked
+Extended Hereditary Cancer Panel found: unchecked
+
+Extended Hereditary Cancer Panel select options expected: 0
+Extended Hereditary Cancer Panel select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Ashkenazi Jewish expected: unchecked
+Ashkenazi Jewish found: unchecked
+
+Ashkenazi Jewish select options expected: 0
+Ashkenazi Jewish select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Asian expected: unchecked
+Asian found: unchecked
+
+Asian select options expected: 0
+Asian select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Black/African expected: unchecked
+Black/African found: unchecked
+
+Black/African select options expected: 0
+Black/African select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Hispanic/Latino expected: unchecked
+Hispanic/Latino found: unchecked
+
+Hispanic/Latino select options expected: 0
+Hispanic/Latino select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Middle Eastern expected: unchecked
+Middle Eastern found: unchecked
+
+Middle Eastern select options expected: 0
+Middle Eastern select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Native American expected: unchecked
+Native American found: unchecked
+
+Native American select options expected: 0
+Native American select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Pacific Islander expected: unchecked
+Pacific Islander found: unchecked
+
+Pacific Islander select options expected: 0
+Pacific Islander select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+White (Non-Hispanic) expected: checked
+White (Non-Hispanic) found: checked
+
+White (Non-Hispanic) select options expected: 0
+White (Non-Hispanic) select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Other expected: unchecked
+Other found: unchecked
+
+Other select options expected: 0
+Other select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Other (please specify): expected: White
+Other (please specify): found: White
+
+Other (please specify): select options expected: 2
+Other (please specify): select options found: 2
+
+Other (please specify): select option 1 expected: White
+Other (please specify): select option 1 found: White
+
+Other (please specify): select option 2 expected: Not Hispanic or Latino
+Other (please specify): select option 2 found: Not Hispanic or Latino
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+None expected: unchecked
+None found: unchecked
+
+None select options expected: 0
+None select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Adopted expected: unchecked
+Adopted found: unchecked
+
+Adopted select options expected: 0
+Adopted select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Validate expected: unchecked
+Validate found: unchecked
+
+Validate select options expected: 0
+Validate select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 1 - Relationship expected: Father
+Family History Row 1 - Relationship found: Father
+
+Family History Row 1 - Relationship select options expected: 0
+Family History Row 1 - Relationship select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 1 - Maternal expected: unchecked
+Family History Row 1 - Maternal found: unchecked
+
+Family History Row 1 - Maternal select options expected: 0
+Family History Row 1 - Maternal select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 1 - Paternal expected: checked
+Family History Row 1 - Paternal found: checked
+
+Family History Row 1 - Paternal select options expected: 0
+Family History Row 1 - Paternal select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 1 - Age at Diagnosis expected: 58
+Family History Row 1 - Age at Diagnosis found: 58
+
+Family History Row 1 - Age at Diagnosis select options expected: 0
+Family History Row 1 - Age at Diagnosis select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 1 - Relevant Details expected: Colorectal Cancer
+Family History Row 1 - Relevant Details found: Colorectal Cancer
+
+Family History Row 1 - Relevant Details select options expected: 0
+Family History Row 1 - Relevant Details select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 2 - Relationship expected:  
+Family History Row 2 - Relationship found:  
+
+Family History Row 2 - Relationship select options expected: 0
+Family History Row 2 - Relationship select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 2 - Maternal expected: unchecked
+Family History Row 2 - Maternal found: unchecked
+
+Family History Row 2 - Maternal select options expected: 0
+Family History Row 2 - Maternal select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 2 - Paternal expected: unchecked
+Family History Row 2 - Paternal found: unchecked
+
+Family History Row 2 - Paternal select options expected: 0
+Family History Row 2 - Paternal select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 2 - Age at Diagnosis expected:  
+Family History Row 2 - Age at Diagnosis found:  
+
+Family History Row 2 - Age at Diagnosis select options expected: 0
+Family History Row 2 - Age at Diagnosis select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 2 - Relevant Details expected:  
+Family History Row 2 - Relevant Details found:  
+
+Family History Row 2 - Relevant Details select options expected: 0
+Family History Row 2 - Relevant Details select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 3 - Relationship expected:  
+Family History Row 3 - Relationship found:  
+
+Family History Row 3 - Relationship select options expected: 0
+Family History Row 3 - Relationship select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 3 - Maternal expected: unchecked
+Family History Row 3 - Maternal found: unchecked
+
+Family History Row 3 - Maternal select options expected: 0
+Family History Row 3 - Maternal select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 3 - Paternal expected: unchecked
+Family History Row 3 - Paternal found: unchecked
+
+Family History Row 3 - Paternal select options expected: 0
+Family History Row 3 - Paternal select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 3 - Age at Diagnosis expected:  
+Family History Row 3 - Age at Diagnosis found:  
+
+Family History Row 3 - Age at Diagnosis select options expected: 0
+Family History Row 3 - Age at Diagnosis select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 3 - Relevant Details expected:  
+Family History Row 3 - Relevant Details found:  
+
+Family History Row 3 - Relevant Details select options expected: 0
+Family History Row 3 - Relevant Details select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 4 - Relationship expected:  
+Family History Row 4 - Relationship found:  
+
+Family History Row 4 - Relationship select options expected: 0
+Family History Row 4 - Relationship select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 4 - Maternal expected: unchecked
+Family History Row 4 - Maternal found: unchecked
+
+Family History Row 4 - Maternal select options expected: 0
+Family History Row 4 - Maternal select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 4 - Paternal expected: unchecked
+Family History Row 4 - Paternal found: unchecked
+
+Family History Row 4 - Paternal select options expected: 0
+Family History Row 4 - Paternal select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 4 - Age at Diagnosis expected:  
+Family History Row 4 - Age at Diagnosis found:  
+
+Family History Row 4 - Age at Diagnosis select options expected: 0
+Family History Row 4 - Age at Diagnosis select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Family History Row 4 - Relevant Details expected:  
+Family History Row 4 - Relevant Details found:  
+
+Family History Row 4 - Relevant Details select options expected: 0
+Family History Row 4 - Relevant Details select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Provider Signature expected: SIGNED
+Provider Signature found: SIGNED
+
+Provider Signature select options expected: 0
+Provider Signature select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Provider Signature Date expected: 61/02/026
+Provider Signature Date found: 61/02/026
+
+Provider Signature Date select options expected: 1
+Provider Signature Date select options found: 1
+
+Provider Signature Date select option 1 expected: 01/15/2026
+Provider Signature Date select option 1 found: 01/15/2026
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Validate expected: unchecked
+Validate found: unchecked
+
+Validate select options expected: 0
+Validate select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Pathology Institution Name expected: Bayside Oncology Associates
+Pathology Institution Name found: Bayside Oncology Associates
+
+Pathology Institution Name select options expected: 3
+Pathology Institution Name select options found: 3
+
+Pathology Institution Name select option 1 expected: Bayside Oncology Associates
+Pathology Institution Name select option 1 found: Bayside Oncology Associates
+
+Pathology Institution Name select option 2 expected: Bayside Oncology Associates
+Pathology Institution Name select option 2 found: Bayside Oncology Associates
+
+Pathology Institution Name select option 3 expected: Bayside Oncology Associates
+Pathology Institution Name select option 3 found: Bayside Oncology Associates
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Pathology Institution Address expected: 320 Marina Blvd
+Pathology Institution Address found: 320 Marina Blvd
+
+Pathology Institution Address select options expected: 2
+Pathology Institution Address select options found: 2
+
+Pathology Institution Address select option 1 expected: 320 Marina Blvd
+Pathology Institution Address select option 1 found: 320 Marina Blvd
+
+Pathology Institution Address select option 2 expected: 320 Marina Blvd
+Pathology Institution Address select option 2 found: 320 Marina Blvd
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Pathology Institution City expected: Fairview
+Pathology Institution City found: Fairview
+
+Pathology Institution City select options expected: 2
+Pathology Institution City select options found: 2
+
+Pathology Institution City select option 1 expected: Fairview
+Pathology Institution City select option 1 found: Fairview
+
+Pathology Institution City select option 2 expected: Fairview
+Pathology Institution City select option 2 found: Fairview
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Pathology Institution State expected: CA
+Pathology Institution State found: CA
+
+Pathology Institution State select options expected: 1
+Pathology Institution State select options found: 1
+
+Pathology Institution State select option 1 expected: CA
+Pathology Institution State select option 1 found: CA
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Pathology Institution Zip expected: 91241
+Pathology Institution Zip found: 91241
+
+Pathology Institution Zip select options expected: 2
+Pathology Institution Zip select options found: 2
+
+Pathology Institution Zip select option 1 expected: 91241
+Pathology Institution Zip select option 1 found: 91241
+
+Pathology Institution Zip select option 2 expected: 91241
+Pathology Institution Zip select option 2 found: 91241
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Pathology Institution Phone expected: (415) 587-0220
+Pathology Institution Phone found: (415) 587-0220
+
+Pathology Institution Phone select options expected: 2
+Pathology Institution Phone select options found: 2
+
+Pathology Institution Phone select option 1 expected: (415) 587-0220
+Pathology Institution Phone select option 1 found: (415) 587-0220
+
+Pathology Institution Phone select option 2 expected: (415) 587-0220
+Pathology Institution Phone select option 2 found: (415) 587-0220
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Pathology Institution Email expected: 
+Pathology Institution Email found: [BLANK / EMPTY]
+
+Pathology Institution Email select options expected: 0
+Pathology Institution Email select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Current Medications expected: 
+Current Medications found: [BLANK / EMPTY]
+
+Current Medications select options expected: 0
+Current Medications select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+=================================================================
+  PATIENT SUMMARY: CASEY FOSSUM
+=================================================================
+  Pre-Analysis  -> Checked: 160 | Passed: 160 | Failed: 0
+  Post-Analysis -> Checked: 160 | Passed: 160 | Failed: 0
+  Text Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\casey_fossum_report.txt
+  HTML Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\casey_fossum_report.html
+=================================================================
+

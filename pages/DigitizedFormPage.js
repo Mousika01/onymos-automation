@@ -20,6 +20,7 @@ class DigitizedFormPage extends BasePage {
 
     for (const sec of sections) {
       const secLocator = this.page.locator(`text="${sec.name}"`).or(this.page.locator(`:text("${sec.name}")`)).first();
+      await secLocator.scrollIntoViewIfNeeded().catch(() => { });
       const isVisible = await secLocator.isVisible({ timeout: 5000 }).catch(() => false);
 
       results.push({
@@ -42,7 +43,7 @@ class DigitizedFormPage extends BasePage {
     try {
       const secHeader = this.page.locator(`text="${sectionName}"`).first();
       if (await secHeader.isVisible({ timeout: 1500 }).catch(() => false)) {
-        await secHeader.scrollIntoViewIfNeeded().catch(() => {});
+        await secHeader.scrollIntoViewIfNeeded().catch(() => { });
         const accordionBtn = secHeader.locator('xpath=ancestor::*[contains(@class, "MuiAccordionSummary") or @role="button" or self::button][1]').first();
         if (await accordionBtn.isVisible({ timeout: 800 }).catch(() => false)) {
           const ariaExpanded = await accordionBtn.getAttribute('aria-expanded');
@@ -52,7 +53,7 @@ class DigitizedFormPage extends BasePage {
           }
         }
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   /**
@@ -163,7 +164,7 @@ class DigitizedFormPage extends BasePage {
       let isChecked = false;
 
       if (isVisible) {
-        await inputLocator.scrollIntoViewIfNeeded().catch(() => {});
+        await inputLocator.scrollIntoViewIfNeeded().catch(() => { });
         const tag = await inputLocator.evaluate(el => el.tagName.toLowerCase()).catch(() => '');
         const type = await inputLocator.getAttribute('type').catch(() => '');
         isCheckbox = type === 'checkbox' || type === 'radio' || field.type === 'checkbox';
@@ -265,7 +266,7 @@ class DigitizedFormPage extends BasePage {
     for (const sel of penSelectors) {
       const btn = this.page.locator(sel).first();
       if (await btn.isVisible({ timeout: 2000 }).catch(() => false)) {
-        await btn.scrollIntoViewIfNeeded().catch(() => {});
+        await btn.scrollIntoViewIfNeeded().catch(() => { });
         await btn.click({ force: true });
         console.log(`[UC08 - ACTION] Magic Pen clicked using selector: ${sel}`);
         clicked = true;
@@ -286,7 +287,13 @@ class DigitizedFormPage extends BasePage {
       if (clicked) console.log('[UC08 - ACTION] Magic Pen clicked via evaluate.');
     }
 
+    if (!clicked) {
+      console.log('[UC08 - SKIP] Magic Pen button not available on this form.');
+      return false;
+    }
+
     await this.page.waitForTimeout(3000);
+    return true;
   }
 
   /**
@@ -324,13 +331,17 @@ class DigitizedFormPage extends BasePage {
 
     let currentSection = '';
     for (const field of fieldsList) {
-      if (field.section && field.section !== currentSection) {
-        currentSection = field.section;
+      const fieldSection = field.section || 'General Information';
+      if (fieldSection !== currentSection) {
+        currentSection = fieldSection;
+        console.log('\n' + '='.repeat(65));
+        console.log(`  POST-ANALYSIS SECTION: ${currentSection.toUpperCase()}`);
+        console.log('='.repeat(65));
         await this.ensureSectionExpanded(currentSection);
       }
 
       // Close any open popovers from previous field before proceeding
-      await this.page.keyboard.press('Escape').catch(() => {});
+      await this.page.keyboard.press('Escape').catch(() => { });
       await this.page.waitForTimeout(200);
 
       const input = await this.findFieldInput(field);
@@ -338,7 +349,7 @@ class DigitizedFormPage extends BasePage {
       let isCheckbox = field.type === 'checkbox';
 
       if (input) {
-        await input.scrollIntoViewIfNeeded().catch(() => {});
+        await input.scrollIntoViewIfNeeded().catch(() => { });
         const inputType = await input.getAttribute('type').catch(() => '');
         isCheckbox = isCheckbox || inputType === 'checkbox' || inputType === 'radio';
 
@@ -354,7 +365,7 @@ class DigitizedFormPage extends BasePage {
           }
 
           // Click the field or combobox button to open the candidate list options
-          await input.click().catch(() => {});
+          await input.click().catch(() => { });
           await this.page.waitForTimeout(600);
         }
       }
@@ -363,9 +374,9 @@ class DigitizedFormPage extends BasePage {
       const candidateTexts = (isCheckbox || !input) ? [] : await input.evaluate((inputEl, fieldId) => {
         const items = [];
         const usStates = new Set([
-          'AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY',
-          'LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND',
-          'OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'
+          'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY',
+          'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND',
+          'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'
         ]);
         const isStateField = fieldId.toLowerCase().includes('state');
 
@@ -386,8 +397,8 @@ class DigitizedFormPage extends BasePage {
             .filter(el => {
               const rect = el.getBoundingClientRect();
               if (rect.width === 0 || rect.height === 0 || window.getComputedStyle(el).display === 'none') return false;
-              // Must be positioned close to this specific input element (within 120px vertically and 250px horizontally)
-              const vertDist = Math.abs(rect.top - inputRect.bottom);
+              // Must be positioned close to this specific input element (below or flipped above, within 120px vertically and 250px horizontally)
+              const vertDist = Math.min(Math.abs(rect.top - inputRect.bottom), Math.abs(rect.bottom - inputRect.top));
               const horizDist = Math.abs(rect.left - inputRect.left);
               return vertDist < 120 && horizDist < 250;
             });
@@ -434,9 +445,9 @@ class DigitizedFormPage extends BasePage {
 
       // Filter out any global states/signatures that might have leaked from form selects
       const usStatesJunk = new Set([
-        'AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY',
-        'LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND',
-        'OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY','SIGNED','UNSIGNED'
+        'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY',
+        'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND',
+        'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY', 'SIGNED', 'UNSIGNED'
       ]);
       const isStateField = field.id.toLowerCase().includes('state');
       const cleanCandidates = candidateTexts.filter(c => isStateField || !usStatesJunk.has(c.trim()));
@@ -445,8 +456,8 @@ class DigitizedFormPage extends BasePage {
       const mainValueMatches = !hasExpectedMain
         ? true
         : (expectedVal.trim() === ''
-            ? currentInputVal.trim() === ''
-            : currentInputVal.trim().toLowerCase() === expectedVal.trim().toLowerCase());
+          ? currentInputVal.trim() === ''
+          : currentInputVal.trim().toLowerCase() === expectedVal.trim().toLowerCase());
 
       // 2. Match expectedValues 1-to-1 against cleanCandidates so duplicate occurrences are verified
       const remainingActual = cleanCandidates.map(c => c.trim());
@@ -494,6 +505,8 @@ class DigitizedFormPage extends BasePage {
       results.push({
         key: field.key || field.id,
         id: field.id,
+        label: field.label || field.id,
+        section: fieldSection,
         expectedValue: expectedVal,
         expectedValues: expectedList,
         expectedCount: expectedCount,

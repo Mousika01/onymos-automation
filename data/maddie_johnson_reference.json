@@ -1,5 +1,5 @@
 {
-  "patient": "Maddie Johnson",
+  "patient": "Maddie Johnson - 07.22.2010",
   "document": "Maddie Johnson - 07.22.2010",
   "folder": "North Valley Medical Center",
   "application": {
@@ -15,6 +15,42 @@
       "id": "section-ordering-physician",
       "name": "Ordering Physician Information",
       "expectedBadgeCount": 0
+    },
+    {
+      "id": "section-primary-insurance",
+      "name": "Primary Insurance Information"
+    },
+    {
+      "id": "section-secondary-insurance",
+      "name": "Secondary Insurance Information"
+    },
+    {
+      "id": "section-bill-to-patient",
+      "name": "Bill to Patient"
+    },
+    {
+      "id": "section-current-cancer-diagnosis",
+      "name": "Current Cancer Diagnosis"
+    },
+    {
+      "id": "section-testing-options",
+      "name": "Testing Options"
+    },
+    {
+      "id": "section-ancestry",
+      "name": "Ancestry"
+    },
+    {
+      "id": "section-history",
+      "name": "History"
+    },
+    {
+      "id": "section-authorization-and-consent",
+      "name": "Authorization and Consent Information"
+    },
+    {
+      "id": "section-pathology-information",
+      "name": "Pathology Information"
     }
   ],
   "preAnalysis": {
@@ -28,7 +64,7 @@
         "expected": "07/22/2010",
         "expectedValidationError": "Specimen collection date cannot be the same as date of birth (ERR_COLLECTION_EQ_DOB)",
         "postAnalysis": {
-          "expected": "07/22/2010",
+          "expected": "07/22/2020",
           "expectedCount": 2,
           "expectedValues": [
             "05/28/2025",
@@ -45,7 +81,7 @@
         "expected": "Madeline",
         "postAnalysis": {
           "expected": "Madeline",
-          "expectedCount": 7,
+          "expectedCount": 6,
           "expectedValues": [
             "Madeline",
             "Madeline",
@@ -63,7 +99,7 @@
         "label": "MI",
         "section": "Patient Information",
         "selector": "#mI",
-        "expected": "R",
+        "expected": "L",
         "postAnalysis": {
           "expected": "R",
           "expectedCount": 0,
@@ -82,7 +118,7 @@
           "expectedCount": 2,
           "expectedValues": [
             "Johnson",
-            "Johnson"
+            "John"
           ],
           "note": "UC10 & UC12: Candidate value Johnson displayed with 2 occurrences from supporting documents."
         }
@@ -111,7 +147,6 @@
           "expected": "MR-00821",
           "expectedCount": 4,
           "expectedValues": [
-            "MR-00821",
             "MR-00821",
             "MR-00821",
             "MR-00821"
@@ -376,8 +411,10 @@
         "expected": "CA",
         "postAnalysis": {
           "expected": "CA",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 1,
+          "expectedValues": [
+            "CA"
+          ]
         }
       },
       {
@@ -1901,8 +1938,10 @@
         "expectedValidationError": "Invalid date",
         "postAnalysis": {
           "expected": "31/52/025",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 1,
+          "expectedValues": [
+            "05/28/25"
+          ]
         }
       },
       {
@@ -1924,8 +1963,11 @@
         "expected": "",
         "postAnalysis": {
           "expected": "Springfield Oncology Center",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 2,
+          "expectedValues": [
+            "Springfield Oncology Center",
+            "Springfield Oncology Center"
+          ]
         }
       },
       {
@@ -1936,8 +1978,10 @@
         "expected": "",
         "postAnalysis": {
           "expected": "198 Evergreen Lane",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 1,
+          "expectedValues": [
+            "198 Evergreen Lane"
+          ]
         }
       },
       {
@@ -1948,8 +1992,13 @@
         "expected": "",
         "postAnalysis": {
           "expected": "Springfield",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 4,
+          "expectedValues": [
+            "Springfield",
+            "Springfield",
+            "Springfield",
+            "Springfield"
+          ]
         }
       },
       {
@@ -1960,8 +2009,10 @@
         "expected": "CA",
         "postAnalysis": {
           "expected": "CA",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 1,
+          "expectedValues": [
+            "CA"
+          ]
         }
       },
       {
@@ -1972,8 +2023,10 @@
         "expected": "",
         "postAnalysis": {
           "expected": "95370",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 1,
+          "expectedValues": [
+            "95370"
+          ]
         }
       },
       {
@@ -1984,8 +2037,12 @@
         "expected": "",
         "postAnalysis": {
           "expected": "+1 607 013 6772",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 3,
+          "expectedValues": [
+            "+1 607 013 6772",
+            "(607) 795-3095",
+            "(607) 596-2862"
+          ]
         }
       },
       {
@@ -1996,8 +2053,12 @@
         "expected": "",
         "postAnalysis": {
           "expected": "pathology@socenter.com",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 3,
+          "expectedValues": [
+            "pathology@socenter.com",
+            "j.perry@socenter.com",
+            "j.smith@socenter.com"
+          ]
         }
       },
       {

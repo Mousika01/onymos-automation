@@ -1,0 +1,2053 @@
+{
+  "patient": "Maddie Johnson - 07.22.2010 - Commonwell",
+  "document": "Maddie Johnson - 07.22.2010 - Commonwell",
+  "folder": "North Valley Medical Center",
+  "application": {
+    "url": "https://demo-docknow.onymos.net/"
+  },
+  "sections": [
+    {
+      "id": "section-patient-information",
+      "name": "Patient Information"
+    },
+    {
+      "id": "section-ordering-physician",
+      "name": "Ordering Physician Information"
+    },
+    {
+      "id": "section-primary-insurance",
+      "name": "Primary Insurance Information"
+    },
+    {
+      "id": "section-secondary-insurance",
+      "name": "Secondary Insurance Information"
+    },
+    {
+      "id": "section-bill-to-patient",
+      "name": "Bill to Patient"
+    },
+    {
+      "id": "section-current-cancer-diagnosis",
+      "name": "Current Cancer Diagnosis"
+    },
+    {
+      "id": "section-testing-options",
+      "name": "Testing Options"
+    },
+    {
+      "id": "section-ancestry",
+      "name": "Ancestry"
+    },
+    {
+      "id": "section-history",
+      "name": "History"
+    },
+    {
+      "id": "section-authorization-and-consent",
+      "name": "Authorization and Consent Information"
+    },
+    {
+      "id": "section-pathology-information",
+      "name": "Pathology Information"
+    }
+  ],
+  "preAnalysis": {
+    "description": "Validates initial form state before clicking the Magic Wand / Magic Pen icon.",
+    "fields": [
+      {
+        "id": "specimenCollectionDateMmddyyyy",
+        "label": "Specimen Collection Date",
+        "section": "Patient Information",
+        "selector": "#specimenCollectionDateMmddyyyy, [name='specimenCollectionDateMmddyyyy']",
+        "expected": "07/22/2010",
+        "postAnalysis": {
+          "expected": "07/22/2010",
+          "expectedCount": 2,
+          "expectedValues": [
+            "07/22/2010",
+            "05/28/2025"
+          ]
+        }
+      },
+      {
+        "id": "firstName",
+        "label": "First Name",
+        "section": "Patient Information",
+        "selector": "#firstName, [name='firstName']",
+        "expected": "Madeline",
+        "postAnalysis": {
+          "expected": "Madeline",
+          "expectedCount": 7,
+          "expectedValues": [
+            "Madeline",
+            "Madeline",
+            "Madeline",
+            "Madeline",
+            "Madeline",
+            "Madeline",
+            "Madeline"
+          ]
+        }
+      },
+      {
+        "id": "mI",
+        "label": "MI",
+        "section": "Patient Information",
+        "selector": "#mI, [name='mI']",
+        "expected": "R",
+        "postAnalysis": {
+          "expected": "R",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "lastName",
+        "label": "Last Name",
+        "section": "Patient Information",
+        "selector": "#lastName, [name=\"lastName\"], div:has(label:has-text(\"Last Name\")) input",
+        "expected": "Johnson",
+        "postAnalysis": {
+          "expected": "Johnson",
+          "expectedCount": 2,
+          "expectedValues": [
+            "Johnson",
+            "Johnson"
+          ]
+        }
+      },
+      {
+        "id": "dateOfBirthMmddyyyy",
+        "label": "Date of Birth",
+        "section": "Patient Information",
+        "selector": "#dateOfBirthMmddyyyy, [name='dateOfBirthMmddyyyy']",
+        "expected": "07/22/2010",
+        "postAnalysis": {
+          "expected": "07/22/2010",
+          "expectedCount": 1,
+          "expectedValues": [
+            "07/22/2010"
+          ]
+        }
+      },
+      {
+        "id": "medicalRecord",
+        "label": "Medical Record #",
+        "section": "Patient Information",
+        "selector": "#medicalRecord, #medicalRecordNumber, [name='medicalRecordNumber']",
+        "expected": "MR-0082",
+        "postAnalysis": {
+          "expected": "MR-0082",
+          "expectedCount": 1,
+          "expectedValues": [
+            "MR-00821"
+          ]
+        }
+      },
+      {
+        "id": "male",
+        "label": "Male",
+        "section": "Patient Information",
+        "selector": "#male, [name='male']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "female",
+        "label": "Female",
+        "section": "Patient Information",
+        "selector": "#female, [name='female']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "phone",
+        "label": "Phone",
+        "section": "Patient Information",
+        "selector": "#phone, [name='phone']",
+        "expected": "(607) 589-4421",
+        "postAnalysis": {
+          "expected": "(607) 589-4421",
+          "expectedCount": 1,
+          "expectedValues": [
+            "(607) 589-4421"
+          ]
+        }
+      },
+      {
+        "id": "email",
+        "label": "Email",
+        "section": "Patient Information",
+        "selector": "#email, [name='email']",
+        "expected": "maddie Atjohson.co",
+        "postAnalysis": {
+          "expected": "maddie_johnson@email.com",
+          "expectedCount": 1,
+          "expectedValues": [
+            "maddie_johnson@email.com"
+          ]
+        }
+      },
+      {
+        "id": "address",
+        "label": "Address",
+        "section": "Patient Information",
+        "selector": "#address, [name='address']",
+        "expected": "742 Evrgren Ter",
+        "postAnalysis": {
+          "expected": "742 Evergreen Terrace",
+          "expectedCount": 1,
+          "expectedValues": [
+            "742 Evergreen Terrace"
+          ]
+        }
+      },
+      {
+        "id": "city",
+        "label": "City",
+        "section": "Patient Information",
+        "selector": "#city, [name='city']",
+        "expected": "Springflé",
+        "postAnalysis": {
+          "expected": "Springfield",
+          "expectedCount": 1,
+          "expectedValues": [
+            "Springfield"
+          ]
+        }
+      },
+      {
+        "id": "state",
+        "label": "State",
+        "section": "Patient Information",
+        "selector": "#state, [name='state']",
+        "expected": "Cal",
+        "postAnalysis": {
+          "expected": "CA",
+          "expectedCount": 1,
+          "expectedValues": [
+            "CA"
+          ]
+        }
+      },
+      {
+        "id": "zipCode",
+        "label": "Zip Code",
+        "section": "Patient Information",
+        "selector": "#zipCode, [name='zipCode']",
+        "expected": "91835",
+        "postAnalysis": {
+          "expected": "91235",
+          "expectedCount": 1,
+          "expectedValues": [
+            "91235"
+          ]
+        }
+      },
+      {
+        "id": "country",
+        "label": "Country",
+        "section": "Patient Information",
+        "selector": "#country, [name='country']",
+        "expected": "USA",
+        "postAnalysis": {
+          "expected": "USA",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "orderingPhysicianFullLegal",
+        "label": "Ordering Physician",
+        "section": "Ordering Physician Information",
+        "selector": "#orderingPhysicianFullLegal, #orderingPhysician, [name='orderingPhysician']",
+        "expected": "Jonathan Smith",
+        "postAnalysis": {
+          "expected": "Jonathan Smith",
+          "expectedCount": 1,
+          "expectedValues": [
+            "Dr. Jonthan Smith"
+          ]
+        }
+      },
+      {
+        "id": "institution",
+        "label": "Institution",
+        "section": "Ordering Physician Information",
+        "selector": "#institution, [name='institution']",
+        "expected": "Springfield Oncology Center",
+        "postAnalysis": {
+          "expected": "Springfield Oncology Center",
+          "expectedCount": 4,
+          "expectedValues": [
+            "Springfield Oncology Center",
+            "Springfield Oncology Center",
+            "Springfield Oncology Center",
+            "Springfield Oncology Center"
+          ]
+        }
+      },
+      {
+        "id": "npi",
+        "label": "NPI #",
+        "section": "Ordering Physician Information",
+        "selector": "#npi, #npiNumber, [name='npiNumber']",
+        "expected": "25",
+        "postAnalysis": {
+          "expected": "25",
+          "expectedCount": 2,
+          "expectedValues": [
+            "25",
+            "2422081116"
+          ]
+        }
+      },
+      {
+        "id": "account",
+        "label": "Account #",
+        "section": "Ordering Physician Information",
+        "selector": "#account, [name='account']",
+        "expected": "NV-36925",
+        "postAnalysis": {
+          "expected": "NV-36925",
+          "expectedCount": 2,
+          "expectedValues": [
+            "NV-36925",
+            "NV-36925"
+          ]
+        }
+      },
+      {
+        "id": "phone1",
+        "label": "Phone",
+        "section": "Ordering Physician Information",
+        "selector": "#phone1, #physicianPhone, [name='phone1']",
+        "expected": "(607) 596-2862",
+        "postAnalysis": {
+          "expected": "(607) 596-2862",
+          "expectedCount": 1,
+          "expectedValues": [
+            "(607) 596-2862"
+          ]
+        }
+      },
+      {
+        "id": "email1",
+        "label": "Email",
+        "section": "Ordering Physician Information",
+        "selector": "#email1, #physicianEmail, [name='email1']",
+        "expected": "j.smith@socenter.com",
+        "postAnalysis": {
+          "expected": "j.smith@socenter.com",
+          "expectedCount": 1,
+          "expectedValues": [
+            "j.smith@socenter.com"
+          ]
+        }
+      },
+      {
+        "id": "institutionAddress",
+        "label": "Institution Address",
+        "section": "Ordering Physician Information",
+        "selector": "#institutionAddress, [name='institutionAddress']",
+        "expected": "455 Cancer Care Blvd",
+        "postAnalysis": {
+          "expected": "198 Evergreen Lane",
+          "expectedCount": 1,
+          "expectedValues": [
+            "198 Evergreen Lane"
+          ]
+        }
+      },
+      {
+        "id": "city1",
+        "label": "City",
+        "section": "Ordering Physician Information",
+        "selector": "#city1, #physicianCity, [name='city1']",
+        "expected": "Springfield",
+        "postAnalysis": {
+          "expected": "Springfield",
+          "expectedCount": 8,
+          "expectedValues": [
+            "Springfield",
+            "Springfield",
+            "Springfield",
+            "Springfield",
+            "Springfield",
+            "Springfield",
+            "Springfield",
+            "Springfield"
+          ]
+        }
+      },
+      {
+        "id": "state1",
+        "label": "State",
+        "section": "Ordering Physician Information",
+        "selector": "#state1, #physicianState, [name='state1']",
+        "expected": "CA",
+        "postAnalysis": {
+          "expected": "CA",
+          "expectedCount": 1,
+          "expectedValues": [
+            "CA"
+          ]
+        }
+      },
+      {
+        "id": "zipCode1",
+        "label": "Zip Code",
+        "section": "Ordering Physician Information",
+        "selector": "#zipCode1, #physicianZipCode, [name='zipCode1']",
+        "expected": "91234",
+        "postAnalysis": {
+          "expected": "95370",
+          "expectedCount": 1,
+          "expectedValues": [
+            "95370"
+          ]
+        }
+      },
+      {
+        "id": "country1",
+        "label": "Country",
+        "section": "Ordering Physician Information",
+        "selector": "#country1, #physicianCountry, [name='country1']",
+        "expected": "USA",
+        "postAnalysis": {
+          "expected": "USA",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "billToInsuranceAttachFront",
+        "label": "BILL TO INSURANCE",
+        "section": "Primary Insurance Information",
+        "selector": "#billToInsuranceAttachFront, [name='billToInsuranceAttachFront']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "self",
+        "label": "Self",
+        "section": "Primary Insurance Information",
+        "selector": "[name='self'], #self",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "spouse",
+        "label": "Spouse",
+        "section": "Primary Insurance Information",
+        "selector": "[name='spouse'], #spouse",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "child",
+        "label": "Child",
+        "section": "Primary Insurance Information",
+        "selector": "[name='child'], #child",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "other",
+        "label": "Other",
+        "section": "Primary Insurance Information",
+        "selector": "[name='other'], #other",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "policyHoldersFirstName",
+        "label": "Policy Holder's First Name *",
+        "section": "Primary Insurance Information",
+        "selector": "#policyHoldersFirstName, #policyHolderFirstName",
+        "expected": "Maddie",
+        "postAnalysis": {
+          "expected": "Maddie",
+          "expectedCount": 2,
+          "expectedValues": [
+            "Maddie",
+            "Adam"
+          ]
+        }
+      },
+      {
+        "id": "policyHoldersLastName",
+        "label": "Policy Holder's Last Name *",
+        "section": "Primary Insurance Information",
+        "selector": "#policyHoldersLastName, #policyHolderLastName",
+        "expected": "Johnson",
+        "postAnalysis": {
+          "expected": "Johnson",
+          "expectedCount": 10,
+          "expectedValues": [
+            "Johnson",
+            "Johnson",
+            "Johnson",
+            "Johnson",
+            "Johnson",
+            "Johnson",
+            "Johnson",
+            "Johnson",
+            "Johnson",
+            "Johnson"
+          ]
+        }
+      },
+      {
+        "id": "dateOfBirth",
+        "label": "Date of Birth *",
+        "section": "Primary Insurance Information",
+        "selector": "#dateOfBirth, #policyHolderDob",
+        "expected": "07/22/2015",
+        "postAnalysis": {
+          "expected": "07/22/2015",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "insuranceCompany",
+        "label": "Insurance Company *",
+        "section": "Primary Insurance Information",
+        "selector": "#insuranceCompany",
+        "expected": "Cigna",
+        "postAnalysis": {
+          "expected": "Cigna",
+          "expectedCount": 5,
+          "expectedValues": [
+            "Cigna",
+            "Cigna",
+            "Cigna",
+            "Cigna",
+            "Cigna"
+          ]
+        }
+      },
+      {
+        "id": "policy",
+        "label": "Policy # *",
+        "section": "Primary Insurance Information",
+        "selector": "#policy, #policyNumber",
+        "expected": "1296-C",
+        "postAnalysis": {
+          "expected": "1296-C",
+          "expectedCount": 4,
+          "expectedValues": [
+            "1296-C",
+            "1296-C",
+            "1296-C",
+            "1296-C"
+          ]
+        }
+      },
+      {
+        "id": "groupId",
+        "label": "Group ID *",
+        "section": "Primary Insurance Information",
+        "selector": "#groupId",
+        "expected": "G-6154",
+        "postAnalysis": {
+          "expected": "G-6154",
+          "expectedCount": 4,
+          "expectedValues": [
+            "G-6154",
+            "G-6154",
+            "G-6154",
+            "G-6154"
+          ]
+        }
+      },
+      {
+        "id": "priorAuthorizationCode",
+        "label": "Prior Authorization Code *",
+        "section": "Primary Insurance Information",
+        "selector": "#priorAuthorizationCode",
+        "expected": "N/A",
+        "postAnalysis": {
+          "expected": "TATX9-4821",
+          "expectedCount": 2,
+          "expectedValues": [
+            "TATX9-4821",
+            "TATX9-4821"
+          ]
+        }
+      },
+      {
+        "id": "self1",
+        "label": "Self",
+        "section": "Secondary Insurance Information",
+        "selector": "[name='self1'], #self1",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "spouse1",
+        "label": "Spouse",
+        "section": "Secondary Insurance Information",
+        "selector": "[name='spouse1'], #spouse1",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "child1",
+        "label": "Child",
+        "section": "Secondary Insurance Information",
+        "selector": "[name='child1'], #child1",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "other1",
+        "label": "Other",
+        "section": "Secondary Insurance Information",
+        "selector": "[name='other1'], #other1",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "policyHoldersFirstName1",
+        "label": "Policy Holder's First Name",
+        "section": "Secondary Insurance Information",
+        "selector": "#policyHoldersFirstName1, #policyHolderFirstName1",
+        "expected": "",
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "policyHoldersLastName1",
+        "label": "Policy Holder's Last Name",
+        "section": "Secondary Insurance Information",
+        "selector": "#policyHoldersLastName1, #policyHolderLastName1",
+        "expected": "",
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "dateOfBirth1",
+        "label": "Date of Birth",
+        "section": "Secondary Insurance Information",
+        "selector": "#dateOfBirth1, #policyHolderDob1",
+        "expected": "",
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "insuranceCompany1",
+        "label": "Insurance Company",
+        "section": "Secondary Insurance Information",
+        "selector": "#insuranceCompany1",
+        "expected": "Humana",
+        "postAnalysis": {
+          "expected": "Humana",
+          "expectedCount": 1,
+          "expectedValues": [
+            "Humana"
+          ]
+        }
+      },
+      {
+        "id": "policy1",
+        "label": "Policy #",
+        "section": "Secondary Insurance Information",
+        "selector": "#policy1, #policyNumber1",
+        "expected": "UHC1337",
+        "postAnalysis": {
+          "expected": "UHC1337",
+          "expectedCount": 1,
+          "expectedValues": [
+            "UHC1337"
+          ]
+        }
+      },
+      {
+        "id": "groupId1",
+        "label": "Group ID",
+        "section": "Secondary Insurance Information",
+        "selector": "#groupId1",
+        "expected": "567890",
+        "postAnalysis": {
+          "expected": "567890",
+          "expectedCount": 1,
+          "expectedValues": [
+            "567890"
+          ]
+        }
+      },
+      {
+        "id": "priorAuthorizationCode1",
+        "label": "Prior Authorization Code",
+        "section": "Secondary Insurance Information",
+        "selector": "#priorAuthorizationCode1",
+        "expected": "4038210",
+        "postAnalysis": {
+          "expected": "4038210",
+          "expectedCount": 1,
+          "expectedValues": [
+            "4038210"
+          ]
+        }
+      },
+      {
+        "id": "billToPatientSelfpayMake",
+        "label": "BILL TO PATIENT (SELF-PAY)",
+        "section": "Bill to Patient",
+        "selector": "[name='billToPatientSelfpayMake'], #billToPatientSelfpayMake, input[name*='billToPatient'], label:has-text('BILL TO PATIENT') input",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "cardholdersFirstName",
+        "label": "Cardholders First Name",
+        "section": "Bill to Patient",
+        "selector": "#cardholdersFirstName",
+        "expected": "Madeline",
+        "postAnalysis": {
+          "expected": "Madeline",
+          "expectedCount": 7,
+          "expectedValues": [
+            "Madeline",
+            "Madeline",
+            "Madeline",
+            "Madeline",
+            "Madeline",
+            "Madeline",
+            "Adam"
+          ]
+        }
+      },
+      {
+        "id": "cardholdersLastName",
+        "label": "Cardholder's Last Name",
+        "section": "Bill to Patient",
+        "selector": "#cardholdersLastName",
+        "expected": "Johnson",
+        "postAnalysis": {
+          "expected": "Johnson",
+          "expectedCount": 10,
+          "expectedValues": [
+            "Johnson",
+            "Johnson",
+            "Johnson",
+            "Johnson",
+            "Johnson",
+            "Johnson",
+            "Johnson",
+            "Johnson",
+            "Johnson",
+            "Johnson"
+          ]
+        }
+      },
+      {
+        "id": "creditCard",
+        "label": "Credit Card #",
+        "section": "Bill to Patient",
+        "selector": "#creditCard, #creditCardNumber",
+        "expected": "4111 1111 4555 11",
+        "postAnalysis": {
+          "expected": "4111 1111 4555 11",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "expMmyy",
+        "label": "Exp. (MM/YY)",
+        "section": "Bill to Patient",
+        "selector": "#expMmyy, #expMmYy",
+        "expected": "3/30",
+        "postAnalysis": {
+          "expected": "3/30",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "cvv",
+        "label": "CVV",
+        "section": "Bill to Patient",
+        "selector": "#cvv",
+        "expected": "73",
+        "postAnalysis": {
+          "expected": "73",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "zipCode2",
+        "label": "Zip Code",
+        "section": "Bill to Patient",
+        "selector": "#zipCode2",
+        "expected": "91235",
+        "postAnalysis": {
+          "expected": "91235",
+          "expectedCount": 1,
+          "expectedValues": [
+            "91235"
+          ]
+        }
+      },
+      {
+        "id": "biliaryTract",
+        "label": "Biliary Tract",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='biliaryTract'], #biliaryTract",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "bladder",
+        "label": "Bladder",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='bladder'], #bladder",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "breast",
+        "label": "Breast",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='breast'], #breast",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "cervical",
+        "label": "Cervical",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='cervical'], #cervical",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "centNervous",
+        "label": "Cent. Nervous",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='centNervous'], #centNervous",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "colorectal",
+        "label": "Colorectal",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='colorectal'], #colorectal",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "endometrial",
+        "label": "Endometrial",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='endometrial'], #endometrial",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "esophageal",
+        "label": "Esophageal",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='esophageal'], #esophageal",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "gastric",
+        "label": "Gastric",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='gastric'], #gastric",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "headAndNeck",
+        "label": "Head and Neck",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='headAndNeck'], #headAndNeck",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "hematologic",
+        "label": "Hematologic",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='hematologic'], #hematologic",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "hepatocellular",
+        "label": "Hepatocellular",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='hepatocellular'], #hepatocellular",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "melanomaskin",
+        "label": "Melanoma/Skin",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='melanomaskin'], #melanomaskin",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "nonsmallCellLung",
+        "label": "Non-Small Cell Lung Cancer",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='nonsmallCellLung'], #nonsmallCellLung",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "ovarian",
+        "label": "Ovarian",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='ovarian'], #ovarian",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "pancreatic",
+        "label": "Pancreatic",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='pancreatic'], #pancreatic",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "prostate",
+        "label": "Prostate",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='prostate'], #prostate",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "renalkidney",
+        "label": "Renal/Kidney",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='renalkidney'], #renalkidney",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "sarcoma",
+        "label": "Sarcoma",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='sarcoma'], #sarcoma",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "thyroid",
+        "label": "Thyroid",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='thyroid'], #thyroid",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "unknown",
+        "label": "Unknown Primary (CUP)",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='unknown'], #unknown",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "other2",
+        "label": "Other",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='other2'], #other2",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "otherText",
+        "label": "Other Text",
+        "section": "Current Cancer Diagnosis",
+        "selector": "#otherText",
+        "expected": "",
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "activeDiseaseMetastaticRelapsed",
+        "label": "Active disease (metastatic, relapsed, or refractory)",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='activeDiseaseMetastaticRelapsed']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "stableDiseaseOrUnderActive",
+        "label": "Stable Disease or Under Active Treatment",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='stableDiseaseOrUnderActive']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "noEvidenceOfDisease",
+        "label": "No evidence of disease",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='noEvidenceOfDisease']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "other3",
+        "label": "Other",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='other3'], #other3",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "otherText1",
+        "label": "Other Text",
+        "section": "Current Cancer Diagnosis",
+        "selector": "#otherText1",
+        "expected": "",
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "stage",
+        "label": "Stage",
+        "section": "Current Cancer Diagnosis",
+        "selector": "#stage",
+        "expected": "IV",
+        "postAnalysis": {
+          "expected": "IV",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "no",
+        "label": "No",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='no'], #no",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "yes",
+        "label": "Yes",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='yes'], #yes",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "unknown1",
+        "label": "Unknown",
+        "section": "Current Cancer Diagnosis",
+        "selector": "[name='unknown1'], #unknown1",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "pleaseSpecifyTestsIfKnown",
+        "label": "Please specify test(s) (if known):",
+        "section": "Current Cancer Diagnosis",
+        "selector": "#pleaseSpecifyTestsIfKnown",
+        "expected": "Vx 312",
+        "postAnalysis": {
+          "expected": "Vx 312",
+          "expectedCount": 4,
+          "expectedValues": [
+            "Core needle biopsy",
+            "Breast MRI",
+            "molecular and receptor testing",
+            "ER, PR, and HER2 immunohistochemistry"
+          ]
+        }
+      },
+      {
+        "id": "dateOfMostRecentTests",
+        "label": "Date Of Most Recent Tests",
+        "section": "Current Cancer Diagnosis",
+        "selector": "#dateOfMostRecentTests",
+        "expected": "1/10/2025",
+        "postAnalysis": {
+          "expected": "1/10/2025",
+          "expectedCount": 3,
+          "expectedValues": [
+            "02/01/2025",
+            "02/15/2025",
+            "03/20/2025"
+          ]
+        }
+      },
+      {
+        "id": "primaryIcd10Codes",
+        "label": "Primary ICD-10 Codes",
+        "section": "Current Cancer Diagnosis",
+        "selector": "#primaryIcd10Codes",
+        "expected": "A01.00",
+        "postAnalysis": {
+          "expected": "A01.00",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "secondaryIcd10Codes",
+        "label": "Secondary ICD-10 Codes",
+        "section": "Current Cancer Diagnosis",
+        "selector": "#secondaryIcd10Codes",
+        "expected": "C50.911",
+        "postAnalysis": {
+          "expected": "C50.911",
+          "expectedCount": 1,
+          "expectedValues": [
+            "C50.911"
+          ]
+        }
+      },
+      {
+        "id": "comprehensiveDnaPanelRnaExpression",
+        "label": "Comprehensive DNA Panel, RNA Expression Panel, and Pathology-Driven Biomarker Analysis",
+        "section": "Testing Options",
+        "selector": "[name='comprehensiveDnaPanelRnaExpression']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "lag3Expression",
+        "label": "LAG-3 Expression",
+        "section": "Testing Options",
+        "selector": "[name='lag3Expression']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "tim3Expression",
+        "label": "TIM-3 Expression",
+        "section": "Testing Options",
+        "selector": "[name='tim3Expression']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "ctla4Expression",
+        "label": "CTLA-4 Expression",
+        "section": "Testing Options",
+        "selector": "[name='ctla4Expression']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "tmbTumorMutationalBurden",
+        "label": "TMB (Tumor Mutational Burden)",
+        "section": "Testing Options",
+        "selector": "[name='tmbTumorMutationalBurden']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "reportAsMutationsPerMegabase",
+        "label": "Report as mutations per megabase",
+        "section": "Testing Options",
+        "selector": "[name='reportAsMutationsPerMegabase']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "tieredLowIntermediateHigh",
+        "label": "Tiered: Low/Intermediate/High",
+        "section": "Testing Options",
+        "selector": "[name='tieredLowIntermediateHigh']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "includeFdaCheckpointTherapy",
+        "label": "Include FDA checkpoint therapy eligibility flag",
+        "section": "Testing Options",
+        "selector": "[name='includeFdaCheckpointTherapy']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "tissuelinkedMrdPanel",
+        "label": "Tissue-Linked MRD Panel",
+        "section": "Testing Options",
+        "selector": "[name='tissuelinkedMrdPanel']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "tissuefreeMrdPanelCrcspecific",
+        "label": "Tissue-Free MRD Panel (CRC-Specific)",
+        "section": "Testing Options",
+        "selector": "[name='tissuefreeMrdPanelCrcspecific']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "combinedMrdPanelTissueLiquid",
+        "label": "Combined MRD Panel (Tissue + Liquid Biopsy)",
+        "section": "Testing Options",
+        "selector": "[name='combinedMrdPanelTissueLiquid']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "monthlyEvery4Weeks",
+        "label": "Monthly (every 4 weeks)",
+        "section": "Testing Options",
+        "selector": "[name='monthlyEvery4Weeks']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "quarterlyEvery3Months",
+        "label": "Quarterly (every 3 months)",
+        "section": "Testing Options",
+        "selector": "[name='quarterlyEvery3Months']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "bimonthlyEvery8Weeks",
+        "label": "Bi-monthly (every 8 weeks)",
+        "section": "Testing Options",
+        "selector": "[name='bimonthlyEvery8Weeks']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "semiannualEvery6Months",
+        "label": "Semi-annual (every 6 months)",
+        "section": "Testing Options",
+        "selector": "[name='semiannualEvery6Months']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "totalNumberOfCollections",
+        "label": "Total number of collections:",
+        "section": "Testing Options",
+        "selector": "#totalNumberOfCollections",
+        "expected": "4",
+        "postAnalysis": {
+          "expected": "4",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "comprehensiveDnarnaAnalysis",
+        "label": "Comprehensive DNA+RNA Analysis (Tumor + Normal)",
+        "section": "Testing Options",
+        "selector": "[name='comprehensiveDnarnaAnalysis']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "dnarnaTumoronlyStudy",
+        "label": "DNA+RNA Tumor-Only Study",
+        "section": "Testing Options",
+        "selector": "[name='dnarnaTumoronlyStudy']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "dnaTumoronlyStudy",
+        "label": "DNA Tumor-Only Study",
+        "section": "Testing Options",
+        "selector": "[name='dnaTumoronlyStudy']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "hematologicDnaStudy",
+        "label": "Hematologic DNA Study",
+        "section": "Testing Options",
+        "selector": "[name='hematologicDnaStudy']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "rnaStudySolidOrHeme",
+        "label": "RNA Study (Solid or Heme)",
+        "section": "Testing Options",
+        "selector": "[name='rnaStudySolidOrHeme']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "liquidBiopsyCirculatingDna",
+        "label": "Liquid Biopsy (Circulating DNA)",
+        "section": "Testing Options",
+        "selector": "[name='liquidBiopsyCirculatingDna']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "hereditaryCancerPanel",
+        "label": "Hereditary Cancer Panel",
+        "section": "Testing Options",
+        "selector": "[name='hereditaryCancerPanel']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "extendedHereditaryCancerPanel",
+        "label": "Extended Hereditary Cancer Panel",
+        "section": "Testing Options",
+        "selector": "[name='extendedHereditaryCancerPanel']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "ashkenaziJewish",
+        "label": "Ashkenazi Jewish",
+        "section": "Ancestry",
+        "selector": "[name='ashkenaziJewish']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "asian",
+        "label": "Asian",
+        "section": "Ancestry",
+        "selector": "[name='asian']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "blackafrican",
+        "label": "Black/African",
+        "section": "Ancestry",
+        "selector": "[name='blackafrican']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "hispaniclatino",
+        "label": "Hispanic/Latino",
+        "section": "Ancestry",
+        "selector": "[name='hispaniclatino']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "middleEastern",
+        "label": "Middle Eastern",
+        "section": "Ancestry",
+        "selector": "[name='middleEastern']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "nativeAmerican",
+        "label": "Native American",
+        "section": "Ancestry",
+        "selector": "[name='nativeAmerican']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "pacificIslander",
+        "label": "Pacific Islander",
+        "section": "Ancestry",
+        "selector": "[name='pacificIslander']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "whiteNonhispanic",
+        "label": "White (Non-Hispanic)",
+        "section": "Ancestry",
+        "selector": "[name='whiteNonhispanic']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "other4",
+        "label": "Other",
+        "section": "Ancestry",
+        "selector": "[name='other4'], #other4",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "otherPleaseSpecify",
+        "label": "Other (please specify):",
+        "section": "Ancestry",
+        "selector": "#otherPleaseSpecify",
+        "expected": "",
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "none",
+        "label": "None",
+        "section": "History",
+        "selector": "[name='none']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "adopted",
+        "label": "Adopted",
+        "section": "History",
+        "selector": "[name='adopted']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "field_33",
+        "label": "Validate",
+        "section": "Primary Insurance Information",
+        "selector": "label:has-text('Validate') input, [name='field_33'], [name=''], #validate",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "history_row1_relationship",
+        "label": "Family History Row 1 - Relationship",
+        "section": "History",
+        "selector": "tbody tr:nth-child(1) td:nth-child(2) input, tr:nth-child(1) input[type='text'], tr:nth-child(1) td:nth-child(2)",
+        "expected": "Mother",
+        "postAnalysis": {
+          "expected": "Mother",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "history_row1_maternal",
+        "label": "Family History Row 1 - Maternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(1) td:nth-child(3) input[type='checkbox'], tr:nth-child(1) [name*='maternal']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "history_row1_paternal",
+        "label": "Family History Row 1 - Paternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(1) td:nth-child(4) input[type='checkbox'], tr:nth-child(1) [name*='paternal']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "history_row1_age",
+        "label": "Family History Row 1 - Age at Diagnosis",
+        "section": "History",
+        "selector": "tbody tr:nth-child(1) td:nth-child(5) input, tr:nth-child(1) td:nth-child(5)",
+        "expected": "45",
+        "postAnalysis": {
+          "expected": "45",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "history_row1_details",
+        "label": "Family History Row 1 - Relevant Details",
+        "section": "History",
+        "selector": "tbody tr:nth-child(1) td:nth-child(6) input, tr:nth-child(1) td:nth-child(6)",
+        "expected": "Ovarian Cancer",
+        "postAnalysis": {
+          "expected": "Ovarian Cancer",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "history_row2_relationship",
+        "label": "Family History Row 2 - Relationship",
+        "section": "History",
+        "selector": "tbody tr:nth-child(2) td:nth-child(2) input, tr:nth-child(2) input[type='text'], tr:nth-child(2) td:nth-child(2)",
+        "expected": "Father",
+        "postAnalysis": {
+          "expected": "Father",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "history_row2_maternal",
+        "label": "Family History Row 2 - Maternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(2) td:nth-child(3) input[type='checkbox'], tr:nth-child(2) [name*='maternal']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "history_row2_paternal",
+        "label": "Family History Row 2 - Paternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(2) td:nth-child(4) input[type='checkbox'], tr:nth-child(2) [name*='paternal']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "history_row2_age",
+        "label": "Family History Row 2 - Age at Diagnosis",
+        "section": "History",
+        "selector": "tbody tr:nth-child(2) td:nth-child(5) input, tr:nth-child(2) td:nth-child(5)",
+        "expected": "60",
+        "postAnalysis": {
+          "expected": "60",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "history_row2_details",
+        "label": "Family History Row 2 - Relevant Details",
+        "section": "History",
+        "selector": "tbody tr:nth-child(2) td:nth-child(6) input, tr:nth-child(2) td:nth-child(6)",
+        "expected": "Prostate Cancer",
+        "postAnalysis": {
+          "expected": "Prostate Cancer",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "history_row3_relationship",
+        "label": "Family History Row 3 - Relationship",
+        "section": "History",
+        "selector": "tbody tr:nth-child(3) td:nth-child(2) input, tr:nth-child(3) input[type='text'], tr:nth-child(3) td:nth-child(2)",
+        "expected": "Great Aunt",
+        "postAnalysis": {
+          "expected": "Great Aunt",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "history_row3_maternal",
+        "label": "Family History Row 3 - Maternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(3) td:nth-child(3) input[type='checkbox'], tr:nth-child(3) [name*='maternal']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "history_row3_paternal",
+        "label": "Family History Row 3 - Paternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(3) td:nth-child(4) input[type='checkbox'], tr:nth-child(3) [name*='paternal']",
+        "expected": "checked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "checked"
+        }
+      },
+      {
+        "id": "history_row3_age",
+        "label": "Family History Row 3 - Age at Diagnosis",
+        "section": "History",
+        "selector": "tbody tr:nth-child(3) td:nth-child(5) input, tr:nth-child(3) td:nth-child(5)",
+        "expected": "63",
+        "postAnalysis": {
+          "expected": "63",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "history_row3_details",
+        "label": "Family History Row 3 - Relevant Details",
+        "section": "History",
+        "selector": "tbody tr:nth-child(3) td:nth-child(6) input, tr:nth-child(3) td:nth-child(6)",
+        "expected": "Breast Cancer",
+        "postAnalysis": {
+          "expected": "Breast Cancer",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "history_row4_relationship",
+        "label": "Family History Row 4 - Relationship",
+        "section": "History",
+        "selector": "tbody tr:nth-child(4) td:nth-child(2) input, tr:nth-child(4) td:nth-child(2)",
+        "expected": " ",
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "history_row4_maternal",
+        "label": "Family History Row 4 - Maternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(4) td:nth-child(3) input[type='checkbox'], tr:nth-child(4) [name*='maternal']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "history_row4_paternal",
+        "label": "Family History Row 4 - Paternal",
+        "section": "History",
+        "selector": "tbody tr:nth-child(4) td:nth-child(4) input[type='checkbox'], tr:nth-child(4) [name*='paternal']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "history_row4_age",
+        "label": "Family History Row 4 - Age at Diagnosis",
+        "section": "History",
+        "selector": "tbody tr:nth-child(4) td:nth-child(5) input, tr:nth-child(4) td:nth-child(5)",
+        "expected": " ",
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "history_row4_details",
+        "label": "Family History Row 4 - Relevant Details",
+        "section": "History",
+        "selector": "tbody tr:nth-child(4) td:nth-child(6) input, tr:nth-child(4) td:nth-child(6)",
+        "expected": " ",
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "providerSignature",
+        "label": "Provider Signature",
+        "section": "Authorization and Consent Information",
+        "selector": "#providerSignature, [name='providerSignature']",
+        "expected": "SIGNED",
+        "postAnalysis": {
+          "expected": "SIGNED",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "providerSignatureDate",
+        "label": "Provider Signature Date",
+        "section": "Authorization and Consent Information",
+        "selector": "#providerSignatureDate, #providerSignatureDateMmddyyyy, [name='providerSignatureDate']",
+        "expected": "31/52/025",
+        "postAnalysis": {
+          "expected": "31/52/025",
+          "expectedCount": 1,
+          "expectedValues": [
+            "05/28/25"
+          ]
+        }
+      },
+      {
+        "id": "validateProviderSignature",
+        "label": "Validate",
+        "section": "Authorization and Consent Information",
+        "selector": "div:has-text('Authorization') input[type='checkbox'], label:has-text('Validate') input, #validate, [name='validate']",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
+        "id": "pathologyInstitutionName",
+        "label": "Pathology Institution Name",
+        "section": "Pathology Information",
+        "selector": "#pathologyInstitutionName, [name*='pathologyInstitutionName'], [name*='pathologyName'], div:has(label:has-text('Pathology Institution Name')) input, div:has-text('Pathology Institution Name') input",
+        "expected": "",
+        "postAnalysis": {
+          "expected": "Springfield Oncology Center",
+          "expectedCount": 2,
+          "expectedValues": [
+            "Springfield Oncology Center",
+            "Springfield Oncology Center"
+          ]
+        }
+      },
+      {
+        "id": "pathologyInstitutionAddress",
+        "label": "Pathology Institution Address",
+        "section": "Pathology Information",
+        "selector": "#pathologyInstitutionAddress, [name*='pathologyInstitutionAddress'], [name*='pathologyAddress'], div:has(label:has-text('Pathology Institution Address')) input, div:has-text('Pathology Institution Address') input",
+        "expected": "",
+        "postAnalysis": {
+          "expected": "198 Evergreen Lane",
+          "expectedCount": 1,
+          "expectedValues": [
+            "198 Evergreen Lane"
+          ]
+        }
+      },
+      {
+        "id": "pathologyInstitutionCity",
+        "label": "Pathology Institution City",
+        "section": "Pathology Information",
+        "selector": "#pathologyInstitutionCity, [name*='pathologyInstitutionCity'], [name*='pathologyCity'], div:has(label:has-text('Pathology Institution City')) input, div:has-text('Pathology Institution City') input",
+        "expected": "",
+        "postAnalysis": {
+          "expected": "Springfield",
+          "expectedCount": 4,
+          "expectedValues": [
+            "Springfield",
+            "Springfield",
+            "Springfield",
+            "Springfield"
+          ]
+        }
+      },
+      {
+        "id": "pathologyInstitutionState",
+        "label": "Pathology Institution State",
+        "section": "Pathology Information",
+        "selector": "#pathologyInstitutionState, [name*='pathologyInstitutionState'], [name*='pathologyState'], div:has(label:has-text('Pathology Institution State')) input, div:has-text('Pathology Institution State') input",
+        "expected": "CA",
+        "postAnalysis": {
+          "expected": "CA",
+          "expectedCount": 1,
+          "expectedValues": [
+            "CA"
+          ]
+        }
+      },
+      {
+        "id": "pathologyInstitutionZip",
+        "label": "Pathology Institution Zip",
+        "section": "Pathology Information",
+        "selector": "#pathologyInstitutionZip, [name*='pathologyInstitutionZip'], [name*='pathologyZip'], div:has(label:has-text('Pathology Institution Zip')) input, div:has-text('Pathology Institution Zip') input",
+        "expected": "",
+        "postAnalysis": {
+          "expected": "95370",
+          "expectedCount": 1,
+          "expectedValues": [
+            "95370"
+          ]
+        }
+      },
+      {
+        "id": "pathologyInstitutionPhone",
+        "label": "Pathology Institution Phone",
+        "section": "Pathology Information",
+        "selector": "#pathologyInstitutionPhone, [name*='pathologyInstitutionPhone'], [name*='pathologyPhone'], div:has(label:has-text('Pathology Institution Phone')) input, div:has-text('Pathology Institution Phone') input",
+        "expected": "",
+        "postAnalysis": {
+          "expected": "+1 607 013 6772",
+          "expectedCount": 3,
+          "expectedValues": [
+            "+1 607 013 6772",
+            "(607) 795-3095",
+            "(607) 596-2862"
+          ]
+        }
+      },
+      {
+        "id": "pathologyInstitutionEmail",
+        "label": "Pathology Institution Email",
+        "section": "Pathology Information",
+        "selector": "#pathologyInstitutionEmail, [name*='pathologyInstitutionEmail'], [name*='pathologyEmail'], div:has(label:has-text('Pathology Institution Email')) input, div:has-text('Pathology Institution Email') input",
+        "expected": "",
+        "postAnalysis": {
+          "expected": "pathology@socenter.com",
+          "expectedCount": 3,
+          "expectedValues": [
+            "pathology@socenter.com",
+            "j.perry@socenter.com",
+            "j.smith@socenter.com"
+          ]
+        }
+      },
+      {
+        "id": "currentMedications",
+        "label": "Current Medications",
+        "section": "Pathology Information",
+        "selector": "#currentMedications, [name*='currentMedications'], [name*='medications'], div:has(label:has-text('Current Medications')) input, div:has(label:has-text('Current Medications')) textarea, div:has-text('Current Medications') input",
+        "expected": "",
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      }
+    ]
+  }
+}

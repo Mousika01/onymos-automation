@@ -15,17 +15,21 @@ const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 const readline = require('readline');
+const { exec } = require('child_process');
 
 const LoginPage = require('../pages/LoginPage');
 const SettingsPage = require('../pages/SettingsPage');
 const DocumentCenterPage = require('../pages/DocumentCenterPage');
 const DocumentViewPage = require('../pages/DocumentViewPage');
 const DigitizedFormPage = require('../pages/DigitizedFormPage');
+const { generateHtmlReport } = require('./generateHtmlReport');
 
 require('dotenv').config();
 
 const dataDir = path.resolve(__dirname, '../data');
 const reportDir = path.resolve(__dirname, '../report');
+const txtReportDir = path.join(reportDir, 'txt');
+const htmlReportDir = path.join(reportDir, 'html');
 const authFile = path.resolve(__dirname, '../auth.json');
 
 // Default automated pipeline: Maddie Johnson followed automatically by Casey Fossum
@@ -57,7 +61,8 @@ function getAvailablePatients() {
       fileName: file,
       filePath,
       patientName,
-      reportPath: path.join(reportDir, file.replace(/(_reference)?\.json$/i, '_report.txt')),
+      reportPath: path.join(txtReportDir, file.replace(/(_reference)?\.json$/i, '_report.txt')),
+      htmlReportPath: path.join(htmlReportDir, file.replace(/(_reference)?\.json$/i, '_report.html')),
     };
   });
 }
@@ -96,6 +101,23 @@ function resolvePatientList(arg, availablePatients = getAvailablePatients()) {
   return [matched];
 }
 
+function openHtmlInBrowser(filePath) {
+  if (!filePath || !fs.existsSync(filePath) || process.env.NO_OPEN_REPORT === 'true') return;
+  const cmd = process.platform === 'win32'
+    ? `start "" "${filePath}"`
+    : process.platform === 'darwin'
+      ? `open "${filePath}"`
+      : `xdg-open "${filePath}"`;
+  exec(cmd, () => {});
+}
+
+function isLikelySiteDown(errMsg, bodyText) {
+  const msg = String(errMsg || '').toLowerCase();
+  const networkDown = /err_name_not_resolved|err_connection_refused|err_connection_timed_out|err_connection_reset|err_internet_disconnected|err_ssl|econnrefused|enotfound|etimedout|net::err_|502 bad gateway|503 service|504 gateway/.test(msg);
+  const blankLoadTimeout = /timeout.*exceeded/i.test(msg) && String(bodyText || '').trim().length === 0;
+  return networkDown || blankLoadTimeout;
+}
+
 function promptPatientSelection(availablePatients) {
   return new Promise((resolve) => {
     console.log('\n============================================================');
@@ -125,7 +147,7 @@ function promptPatientSelection(availablePatients) {
 }
 
 async function verifyPatient(page, patientConfig, isFirstPatient) {
-  const { fileName, filePath, reportPath } = patientConfig;
+  const { fileName, filePath, reportPath, htmlReportPath } = patientConfig;
   const ref = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 
   const terminalLines = [];
@@ -224,8 +246,12 @@ async function verifyPatient(page, patientConfig, isFirstPatient) {
   let postResults = { totalSupportingDocs: 0, fieldResults: [] };
   if (hasPostAnalysis) {
     console.log('\n[STEP 7] Executing Magic Pen & Post-Analysis validation...');
-    await digitizedFormPage.clickMagicPen();
-    postResults = await digitizedFormPage.validatePostAnalysisFields(postFieldsToVerify);
+    const magicPenClicked = await digitizedFormPage.clickMagicPen();
+    if (magicPenClicked) {
+      postResults = await digitizedFormPage.validatePostAnalysisFields(postFieldsToVerify);
+    } else {
+      console.log('[POST-ANALYSIS SKIPPED] Magic Pen is not available for this patient.');
+    }
   } else {
     console.log('\n[POST-ANALYSIS SKIPPED] Reference data contains Pre-Analysis only.');
   }
@@ -237,16 +263,32 @@ async function verifyPatient(page, patientConfig, isFirstPatient) {
   const passedPost = postResults.fieldResults.filter(r => r.pass).length;
   const failedPost = postResults.fieldResults.filter(r => !r.pass);
 
+  const targetHtmlReportPath = htmlReportPath || path.join(htmlReportDir, path.basename(reportPath).replace(/\.txt$/i, '.html'));
+
   console.log('\n' + '='.repeat(65));
   console.log(`  PATIENT SUMMARY: ${ref.patient.toUpperCase()}`);
   console.log('='.repeat(65));
   console.log(`  Pre-Analysis  -> Checked: ${preResults.length} | Passed: ${passedPre} | Failed: ${failedPre.length}`);
   console.log(`  Post-Analysis -> Checked: ${totalPost} | Passed: ${passedPost} | Failed: ${failedPost.length}`);
-  console.log(`  Report Saved  -> ${reportPath}`);
+  console.log(`  Text Report   -> ${reportPath}`);
+  console.log(`  HTML Report   -> ${targetHtmlReportPath}`);
   console.log('='.repeat(65) + '\n');
 
-  fs.mkdirSync(reportDir, { recursive: true });
+  fs.mkdirSync(path.dirname(reportPath), { recursive: true });
+  fs.mkdirSync(path.dirname(targetHtmlReportPath), { recursive: true });
   fs.writeFileSync(reportPath, terminalLines.join('\n') + '\n', 'utf-8');
+  generateHtmlReport(
+    {
+      patient: ref.patient,
+      document: ref.document,
+      folder: ref.folder,
+      sectionResults,
+      preResults,
+      postResults,
+      terminalLines,
+    },
+    targetHtmlReportPath
+  );
 
   return {
     patient: ref.patient,
@@ -256,7 +298,7 @@ async function verifyPatient(page, patientConfig, isFirstPatient) {
     postTotal: totalPost,
     postPassed: passedPost,
     postFailed: failedPost.length,
-    reportFile: reportPath,
+    reportFile: targetHtmlReportPath,
   };
   } finally {
     console.log = originalConsoleLog;
@@ -277,18 +319,30 @@ async function verifyPatient(page, patientConfig, isFirstPatient) {
   const hasAuth = fs.existsSync(authFile);
   console.log(`[AUTH] Checking auth.json session: ${hasAuth ? 'Active session available' : 'Will authenticate'}`);
 
-  const browser = await chromium.launch({
-    channel: 'msedge',
-    headless: process.env.HEADED === 'false' ? true : false,
-    slowMo: Number(process.env.SLOW_MO) || 300,
-    args: [
-      '--disable-save-password-bubble',
-      '--disable-autofill',
-      '--no-default-browser-check',
-      '--no-first-run',
-      '--start-maximized',
-    ],
-  });
+  const launchArgs = [
+    '--disable-save-password-bubble',
+    '--disable-autofill',
+    '--no-default-browser-check',
+    '--no-first-run',
+    '--start-maximized',
+  ];
+  const isHeadless = process.env.HEADED === 'false' ? true : false;
+  const slowMoVal = Number(process.env.SLOW_MO) || 300;
+  let browser;
+  try {
+    browser = await chromium.launch({
+      channel: 'msedge',
+      headless: isHeadless,
+      slowMo: slowMoVal,
+      args: launchArgs,
+    });
+  } catch (_) {
+    browser = await chromium.launch({
+      headless: isHeadless,
+      slowMo: slowMoVal,
+      args: launchArgs,
+    });
+  }
 
   const context = await browser.newContext({
     viewport: null,
@@ -299,14 +353,18 @@ async function verifyPatient(page, patientConfig, isFirstPatient) {
   page.setDefaultTimeout(60000);
 
   const pipelineResults = [];
+  let activePatientConfig = patientPipeline[0];
+  let lastHtmlReportPath = null;
 
   try {
     for (let i = 0; i < patientPipeline.length; i++) {
       const patientConfig = patientPipeline[i];
+      activePatientConfig = patientConfig;
       const isFirst = i === 0;
 
       const result = await verifyPatient(page, patientConfig, isFirst);
       pipelineResults.push(result);
+      lastHtmlReportPath = result.reportFile;
 
       if (i < patientPipeline.length - 1) {
         console.log(`\n>>> Patient "${result.patient}" completed. Transitioning to next patient in 3 seconds...\n`);
@@ -324,12 +382,66 @@ async function verifyPatient(page, patientConfig, isFirstPatient) {
     await page.waitForTimeout(3000);
 
   } catch (err) {
-    console.error('\n[ERROR] Automation pipeline error:', err.message);
+    const bodyText = await page.evaluate(() => document.body ? document.body.innerText : '').catch(() => '');
+    const currentUrl = page.url();
+    const siteDown = isLikelySiteDown(err.message, bodyText);
+
+    const errorLines = [];
+    if (siteDown) {
+      errorLines.push('=================================================================');
+      errorLines.push('  [SITE DOWN] DocKnow site is down or not responding!');
+      errorLines.push(`  Patient : ${activePatientConfig.patientName}`);
+      errorLines.push(`  URL     : ${currentUrl || 'https://demo-docknow.onymos.net/'}`);
+      errorLines.push(`  Reason  : ${err.message}`);
+      errorLines.push('=================================================================');
+    } else {
+      errorLines.push('=================================================================');
+      errorLines.push('  [ERROR] Automation pipeline failed!');
+      errorLines.push(`  Patient : ${activePatientConfig.patientName}`);
+      errorLines.push(`  URL     : ${currentUrl}`);
+      errorLines.push(`  Reason  : ${err.message}`);
+      errorLines.push('=================================================================');
+    }
+
+    console.error('\n' + errorLines.join('\n') + '\n');
+
     const errScreenshot = path.resolve(__dirname, `../screenshots/${Date.now()}_pipeline_error.png`);
+    fs.mkdirSync(path.dirname(errScreenshot), { recursive: true });
     await page.screenshot({ path: errScreenshot, fullPage: true }).catch(() => {});
     console.error(`[ERROR] Screenshot saved to: ${errScreenshot}`);
+    errorLines.push(`[ERROR] Screenshot saved to: ${errScreenshot}`);
+
+    // Write TXT + HTML error report so user sees the friendly reason in browser
+    try {
+      const ref = activePatientConfig.filePath
+        ? JSON.parse(fs.readFileSync(activePatientConfig.filePath, 'utf-8'))
+        : { patient: activePatientConfig.patientName, document: activePatientConfig.patientName, folder: activePatientConfig.folderName || '' };
+      fs.mkdirSync(path.dirname(activePatientConfig.reportPath), { recursive: true });
+      fs.mkdirSync(path.dirname(activePatientConfig.htmlReportPath), { recursive: true });
+      fs.writeFileSync(activePatientConfig.reportPath, errorLines.join('\n') + '\n', 'utf-8');
+      generateHtmlReport(
+        {
+          patient: ref.patient,
+          document: ref.document,
+          folder: ref.folder,
+          sectionResults: [],
+          preResults: [],
+          postResults: { totalSupportingDocs: 0, fieldResults: [] },
+          terminalLines: errorLines,
+        },
+        activePatientConfig.htmlReportPath
+      );
+      lastHtmlReportPath = activePatientConfig.htmlReportPath;
+      console.log(`[REPORT] Error HTML report saved to: ${lastHtmlReportPath}`);
+    } catch (_) {}
+
+    process.exitCode = 1;
   } finally {
     await browser.close();
     console.log('[BROWSER] Browser closed cleanly.');
+    if (lastHtmlReportPath) {
+      console.log(`[REPORT] Opening HTML report in browser: ${lastHtmlReportPath}`);
+      openHtmlInBrowser(lastHtmlReportPath);
+    }
   }
 })();

@@ -1,0 +1,754 @@
+
+######################################################################
+  STARTING PATIENT VERIFICATION: EMILY JOHNSON - 03.14.1982
+######################################################################
+[CONFIG] Reference File : emily_johnson_reference.json
+[CONFIG] Patient Target : Emily Johnson - 03.14.1982
+[CONFIG] Document       : Emily Johnson - 03.14.1982
+[CONFIG] Folder         : North Valley Medical Center
+[CONFIG] Pre-Analysis   : 160 active fields (0 temporarily commented out)
+[CONFIG] Post-Analysis  : None (Pre-Analysis only mode)
+======================================================================
+
+[STEP 1] Navigating to portal & validating login session...
+[LOGIN] Current URL: https://demo-docknow.onymos.net/
+[LOGIN] DocKnow page loaded successfully.
+
+[STEP 2] Locating folder and patient document...
+[SETTINGS] Checking and pinning folder: "North Valley Medical Center"
+[SETTINGS] "North Valley Medical Center" is confirmed pinned.
+[DOC CENTER] Opening folder: "North Valley Medical Center"
+
+[STEP 3] Opening document for "Emily Johnson - 03.14.1982"...
+[DOC CENTER] Locating row for "Emily Johnson - 03.14.1982" (Action config: {})...
+[DOC CENTER] Row matched using selector: //tr[contains(., "Emily Johnson - 03.14.1982") and not(contains(., "Commonwell"))]
+[DOC CENTER] Clicking Analyze Flare icon for "Emily Johnson - 03.14.1982"...
+[DOC CENTER] Document view opened.
+
+[STEP 4] Clicking "Digitize this Form"...
+[DOC VIEW] Waiting for "Digitize this Form" button...
+[DOC VIEW] Clicking "Digitize this Form"...
+[DOC VIEW] Digitized Form view loaded successfully!
+
+[STEP 5] Validating form sections...
+
+[UC03 / SECTIONS] Validating section headers and structure...
+  1. Section: "Patient Information" (Loaded: true)
+  2. Section: "Ordering Physician Information" (Loaded: true)
+  3. Section: "Primary Insurance Information" (Loaded: true)
+  4. Section: "Secondary Insurance Information" (Loaded: true)
+  5. Section: "Bill to Patient" (Loaded: true)
+  6. Section: "Current Cancer Diagnosis" (Loaded: true)
+  7. Section: "Testing Options" (Loaded: true)
+  8. Section: "Ancestry" (Loaded: true)
+  9. Section: "History" (Loaded: true)
+  10. Section: "Authorization and Consent Information" (Loaded: true)
+  11. Section: "Pathology Information" (Loaded: true)
+
+[STEP 6] Validating Pre-Analysis Form Fields...
+
+[PRE-ANALYSIS VALIDATION] (UC04, UC05, UC06, UC07) Checking initial fields before Magic Wand...
+
+=================================================================
+  SECTION: PATIENT INFORMATION
+=================================================================
+  1. Field: "Specimen Collection Date" (ID: #specimenCollectionDateMmddyyyy) [PASS]
+     Expected : "03/15/2025"
+     Actual   : "03/15/2025"
+     Status   : PASS
+  2. Field: "First Name" (ID: #firstName) [PASS]
+     Expected : "Emily"
+     Actual   : "Emily"
+     Status   : PASS
+  3. Field: "MI" (ID: #mI) [PASS]
+     Expected : "R"
+     Actual   : "R"
+     Status   : PASS
+  4. Field: "Last Name" (ID: #lastName) [PASS]
+     Expected : "Johnson"
+     Actual   : "Johnson"
+     Status   : PASS
+  5. Field: "Date of Birth" (ID: #dateOfBirthMmddyyyy) [PASS]
+     Expected : "07/22/1978"
+     Actual   : "07/22/1978"
+     Status   : PASS
+  6. Field: "Medical Record #" (ID: #medicalRecord) [PASS]
+     Expected : "MR-876542"
+     Actual   : "MR-876542"
+     Status   : PASS
+  7. Field: "Male" (ID: #male) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  8. Field: "Female" (ID: #female) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  9. Field: "Phone" (ID: #phone) [PASS]
+     Expected : "(555) 987-2821"
+     Actual   : "(555) 987-2821"
+     Status   : PASS
+  10. Field: "Email" (ID: #email) [PASS]
+     Expected : "emnijohnson@gmail.com"
+     Actual   : "emnijohnson@gmail.com"
+     Status   : PASS
+  11. Field: "Address" (ID: #address) [PASS]
+     Expected : "742 Evergreen Dr."
+     Actual   : "742 Evergreen Dr."
+     Status   : PASS
+  12. Field: "City" (ID: #city) [PASS]
+     Expected : "Springfield"
+     Actual   : "Springfield"
+     Status   : PASS
+  13. Field: "State" (ID: #state) [PASS]
+     Expected : "CA"
+     Actual   : "CA"
+     Status   : PASS
+  14. Field: "Zip Code" (ID: #zipCode) [PASS]
+     Expected : "91235"
+     Actual   : "91235"
+     Status   : PASS
+  15. Field: "Country" (ID: #country) [PASS]
+     Expected : "USA"
+     Actual   : "USA"
+     Status   : PASS
+
+=================================================================
+  SECTION: ORDERING PHYSICIAN INFORMATION
+=================================================================
+  1. Field: "Ordering Physician" (ID: #orderingPhysicianFullLegal) [PASS]
+     Expected : "Dr. Michael T. Anderson"
+     Actual   : "Dr. Michael T. Anderson"
+     Status   : PASS
+  2. Field: "Institution" (ID: #institution) [PASS]
+     Expected : "Springfield Oncology Cts"
+     Actual   : "Springfield Oncology Cts"
+     Status   : PASS
+  3. Field: "NPI #" (ID: #npi) [PASS]
+     Expected : "215"
+     Actual   : "215"
+     Status   : PASS
+  4. Field: "Account #" (ID: #account) [PASS]
+     Expected : "ACCT- 921"
+     Actual   : "ACCT- 921"
+     Status   : PASS
+  5. Field: "Phone" (ID: #phone1) [PASS]
+     Expected : "(555) 856-1296"
+     Actual   : "(555) 856-1296"
+     Status   : PASS
+  6. Field: "Email" (ID: #email1) [PASS]
+     Expected : "manderson@Soc.com"
+     Actual   : "manderson@Soc.com"
+     Status   : PASS
+  7. Field: "Institution Address" (ID: #institutionAddress) [PASS]
+     Expected : "455 Cancer Care Blud"
+     Actual   : "455 Cancer Care Blud"
+     Status   : PASS
+  8. Field: "City" (ID: #city1) [PASS]
+     Expected : "Springfield"
+     Actual   : "Springfield"
+     Status   : PASS
+  9. Field: "State" (ID: #state1) [PASS]
+     Expected : "CA"
+     Actual   : "CA"
+     Status   : PASS
+  10. Field: "Zip Code" (ID: #zipCode1) [PASS]
+     Expected : "91234"
+     Actual   : "91234"
+     Status   : PASS
+  11. Field: "Country" (ID: #country1) [PASS]
+     Expected : "USA"
+     Actual   : "USA"
+     Status   : PASS
+
+=================================================================
+  SECTION: PRIMARY INSURANCE INFORMATION
+=================================================================
+  1. Field: "BILL TO INSURANCE" (ID: #billToInsuranceAttachFront) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  2. Field: "Self" (ID: #self) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  3. Field: "Spouse" (ID: #spouse) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  4. Field: "Child" (ID: #child) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  5. Field: "Other" (ID: #other) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  6. Field: "Policy Holder's First Name *" (ID: #policyHoldersFirstName) [PASS]
+     Expected : "Emily"
+     Actual   : "Emily"
+     Status   : PASS
+  7. Field: "Policy Holder's Last Name *" (ID: #policyHoldersLastName) [PASS]
+     Expected : "Johnson"
+     Actual   : "Johnson"
+     Status   : PASS
+  8. Field: "Date of Birth *" (ID: #dateOfBirth) [PASS]
+     Expected : "07/22/1978"
+     Actual   : "07/22/1978"
+     Status   : PASS
+  9. Field: "Insurance Company *" (ID: #insuranceCompany) [PASS]
+     Expected : "HealthSure Insurance"
+     Actual   : "HealthSure Insurance"
+     Status   : PASS
+  10. Field: "Policy # *" (ID: #policy) [PASS]
+     Expected : "HS-369215"
+     Actual   : "HS-369215"
+     Status   : PASS
+  11. Field: "Group ID *" (ID: #groupId) [PASS]
+     Expected : "GRP-56292"
+     Actual   : "GRP-56292"
+     Status   : PASS
+  12. Field: "Prior Authorization Code *" (ID: #priorAuthorizationCode) [PASS]
+     Expected : "2025-G617"
+     Actual   : "2025-G617"
+     Status   : PASS
+
+=================================================================
+  SECTION: SECONDARY INSURANCE INFORMATION
+=================================================================
+  1. Field: "Self" (ID: #self1) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  2. Field: "Spouse" (ID: #spouse1) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  3. Field: "Child" (ID: #child1) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  4. Field: "Other" (ID: #other1) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  5. Field: "Policy Holder's First Name" (ID: #policyHoldersFirstName1) [PASS]
+     Expected : "John"
+     Actual   : "John"
+     Status   : PASS
+  6. Field: "Policy Holder's Last Name" (ID: #policyHoldersLastName1) [PASS]
+     Expected : "Johnson"
+     Actual   : "Johnson"
+     Status   : PASS
+  7. Field: "Date of Birth" (ID: #dateOfBirth1) [PASS]
+     Expected : "05/10/1975"
+     Actual   : "05/10/1975"
+     Status   : PASS
+  8. Field: "Insurance Company" (ID: #insuranceCompany1) [PASS]
+     Expected : "MedTrust"
+     Actual   : "MedTrust"
+     Status   : PASS
+  9. Field: "Policy #" (ID: #policy1) [PASS]
+     Expected : "MT-556215"
+     Actual   : "MT-556215"
+     Status   : PASS
+  10. Field: "Group ID" (ID: #groupId1) [PASS]
+     Expected : "G-206187"
+     Actual   : "G-206187"
+     Status   : PASS
+  11. Field: "Prior Authorization Code" (ID: #priorAuthorizationCode1) [PASS]
+     Expected : "2025-03-FOX"
+     Actual   : "2025-03-FOX"
+     Status   : PASS
+
+=================================================================
+  SECTION: BILL TO PATIENT
+=================================================================
+  1. Field: "BILL TO PATIENT (SELF-PAY)" (ID: #billToPatientSelfpayMake) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  2. Field: "Cardholders First Name" (ID: #cardholdersFirstName) [PASS]
+     Expected : "Emily"
+     Actual   : "Emily"
+     Status   : PASS
+  3. Field: "Cardholder's Last Name" (ID: #cardholdersLastName) [PASS]
+     Expected : "Johnson"
+     Actual   : "Johnson"
+     Status   : PASS
+  4. Field: "Credit Card #" (ID: #creditCard) [PASS]
+     Expected : "4111 1/11 /11/"
+     Actual   : "4111 1/11 /11/"
+     Status   : PASS
+  5. Field: "Exp. (MM/YY)" (ID: #expMmyy) [PASS]
+     Expected : "11/1"
+     Actual   : "11/1"
+     Status   : PASS
+  6. Field: "CVV" (ID: #cvv) [PASS]
+     Expected : "276"
+     Actual   : "276"
+     Status   : PASS
+  7. Field: "Zip Code" (ID: #zipCode2) [PASS]
+     Expected : "91235"
+     Actual   : "91235"
+     Status   : PASS
+
+=================================================================
+  SECTION: CURRENT CANCER DIAGNOSIS
+=================================================================
+  1. Field: "Biliary Tract" (ID: #biliaryTract) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  2. Field: "Bladder" (ID: #bladder) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  3. Field: "Breast" (ID: #breast) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  4. Field: "Cervical" (ID: #cervical) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  5. Field: "Cent. Nervous" (ID: #centNervous) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  6. Field: "Colorectal" (ID: #colorectal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  7. Field: "Endometrial" (ID: #endometrial) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  8. Field: "Esophageal" (ID: #esophageal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  9. Field: "Gastric" (ID: #gastric) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  10. Field: "Head and Neck" (ID: #headAndNeck) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  11. Field: "Hematologic" (ID: #hematologic) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  12. Field: "Hepatocellular" (ID: #hepatocellular) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  13. Field: "Melanoma/Skin" (ID: #melanomaskin) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  14. Field: "Non-Small Cell Lung Cancer" (ID: #nonsmallCellLung) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  15. Field: "Ovarian" (ID: #ovarian) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  16. Field: "Pancreatic" (ID: #pancreatic) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  17. Field: "Prostate" (ID: #prostate) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  18. Field: "Renal/Kidney" (ID: #renalkidney) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  19. Field: "Sarcoma" (ID: #sarcoma) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  20. Field: "Thyroid" (ID: #thyroid) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  21. Field: "Unknown Primary (CUP)" (ID: #unknown) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  22. Field: "Other" (ID: #other2) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  23. Field: "Other Text" (ID: #otherText) [PASS]
+     Expected : "Renal/Kidney"
+     Actual   : "Renal/Kidney"
+     Status   : PASS
+  24. Field: "Active disease (metastatic, relapsed, or refractory)" (ID: #activeDiseaseMetastaticRelapsed) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  25. Field: "Stable Disease or Under Active Treatment" (ID: #stableDiseaseOrUnderActive) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  26. Field: "No evidence of disease" (ID: #noEvidenceOfDisease) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  27. Field: "Other" (ID: #other3) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  28. Field: "Other Text" (ID: #otherText1) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  29. Field: "Stage" (ID: #stage) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  30. Field: "No" (ID: #no) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  31. Field: "Yes" (ID: #yes) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  32. Field: "Unknown" (ID: #unknown1) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  33. Field: "Please specify test(s) (if known):" (ID: #pleaseSpecifyTestsIfKnown) [PASS]
+     Expected : "GH360X"
+     Actual   : "GH360X"
+     Status   : PASS
+  34. Field: "Date Of Most Recent Tests" (ID: #dateOfMostRecentTests) [PASS]
+     Expected : "1/10/25"
+     Actual   : "1/10/25"
+     Status   : PASS
+  35. Field: "Primary ICD-10 Codes" (ID: #primaryIcd10Codes) [PASS]
+     Expected : "C50.911"
+     Actual   : "C50.911"
+     Status   : PASS
+  36. Field: "Secondary ICD-10 Codes" (ID: #secondaryIcd10Codes) [PASS]
+     Expected : "B85.3"
+     Actual   : "B85.3"
+     Status   : PASS
+
+=================================================================
+  SECTION: TESTING OPTIONS
+=================================================================
+  1. Field: "Comprehensive DNA Panel, RNA Expression Panel, and Pathology-Driven Biomarker Analysis" (ID: #comprehensiveDnaPanelRnaExpression) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  2. Field: "LAG-3 Expression" (ID: #lag3Expression) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  3. Field: "TIM-3 Expression" (ID: #tim3Expression) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  4. Field: "CTLA-4 Expression" (ID: #ctla4Expression) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  5. Field: "TMB (Tumor Mutational Burden)" (ID: #tmbTumorMutationalBurden) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  6. Field: "Report as mutations per megabase" (ID: #reportAsMutationsPerMegabase) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  7. Field: "Tiered: Low/Intermediate/High" (ID: #tieredLowIntermediateHigh) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  8. Field: "Include FDA checkpoint therapy eligibility flag" (ID: #includeFdaCheckpointTherapy) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  9. Field: "Tissue-Linked MRD Panel" (ID: #tissuelinkedMrdPanel) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  10. Field: "Tissue-Free MRD Panel (CRC-Specific)" (ID: #tissuefreeMrdPanelCrcspecific) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  11. Field: "Combined MRD Panel (Tissue + Liquid Biopsy)" (ID: #combinedMrdPanelTissueLiquid) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  12. Field: "Monthly (every 4 weeks)" (ID: #monthlyEvery4Weeks) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  13. Field: "Quarterly (every 3 months)" (ID: #quarterlyEvery3Months) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  14. Field: "Bi-monthly (every 8 weeks)" (ID: #bimonthlyEvery8Weeks) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  15. Field: "Semi-annual (every 6 months)" (ID: #semiannualEvery6Months) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  16. Field: "Total number of collections:" (ID: #totalNumberOfCollections) [PASS]
+     Expected : "4"
+     Actual   : "4"
+     Status   : PASS
+  17. Field: "Comprehensive DNA+RNA Analysis (Tumor + Normal)" (ID: #comprehensiveDnarnaAnalysis) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  18. Field: "DNA+RNA Tumor-Only Study" (ID: #dnarnaTumoronlyStudy) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  19. Field: "DNA Tumor-Only Study" (ID: #dnaTumoronlyStudy) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  20. Field: "Hematologic DNA Study" (ID: #hematologicDnaStudy) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  21. Field: "RNA Study (Solid or Heme)" (ID: #rnaStudySolidOrHeme) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  22. Field: "Liquid Biopsy (Circulating DNA)" (ID: #liquidBiopsyCirculatingDna) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  23. Field: "Hereditary Cancer Panel" (ID: #hereditaryCancerPanel) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  24. Field: "Extended Hereditary Cancer Panel" (ID: #extendedHereditaryCancerPanel) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+
+=================================================================
+  SECTION: ANCESTRY
+=================================================================
+  1. Field: "Ashkenazi Jewish" (ID: #ashkenaziJewish) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  2. Field: "Asian" (ID: #asian) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  3. Field: "Black/African" (ID: #blackafrican) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  4. Field: "Hispanic/Latino" (ID: #hispaniclatino) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  5. Field: "Middle Eastern" (ID: #middleEastern) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  6. Field: "Native American" (ID: #nativeAmerican) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  7. Field: "Pacific Islander" (ID: #pacificIslander) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  8. Field: "White (Non-Hispanic)" (ID: #whiteNonhispanic) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  9. Field: "Other" (ID: #other4) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  10. Field: "Other (please specify):" (ID: #otherPleaseSpecify) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+
+=================================================================
+  SECTION: HISTORY
+=================================================================
+  1. Field: "None" (ID: #none) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  2. Field: "Adopted" (ID: #adopted) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+
+=================================================================
+  SECTION: PRIMARY INSURANCE INFORMATION
+=================================================================
+  1. Field: "Validate" (ID: #field_33) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+
+=================================================================
+  SECTION: HISTORY
+=================================================================
+  1. Field: "Family History Row 1 - Relationship" (ID: #history_row1_relationship) [PASS]
+     Expected : "Mother"
+     Actual   : "Mother"
+     Status   : PASS
+  2. Field: "Family History Row 1 - Maternal" (ID: #history_row1_maternal) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  3. Field: "Family History Row 1 - Paternal" (ID: #history_row1_paternal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  4. Field: "Family History Row 1 - Age at Diagnosis" (ID: #history_row1_age) [PASS]
+     Expected : "52"
+     Actual   : "52"
+     Status   : PASS
+  5. Field: "Family History Row 1 - Relevant Details" (ID: #history_row1_details) [PASS]
+     Expected : "Ovarian Cancer, Stage 111"
+     Actual   : "Ovarian Cancer, Stage 111"
+     Status   : PASS
+  6. Field: "Family History Row 2 - Relationship" (ID: #history_row2_relationship) [PASS]
+     Expected : "Father"
+     Actual   : "Father"
+     Status   : PASS
+  7. Field: "Family History Row 2 - Maternal" (ID: #history_row2_maternal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  8. Field: "Family History Row 2 - Paternal" (ID: #history_row2_paternal) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  9. Field: "Family History Row 2 - Age at Diagnosis" (ID: #history_row2_age) [PASS]
+     Expected : "60"
+     Actual   : "60"
+     Status   : PASS
+  10. Field: "Family History Row 2 - Relevant Details" (ID: #history_row2_details) [PASS]
+     Expected : "Prostate Cancer"
+     Actual   : "Prostate Cancer"
+     Status   : PASS
+  11. Field: "Family History Row 3 - Relationship" (ID: #history_row3_relationship) [PASS]
+     Expected : "Sister"
+     Actual   : "Sister"
+     Status   : PASS
+  12. Field: "Family History Row 3 - Maternal" (ID: #history_row3_maternal) [PASS]
+     Expected : "checked"
+     Actual   : "checked"
+     Status   : PASS
+  13. Field: "Family History Row 3 - Paternal" (ID: #history_row3_paternal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  14. Field: "Family History Row 3 - Age at Diagnosis" (ID: #history_row3_age) [PASS]
+     Expected : "38"
+     Actual   : "38"
+     Status   : PASS
+  15. Field: "Family History Row 3 - Relevant Details" (ID: #history_row3_details) [PASS]
+     Expected : "Breast Cancer, BRCA1+"
+     Actual   : "Breast Cancer, BRCA1+"
+     Status   : PASS
+  16. Field: "Family History Row 4 - Relationship" (ID: #history_row4_relationship) [PASS]
+     Expected : " "
+     Actual   : " "
+     Status   : PASS
+  17. Field: "Family History Row 4 - Maternal" (ID: #history_row4_maternal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  18. Field: "Family History Row 4 - Paternal" (ID: #history_row4_paternal) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+  19. Field: "Family History Row 4 - Age at Diagnosis" (ID: #history_row4_age) [PASS]
+     Expected : " "
+     Actual   : " "
+     Status   : PASS
+  20. Field: "Family History Row 4 - Relevant Details" (ID: #history_row4_details) [PASS]
+     Expected : " "
+     Actual   : " "
+     Status   : PASS
+
+=================================================================
+  SECTION: AUTHORIZATION AND CONSENT INFORMATION
+=================================================================
+  1. Field: "Provider Signature" (ID: #providerSignature) [PASS]
+     Expected : "SIGNED"
+     Actual   : "SIGNED"
+     Status   : PASS
+  2. Field: "Provider Signature Date" (ID: #providerSignatureDate) [PASS]
+     Expected : "31/52/025"
+     Actual   : "31/52/025"
+     Status   : PASS
+  3. Field: "Validate" (ID: #validateProviderSignature) [PASS]
+     Expected : "unchecked"
+     Actual   : "unchecked"
+     Status   : PASS
+
+=================================================================
+  SECTION: PATHOLOGY INFORMATION
+=================================================================
+  1. Field: "Pathology Institution Name" (ID: #pathologyInstitutionName) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  2. Field: "Pathology Institution Address" (ID: #pathologyInstitutionAddress) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  3. Field: "Pathology Institution City" (ID: #pathologyInstitutionCity) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  4. Field: "Pathology Institution State" (ID: #pathologyInstitutionState) [PASS]
+     Expected : "CA"
+     Actual   : "CA"
+     Status   : PASS
+  5. Field: "Pathology Institution Zip" (ID: #pathologyInstitutionZip) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  6. Field: "Pathology Institution Phone" (ID: #pathologyInstitutionPhone) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  7. Field: "Pathology Institution Email" (ID: #pathologyInstitutionEmail) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  8. Field: "Current Medications" (ID: #currentMedications) [PASS]
+     Expected : ""
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+
+[POST-ANALYSIS SKIPPED] Reference data contains Pre-Analysis only.
+
+=================================================================
+  PATIENT SUMMARY: EMILY JOHNSON - 03.14.1982
+=================================================================
+  Pre-Analysis  -> Checked: 160 | Passed: 160 | Failed: 0
+  Post-Analysis -> Checked: 0 | Passed: 0 | Failed: 0
+  Text Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\txt\emily_johnson_report.txt
+  HTML Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\html\emily_johnson_report.html
+=================================================================
+

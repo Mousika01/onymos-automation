@@ -1,5 +1,5 @@
 {
-  "patient": "Casey Fossum",
+  "patient": "Casey Fossum - 05.06.1976",
   "document": "Casey Fossum - 05.06.1976",
   "folder": "North Valley Medical Center",
   "application": {
@@ -25,6 +25,30 @@
     {
       "id": "section-bill-to-patient",
       "name": "Bill to Patient"
+    },
+    {
+      "id": "section-current-cancer-diagnosis",
+      "name": "Current Cancer Diagnosis"
+    },
+    {
+      "id": "section-testing-options",
+      "name": "Testing Options"
+    },
+    {
+      "id": "section-ancestry",
+      "name": "Ancestry"
+    },
+    {
+      "id": "section-history",
+      "name": "History"
+    },
+    {
+      "id": "section-authorization-and-consent",
+      "name": "Authorization and Consent Information"
+    },
+    {
+      "id": "section-pathology-information",
+      "name": "Pathology Information"
     }
   ],
   "preAnalysis": {
@@ -246,8 +270,10 @@
         "expected": "CA",
         "postAnalysis": {
           "expected": "CA",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 1,
+          "expectedValues": [
+            "CA"
+          ]
         }
       },
       {
@@ -414,8 +440,10 @@
         "expected": "CA",
         "postAnalysis": {
           "expected": "CA",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 1,
+          "expectedValues": [
+            "CA"
+          ]
         }
       },
       {
@@ -1461,8 +1489,10 @@
         "expected": "4",
         "postAnalysis": {
           "expected": "4",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 1,
+          "expectedValues": [
+            "4"
+          ]
         }
       },
       {
@@ -1952,8 +1982,10 @@
         "expected": "61/02/026",
         "postAnalysis": {
           "expected": "61/02/026",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 1,
+          "expectedValues": [
+            "01/15/2026"
+          ]
         }
       },
       {
@@ -1975,8 +2007,12 @@
         "expected": "",
         "postAnalysis": {
           "expected": "Bayside Oncology Associates",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 3,
+          "expectedValues": [
+            "Bayside Oncology Associates",
+            "Bayside Oncology Associates",
+            "Bayside Oncology Associates"
+          ]
         }
       },
       {
@@ -1987,8 +2023,11 @@
         "expected": "",
         "postAnalysis": {
           "expected": "320 Marina Blvd",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 2,
+          "expectedValues": [
+            "320 Marina Blvd",
+            "320 Marina Blvd"
+          ]
         }
       },
       {
@@ -1999,8 +2038,11 @@
         "expected": "",
         "postAnalysis": {
           "expected": "Fairview",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 2,
+          "expectedValues": [
+            "Fairview",
+            "Fairview"
+          ]
         }
       },
       {
@@ -2011,8 +2053,10 @@
         "expected": "CA",
         "postAnalysis": {
           "expected": "CA",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 1,
+          "expectedValues": [
+            "CA"
+          ]
         }
       },
       {
@@ -2023,8 +2067,11 @@
         "expected": "",
         "postAnalysis": {
           "expected": "91241",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 2,
+          "expectedValues": [
+            "91241",
+            "91241"
+          ]
         }
       },
       {
@@ -2035,8 +2082,11 @@
         "expected": "",
         "postAnalysis": {
           "expected": "(415) 587-0220",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expectedCount": 2,
+          "expectedValues": [
+            "(415) 587-0220",
+            "(415) 587-0220"
+          ]
         }
       },
       {

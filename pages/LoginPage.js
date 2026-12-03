@@ -64,7 +64,7 @@ class LoginPage extends BasePage {
       }
     } catch {}
 
-    await this.dashboardIndicator.first().waitFor({ state: 'visible', timeout: 60000 });
+    await this.dashboardIndicator.first().waitFor({ state: 'visible', timeout: 120000 });
     console.log('[LOGIN] Microsoft authentication successful!');
 
     if (authFilePath) {

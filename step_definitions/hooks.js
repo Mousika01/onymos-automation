@@ -12,18 +12,27 @@ BeforeAll(async function () {
   const isHeaded = process.env.HEADED !== 'false';
   const slowMo = Number(process.env.SLOW_MO) || 300;
 
-  browser = await chromium.launch({
-    channel: 'msedge',
-    headless: !isHeaded,
-    slowMo: slowMo,
-    args: [
-      '--disable-save-password-bubble',
-      '--disable-autofill',
-      '--no-default-browser-check',
-      '--no-first-run',
-      '--start-maximized',
-    ],
-  });
+  const launchArgs = [
+    '--disable-save-password-bubble',
+    '--disable-autofill',
+    '--no-default-browser-check',
+    '--no-first-run',
+    '--start-maximized',
+  ];
+  try {
+    browser = await chromium.launch({
+      channel: 'msedge',
+      headless: !isHeaded,
+      slowMo: slowMo,
+      args: launchArgs,
+    });
+  } catch (_) {
+    browser = await chromium.launch({
+      headless: !isHeaded,
+      slowMo: slowMo,
+      args: launchArgs,
+    });
+  }
 });
 
 Before(async function (scenario) {
