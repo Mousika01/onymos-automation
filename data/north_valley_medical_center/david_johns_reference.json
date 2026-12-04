@@ -52,7 +52,6 @@
     }
   ],
   "preAnalysis": {
-    "description": "Validates initial form state before clicking the Magic Wand / Magic Pen icon.",
     "fields": [
       {
         "id": "specimenCollectionDateMmddyyyy",

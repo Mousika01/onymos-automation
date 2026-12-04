@@ -1,6 +1,6 @@
 {
-  "patient": "Maddie Johnson - 07.22.2010",
-  "document": "Maddie Johnson - 07.22.2010",
+  "patient": "Maddie Johnson - 07.22.2010 - Commonwell",
+  "document": "Maddie Johnson - 07.22.2010 - Commonwell",
   "folder": "North Valley Medical Center",
   "application": {
     "url": "https://demo-docknow.onymos.net/"
@@ -8,13 +8,11 @@
   "sections": [
     {
       "id": "section-patient-information",
-      "name": "Patient Information",
-      "expectedBadgeCount": 4
+      "name": "Patient Information"
     },
     {
       "id": "section-ordering-physician",
-      "name": "Ordering Physician Information",
-      "expectedBadgeCount": 0
+      "name": "Ordering Physician Information"
     },
     {
       "id": "section-primary-insurance",
@@ -54,34 +52,31 @@
     }
   ],
   "preAnalysis": {
-    "description": "Validates initial form state before clicking the Magic Wand / Magic Pen icon. Verifies expected values and ensures fields that should be blank (e.g. lastName) remain empty (UC04, UC05, UC06, UC07).",
     "fields": [
       {
         "id": "specimenCollectionDateMmddyyyy",
         "label": "Specimen Collection Date",
         "section": "Patient Information",
-        "selector": "#specimenCollectionDateMmddyyyy",
+        "selector": "#specimenCollectionDateMmddyyyy, [name='specimenCollectionDateMmddyyyy']",
         "expected": "07/22/2010",
-        "expectedValidationError": "Specimen collection date cannot be the same as date of birth (ERR_COLLECTION_EQ_DOB)",
         "postAnalysis": {
-          "expected": "07/22/2020",
+          "expected": "07/22/2010",
           "expectedCount": 2,
           "expectedValues": [
-            "05/28/2025",
-            "07/22/2010"
-          ],
-          "note": "UC10 & UC12: Two candidate dates (05/28/2025 resolves DOB conflict, and 07/22/2010)."
+            "07/22/2010",
+            "05/28/2025"
+          ]
         }
       },
       {
         "id": "firstName",
         "label": "First Name",
         "section": "Patient Information",
-        "selector": "#firstName",
+        "selector": "#firstName, [name='firstName']",
         "expected": "Madeline",
         "postAnalysis": {
           "expected": "Madeline",
-          "expectedCount": 6,
+          "expectedCount": 7,
           "expectedValues": [
             "Madeline",
             "Madeline",
@@ -90,16 +85,15 @@
             "Madeline",
             "Madeline",
             "Madeline"
-          ],
-          "note": "Extracted 7 occurrences from supporting documents across medical records."
+          ]
         }
       },
       {
         "id": "mI",
         "label": "MI",
         "section": "Patient Information",
-        "selector": "#mI",
-        "expected": "L",
+        "selector": "#mI, [name='mI']",
+        "expected": "R",
         "postAnalysis": {
           "expected": "R",
           "expectedCount": 0,
@@ -110,24 +104,22 @@
         "id": "lastName",
         "label": "Last Name",
         "section": "Patient Information",
-        "selector": "#lastName",
-        "expected": "",
-        "note": "UC06: Field expected to be empty initially before Magic Wand analysis.",
+        "selector": "#lastName, [name=\"lastName\"], div:has(label:has-text(\"Last Name\")) input",
+        "expected": "Johnson",
         "postAnalysis": {
           "expected": "Johnson",
           "expectedCount": 2,
           "expectedValues": [
             "Johnson",
-            "John"
-          ],
-          "note": "UC10 & UC12: Candidate value Johnson displayed with 2 occurrences from supporting documents."
+            "Johnson"
+          ]
         }
       },
       {
         "id": "dateOfBirthMmddyyyy",
         "label": "Date of Birth",
         "section": "Patient Information",
-        "selector": "#dateOfBirthMmddyyyy",
+        "selector": "#dateOfBirthMmddyyyy, [name='dateOfBirthMmddyyyy']",
         "expected": "07/22/2010",
         "postAnalysis": {
           "expected": "07/22/2010",
@@ -141,14 +133,12 @@
         "id": "medicalRecord",
         "label": "Medical Record #",
         "section": "Patient Information",
-        "selector": "#medicalRecord, #medicalRecordNumber",
-        "expected": "MR-00821",
+        "selector": "#medicalRecord, #medicalRecordNumber, [name='medicalRecordNumber']",
+        "expected": "MR-0082",
         "postAnalysis": {
-          "expected": "MR-00821",
-          "expectedCount": 4,
+          "expected": "MR-0082",
+          "expectedCount": 1,
           "expectedValues": [
-            "MR-00821",
-            "MR-00821",
             "MR-00821"
           ]
         }
@@ -160,8 +150,6 @@
         "selector": "#male, [name='male']",
         "expected": "checked",
         "type": "checkbox",
-        "expectedValidationError": "Please select one option",
-        "note": "Meeting min 03:30: 'Someone selected both male and female. You expected male to be selected, expected female to be selected. Yes, it worked.'",
         "postAnalysis": {
           "expected": "checked"
         }
@@ -173,8 +161,6 @@
         "selector": "#female, [name='female']",
         "expected": "checked",
         "type": "checkbox",
-        "expectedValidationError": "Please select one option",
-        "note": "Meeting min 03:30: Expected both Male and Female selected with 'Please select one option' alert.",
         "postAnalysis": {
           "expected": "checked"
         }
@@ -183,7 +169,7 @@
         "id": "phone",
         "label": "Phone",
         "section": "Patient Information",
-        "selector": "#phone",
+        "selector": "#phone, [name='phone']",
         "expected": "(607) 589-4421",
         "postAnalysis": {
           "expected": "(607) 589-4421",
@@ -197,11 +183,10 @@
         "id": "email",
         "label": "Email",
         "section": "Patient Information",
-        "selector": "#email",
+        "selector": "#email, [name='email']",
         "expected": "maddie Atjohson.co",
-        "note": "Gold standard baseline: DocNow OCR extracts 'maddie Atjohson.co' as discussed in the Nov 30 meeting.",
         "postAnalysis": {
-          "expected": "maddie Atjohson.co",
+          "expected": "maddie_johnson@email.com",
           "expectedCount": 1,
           "expectedValues": [
             "maddie_johnson@email.com"
@@ -212,11 +197,10 @@
         "id": "address",
         "label": "Address",
         "section": "Patient Information",
-        "selector": "#address",
-        "expected": "742 Eurgren Ter",
-        "note": "Gold standard baseline: DocNow OCR extracts '742 Eurgren Ter'.",
+        "selector": "#address, [name='address']",
+        "expected": "742 Evrgren Ter",
         "postAnalysis": {
-          "expected": "742 Eurgren Ter",
+          "expected": "742 Evergreen Terrace",
           "expectedCount": 1,
           "expectedValues": [
             "742 Evergreen Terrace"
@@ -227,11 +211,10 @@
         "id": "city",
         "label": "City",
         "section": "Patient Information",
-        "selector": "#city",
+        "selector": "#city, [name='city']",
         "expected": "Springflé",
-        "note": "Gold standard baseline: DocNow OCR extracts 'Springflé'.",
         "postAnalysis": {
-          "expected": "Springflé",
+          "expected": "Springfield",
           "expectedCount": 1,
           "expectedValues": [
             "Springfield"
@@ -242,22 +225,24 @@
         "id": "state",
         "label": "State",
         "section": "Patient Information",
-        "selector": "#state",
+        "selector": "#state, [name='state']",
         "expected": "Cal",
         "postAnalysis": {
-          "expected": "Cal",
-          "expectedCount": 0,
-          "expectedValues": []
+          "expected": "CA",
+          "expectedCount": 1,
+          "expectedValues": [
+            "CA"
+          ]
         }
       },
       {
         "id": "zipCode",
         "label": "Zip Code",
         "section": "Patient Information",
-        "selector": "#zipCode",
+        "selector": "#zipCode, [name='zipCode']",
         "expected": "91835",
         "postAnalysis": {
-          "expected": "91835",
+          "expected": "91235",
           "expectedCount": 1,
           "expectedValues": [
             "91235"
@@ -268,7 +253,7 @@
         "id": "country",
         "label": "Country",
         "section": "Patient Information",
-        "selector": "#country",
+        "selector": "#country, [name='country']",
         "expected": "USA",
         "postAnalysis": {
           "expected": "USA",
@@ -280,7 +265,7 @@
         "id": "orderingPhysicianFullLegal",
         "label": "Ordering Physician",
         "section": "Ordering Physician Information",
-        "selector": "#orderingPhysicianFullLegal, #orderingPhysician",
+        "selector": "#orderingPhysicianFullLegal, #orderingPhysician, [name='orderingPhysician']",
         "expected": "Jonathan Smith",
         "postAnalysis": {
           "expected": "Jonathan Smith",
@@ -294,7 +279,7 @@
         "id": "institution",
         "label": "Institution",
         "section": "Ordering Physician Information",
-        "selector": "#institution",
+        "selector": "#institution, [name='institution']",
         "expected": "Springfield Oncology Center",
         "postAnalysis": {
           "expected": "Springfield Oncology Center",
@@ -311,9 +296,8 @@
         "id": "npi",
         "label": "NPI #",
         "section": "Ordering Physician Information",
-        "selector": "#npi, #npiNumber",
+        "selector": "#npi, #npiNumber, [name='npiNumber']",
         "expected": "25",
-        "note": "Gold standard baseline: DocNow extracts '25'.",
         "postAnalysis": {
           "expected": "25",
           "expectedCount": 2,
@@ -327,7 +311,7 @@
         "id": "account",
         "label": "Account #",
         "section": "Ordering Physician Information",
-        "selector": "#account",
+        "selector": "#account, [name='account']",
         "expected": "NV-36925",
         "postAnalysis": {
           "expected": "NV-36925",
@@ -342,9 +326,8 @@
         "id": "phone1",
         "label": "Phone",
         "section": "Ordering Physician Information",
-        "selector": "#phone1, #physicianPhone",
+        "selector": "#phone1, #physicianPhone, [name='phone1']",
         "expected": "(607) 596-2862",
-        "note": "Gold standard baseline: DocNow extracts '(607) 596-2862'.",
         "postAnalysis": {
           "expected": "(607) 596-2862",
           "expectedCount": 1,
@@ -357,9 +340,8 @@
         "id": "email1",
         "label": "Email",
         "section": "Ordering Physician Information",
-        "selector": "#email1, #physicianEmail",
-        "expected": "",
-        "note": "UC06: Ordering physician email field is initially empty.",
+        "selector": "#email1, #physicianEmail, [name='email1']",
+        "expected": "j.smith@socenter.com",
         "postAnalysis": {
           "expected": "j.smith@socenter.com",
           "expectedCount": 1,
@@ -372,10 +354,10 @@
         "id": "institutionAddress",
         "label": "Institution Address",
         "section": "Ordering Physician Information",
-        "selector": "#institutionAddress",
+        "selector": "#institutionAddress, [name='institutionAddress']",
         "expected": "455 Cancer Care Blvd",
         "postAnalysis": {
-          "expected": "455 Cancer Care Blvd",
+          "expected": "198 Evergreen Lane",
           "expectedCount": 1,
           "expectedValues": [
             "198 Evergreen Lane"
@@ -386,7 +368,7 @@
         "id": "city1",
         "label": "City",
         "section": "Ordering Physician Information",
-        "selector": "#city1, #physicianCity",
+        "selector": "#city1, #physicianCity, [name='city1']",
         "expected": "Springfield",
         "postAnalysis": {
           "expected": "Springfield",
@@ -407,7 +389,7 @@
         "id": "state1",
         "label": "State",
         "section": "Ordering Physician Information",
-        "selector": "#state1, #physicianState",
+        "selector": "#state1, #physicianState, [name='state1']",
         "expected": "CA",
         "postAnalysis": {
           "expected": "CA",
@@ -421,10 +403,10 @@
         "id": "zipCode1",
         "label": "Zip Code",
         "section": "Ordering Physician Information",
-        "selector": "#zipCode1, #physicianZipCode",
+        "selector": "#zipCode1, #physicianZipCode, [name='zipCode1']",
         "expected": "91234",
         "postAnalysis": {
-          "expected": "91234",
+          "expected": "95370",
           "expectedCount": 1,
           "expectedValues": [
             "95370"
@@ -435,7 +417,7 @@
         "id": "country1",
         "label": "Country",
         "section": "Ordering Physician Information",
-        "selector": "#country1, #physicianCountry",
+        "selector": "#country1, #physicianCountry, [name='country1']",
         "expected": "USA",
         "postAnalysis": {
           "expected": "USA",
@@ -450,7 +432,6 @@
         "selector": "#billToInsuranceAttachFront, [name='billToInsuranceAttachFront']",
         "expected": "checked",
         "type": "checkbox",
-        "expectedValidationError": "Bill to Insurance cannot be checked if Bill to Patient is checked (WARN_INSURANCE_WITH_SELF_PAY)",
         "postAnalysis": {
           "expected": "checked"
         }
@@ -500,21 +481,10 @@
         }
       },
       {
-        "id": "field_33",
-        "label": "Validate",
-        "section": "Primary Insurance Information",
-        "selector": "label:has-text('Validate') input, [name='field_33'], [name=''], #validate",
-        "expected": "unchecked",
-        "type": "checkbox",
-        "postAnalysis": {
-          "expected": "unchecked"
-        }
-      },
-      {
         "id": "policyHoldersFirstName",
         "label": "Policy Holder's First Name *",
         "section": "Primary Insurance Information",
-        "selector": "#policyHoldersFirstName",
+        "selector": "#policyHoldersFirstName, #policyHolderFirstName",
         "expected": "Maddie",
         "postAnalysis": {
           "expected": "Maddie",
@@ -529,7 +499,7 @@
         "id": "policyHoldersLastName",
         "label": "Policy Holder's Last Name *",
         "section": "Primary Insurance Information",
-        "selector": "#policyHoldersLastName",
+        "selector": "#policyHoldersLastName, #policyHolderLastName",
         "expected": "Johnson",
         "postAnalysis": {
           "expected": "Johnson",
@@ -552,9 +522,8 @@
         "id": "dateOfBirth",
         "label": "Date of Birth *",
         "section": "Primary Insurance Information",
-        "selector": "#dateOfBirth",
+        "selector": "#dateOfBirth, #policyHolderDob",
         "expected": "07/22/2015",
-        "expectedValidationError": "Patient is less than 18 years old so insurance is invalid (ERR_PRIMARY_INSURED_UNDER_18)",
         "postAnalysis": {
           "expected": "07/22/2015",
           "expectedCount": 0,
@@ -583,7 +552,7 @@
         "id": "policy",
         "label": "Policy # *",
         "section": "Primary Insurance Information",
-        "selector": "#policy",
+        "selector": "#policy, #policyNumber",
         "expected": "1296-C",
         "postAnalysis": {
           "expected": "1296-C",
@@ -620,7 +589,7 @@
         "selector": "#priorAuthorizationCode",
         "expected": "N/A",
         "postAnalysis": {
-          "expected": "N/A",
+          "expected": "TATX9-4821",
           "expectedCount": 2,
           "expectedValues": [
             "TATX9-4821",
@@ -676,7 +645,7 @@
         "id": "policyHoldersFirstName1",
         "label": "Policy Holder's First Name",
         "section": "Secondary Insurance Information",
-        "selector": "#policyHoldersFirstName1",
+        "selector": "#policyHoldersFirstName1, #policyHolderFirstName1",
         "expected": "",
         "postAnalysis": {
           "expected": "",
@@ -688,7 +657,7 @@
         "id": "policyHoldersLastName1",
         "label": "Policy Holder's Last Name",
         "section": "Secondary Insurance Information",
-        "selector": "#policyHoldersLastName1",
+        "selector": "#policyHoldersLastName1, #policyHolderLastName1",
         "expected": "",
         "postAnalysis": {
           "expected": "",
@@ -700,7 +669,7 @@
         "id": "dateOfBirth1",
         "label": "Date of Birth",
         "section": "Secondary Insurance Information",
-        "selector": "#dateOfBirth1",
+        "selector": "#dateOfBirth1, #policyHolderDob1",
         "expected": "",
         "postAnalysis": {
           "expected": "",
@@ -713,7 +682,7 @@
         "label": "Insurance Company",
         "section": "Secondary Insurance Information",
         "selector": "#insuranceCompany1",
-        "expected": "",
+        "expected": "Humana",
         "postAnalysis": {
           "expected": "Humana",
           "expectedCount": 1,
@@ -726,8 +695,8 @@
         "id": "policy1",
         "label": "Policy #",
         "section": "Secondary Insurance Information",
-        "selector": "#policy1",
-        "expected": "",
+        "selector": "#policy1, #policyNumber1",
+        "expected": "UHC1337",
         "postAnalysis": {
           "expected": "UHC1337",
           "expectedCount": 1,
@@ -741,7 +710,7 @@
         "label": "Group ID",
         "section": "Secondary Insurance Information",
         "selector": "#groupId1",
-        "expected": "",
+        "expected": "567890",
         "postAnalysis": {
           "expected": "567890",
           "expectedCount": 1,
@@ -755,7 +724,7 @@
         "label": "Prior Authorization Code",
         "section": "Secondary Insurance Information",
         "selector": "#priorAuthorizationCode1",
-        "expected": "",
+        "expected": "4038210",
         "postAnalysis": {
           "expected": "4038210",
           "expectedCount": 1,
@@ -771,14 +740,13 @@
         "selector": "[name='billToPatientSelfpayMake'], #billToPatientSelfpayMake, input[name*='billToPatient'], label:has-text('BILL TO PATIENT') input",
         "expected": "checked",
         "type": "checkbox",
-        "expectedValidationError": "Bill to Patient cannot be checked if Bill to Insurance is checked (WARN_SELF_PAY_WITH_INSURANCE)",
         "postAnalysis": {
           "expected": "checked"
         }
       },
       {
         "id": "cardholdersFirstName",
-        "label": "Cardholders First Name *",
+        "label": "Cardholders First Name",
         "section": "Bill to Patient",
         "selector": "#cardholdersFirstName",
         "expected": "Madeline",
@@ -798,7 +766,7 @@
       },
       {
         "id": "cardholdersLastName",
-        "label": "Cardholder's Last Name *",
+        "label": "Cardholder's Last Name",
         "section": "Bill to Patient",
         "selector": "#cardholdersLastName",
         "expected": "Johnson",
@@ -821,11 +789,10 @@
       },
       {
         "id": "creditCard",
-        "label": "Credit Card # *",
+        "label": "Credit Card #",
         "section": "Bill to Patient",
-        "selector": "#creditCard",
+        "selector": "#creditCard, #creditCardNumber",
         "expected": "4111 1111 4555 11",
-        "expectedValidationError": "Invalid credit card number",
         "postAnalysis": {
           "expected": "4111 1111 4555 11",
           "expectedCount": 0,
@@ -834,9 +801,9 @@
       },
       {
         "id": "expMmyy",
-        "label": "Exp. (MM/YY) *",
+        "label": "Exp. (MM/YY)",
         "section": "Bill to Patient",
-        "selector": "#expMmyy",
+        "selector": "#expMmyy, #expMmYy",
         "expected": "3/30",
         "postAnalysis": {
           "expected": "3/30",
@@ -846,11 +813,10 @@
       },
       {
         "id": "cvv",
-        "label": "CVV *",
+        "label": "CVV",
         "section": "Bill to Patient",
         "selector": "#cvv",
         "expected": "73",
-        "expectedValidationError": "Invalid CVV",
         "postAnalysis": {
           "expected": "73",
           "expectedCount": 0,
@@ -859,7 +825,7 @@
       },
       {
         "id": "zipCode2",
-        "label": "Zip Code *",
+        "label": "Zip Code",
         "section": "Bill to Patient",
         "selector": "#zipCode2",
         "expected": "91235",
@@ -1265,7 +1231,6 @@
         "section": "Current Cancer Diagnosis",
         "selector": "#primaryIcd10Codes",
         "expected": "A01.00",
-        "expectedValidationError": "ICD-10 codes for breast cancer fall between range C50–C50.9 (ERR_PRIMARY_ICD_BREAST_RANGE)",
         "postAnalysis": {
           "expected": "A01.00",
           "expectedCount": 0,
@@ -1685,6 +1650,17 @@
         }
       },
       {
+        "id": "field_33",
+        "label": "Validate",
+        "section": "Primary Insurance Information",
+        "selector": "label:has-text('Validate') input, [name='field_33'], [name=''], #validate",
+        "expected": "unchecked",
+        "type": "checkbox",
+        "postAnalysis": {
+          "expected": "unchecked"
+        }
+      },
+      {
         "id": "history_row1_relationship",
         "label": "Family History Row 1 - Relationship",
         "section": "History",
@@ -1863,7 +1839,7 @@
         "label": "Family History Row 4 - Relationship",
         "section": "History",
         "selector": "tbody tr:nth-child(4) td:nth-child(2) input, tr:nth-child(4) td:nth-child(2)",
-        "expected": "",
+        "expected": " ",
         "postAnalysis": {
           "expected": "",
           "expectedCount": 0,
@@ -1897,7 +1873,7 @@
         "label": "Family History Row 4 - Age at Diagnosis",
         "section": "History",
         "selector": "tbody tr:nth-child(4) td:nth-child(5) input, tr:nth-child(4) td:nth-child(5)",
-        "expected": "",
+        "expected": " ",
         "postAnalysis": {
           "expected": "",
           "expectedCount": 0,
@@ -1909,7 +1885,7 @@
         "label": "Family History Row 4 - Relevant Details",
         "section": "History",
         "selector": "tbody tr:nth-child(4) td:nth-child(6) input, tr:nth-child(4) td:nth-child(6)",
-        "expected": "",
+        "expected": " ",
         "postAnalysis": {
           "expected": "",
           "expectedCount": 0,
@@ -1922,7 +1898,6 @@
         "section": "Authorization and Consent Information",
         "selector": "#providerSignature, [name='providerSignature']",
         "expected": "SIGNED",
-        "expectedValidationError": "Validation required",
         "postAnalysis": {
           "expected": "SIGNED",
           "expectedCount": 0,
@@ -1935,7 +1910,6 @@
         "section": "Authorization and Consent Information",
         "selector": "#providerSignatureDate, #providerSignatureDateMmddyyyy, [name='providerSignatureDate']",
         "expected": "31/52/025",
-        "expectedValidationError": "Invalid date",
         "postAnalysis": {
           "expected": "31/52/025",
           "expectedCount": 1,

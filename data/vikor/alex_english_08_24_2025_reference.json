@@ -1,0 +1,1184 @@
+{
+  "patient": "Alex English - 08.24.2025",
+  "document": "Alex English - 08.24.2025",
+  "folder": "Vikor",
+  "application": {
+    "url": "https://demo-docknow.onymos.net/"
+  },
+  "sections": [
+    {
+      "id": "section-sections",
+      "name": "Sections"
+    },
+    {
+      "id": "section-summary",
+      "name": "Summary"
+    },
+    {
+      "id": "section-patient-information",
+      "name": "Patient Information"
+    },
+    {
+      "id": "section-billing-information",
+      "name": "Billing Information"
+    },
+    {
+      "id": "section-patient-consent",
+      "name": "Patient Consent"
+    },
+    {
+      "id": "section-provider-supplied-information",
+      "name": "Provider Supplied Information"
+    },
+    {
+      "id": "section-respira-id",
+      "name": "Respira-ID"
+    },
+    {
+      "id": "section-viral-respira-id",
+      "name": "Viral Respira-ID"
+    },
+    {
+      "id": "section-covid-19",
+      "name": "Covid-19"
+    },
+    {
+      "id": "section-medical-provider-consent",
+      "name": "Medical Provider Consent"
+    }
+  ],
+  "preAnalysis": {
+    "fields": [
+      {
+        "id": "selectOrderingProvider",
+        "label": "selectOrderingProvider",
+        "section": "Patient Information",
+        "selector": "[name=\"selectOrderingProvider\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "patientName",
+        "label": "PATIENT NAME\n*",
+        "section": "Patient Information",
+        "selector": "#patientName",
+        "expected": "Alex English",
+        "postAnalysis": {
+          "expected": "Alex English",
+          "expectedCount": 8,
+          "expectedValues": [
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English"
+          ]
+        }
+      },
+      {
+        "id": "dob",
+        "label": "DOB\n*",
+        "section": "Patient Information",
+        "selector": "#dob",
+        "expected": "03/14/1990",
+        "postAnalysis": {
+          "expected": "03/14/1990",
+          "expectedCount": 2,
+          "expectedValues": [
+            "03/14/1990",
+            "03/14/1990"
+          ]
+        }
+      },
+      {
+        "id": "address",
+        "label": "ADDRESS\n*",
+        "section": "Patient Information",
+        "selector": "#address",
+        "expected": "101 Windneedle Ave",
+        "postAnalysis": {
+          "expected": "101 Windneedle Ave",
+          "expectedCount": 1,
+          "expectedValues": [
+            "101 : Windneedle Avenue"
+          ]
+        }
+      },
+      {
+        "id": "phone",
+        "label": "PHONE\n*",
+        "section": "Patient Information",
+        "selector": "#phone",
+        "expected": "+1 864 555 0190",
+        "postAnalysis": {
+          "expected": "+1 864 555 0190",
+          "expectedCount": 1,
+          "expectedValues": [
+            "(864) 555-0190"
+          ]
+        }
+      },
+      {
+        "id": "city",
+        "label": "CITY\n*",
+        "section": "Patient Information",
+        "selector": "#city",
+        "expected": "Greenville",
+        "postAnalysis": {
+          "expected": "Greenville",
+          "expectedCount": 2,
+          "expectedValues": [
+            "Greenville",
+            "Greenville"
+          ]
+        }
+      },
+      {
+        "id": "state",
+        "label": "STATE\n*",
+        "section": "Patient Information",
+        "selector": "#state",
+        "expected": "SC",
+        "postAnalysis": {
+          "expected": "SC",
+          "expectedCount": 2,
+          "expectedValues": [
+            "SC",
+            "SC"
+          ]
+        }
+      },
+      {
+        "id": "zip",
+        "label": "ZIP\n*",
+        "section": "Patient Information",
+        "selector": "#zip",
+        "expected": "29601",
+        "postAnalysis": {
+          "expected": "29601",
+          "expectedCount": 2,
+          "expectedValues": [
+            "29601",
+            "29601"
+          ]
+        }
+      },
+      {
+        "id": "race",
+        "label": "RACE\n*",
+        "section": "Patient Information",
+        "selector": "#race",
+        "expected": "White",
+        "postAnalysis": {
+          "expected": "White",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "mal",
+        "label": "mal",
+        "section": "Patient Information",
+        "selector": "[name=\"mal\"]",
+        "expected": "checked",
+        "type": "checkbox"
+      },
+      {
+        "id": "femal",
+        "label": "femal",
+        "section": "Patient Information",
+        "selector": "[name=\"femal\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "unknown",
+        "label": "unknown",
+        "section": "Patient Information",
+        "selector": "[name=\"unknown\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "hispanicOrLatino",
+        "label": "hispanicOrLatino",
+        "section": "Patient Information",
+        "selector": "[name=\"hispanicOrLatino\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "nonHispanicOrLatino",
+        "label": "nonHispanicOrLatino",
+        "section": "Patient Information",
+        "selector": "[name=\"nonHispanicOrLatino\"]",
+        "expected": "checked",
+        "type": "checkbox"
+      },
+      {
+        "id": "unknown1",
+        "label": "unknown1",
+        "section": "Patient Information",
+        "selector": "[name=\"unknown1\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "socialSecurityNumber",
+        "label": "SOCIAL SECURITY NUMBER",
+        "section": "Patient Information",
+        "selector": "#socialSecurityNumber",
+        "expected": "123-45-6789",
+        "postAnalysis": {
+          "expected": "123-45-6789",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "insurance",
+        "label": "insurance",
+        "section": "Billing Information",
+        "selector": "[name=\"insurance\"]",
+        "expected": "checked",
+        "type": "checkbox"
+      },
+      {
+        "id": "patientselfPay",
+        "label": "patientselfPay",
+        "section": "Billing Information",
+        "selector": "[name=\"patientselfPay\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "facilityPay",
+        "label": "facilityPay",
+        "section": "Billing Information",
+        "selector": "[name=\"facilityPay\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "primaryInsurance",
+        "label": "Primary Insurance\n*",
+        "section": "Billing Information",
+        "selector": "#primaryInsurance",
+        "expected": "BCBS",
+        "postAnalysis": {
+          "expected": "BlueCross BlueShield",
+          "expectedCount": 3,
+          "expectedValues": [
+            "BlueCross BlueShield",
+            "BlueCross BlueShield",
+            "BlueCross BlueShield"
+          ]
+        }
+      },
+      {
+        "id": "policy",
+        "label": "Policy #\n*",
+        "section": "Billing Information",
+        "selector": "#policy",
+        "expected": "BC-186256",
+        "postAnalysis": {
+          "expected": "BC-186256",
+          "expectedCount": 4,
+          "expectedValues": [
+            "BC-186256",
+            "BC-186256",
+            "BC-186256",
+            "BC-186256"
+          ]
+        }
+      },
+      {
+        "id": "personInsured",
+        "label": "Person Insured\n*",
+        "section": "Billing Information",
+        "selector": "#personInsured",
+        "expected": "Alex English",
+        "postAnalysis": {
+          "expected": "Alex English",
+          "expectedCount": 9,
+          "expectedValues": [
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English"
+          ]
+        }
+      },
+      {
+        "id": "group",
+        "label": "Group #\n*",
+        "section": "Billing Information",
+        "selector": "#group",
+        "expected": "G-77867",
+        "postAnalysis": {
+          "expected": "G-77867",
+          "expectedCount": 4,
+          "expectedValues": [
+            "G-77867",
+            "G-77867",
+            "G-77867",
+            "G-77867"
+          ]
+        }
+      },
+      {
+        "id": "dobOfInsured",
+        "label": "DOB of Insured\n*",
+        "section": "Billing Information",
+        "selector": "#dobOfInsured",
+        "expected": "03/14/1990",
+        "postAnalysis": {
+          "expected": "03/14/1990",
+          "expectedCount": 1,
+          "expectedValues": [
+            "03/14/1990"
+          ]
+        }
+      },
+      {
+        "id": "secondaryInsurance",
+        "label": "Secondary Insurance",
+        "section": "Billing Information",
+        "selector": "#secondaryInsurance",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "Humana",
+          "expectedCount": 1,
+          "expectedValues": [
+            "Humana"
+          ]
+        }
+      },
+      {
+        "id": "policy1",
+        "label": "Policy #",
+        "section": "Billing Information",
+        "selector": "#policy1",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "UHC1337",
+          "expectedCount": 1,
+          "expectedValues": [
+            "UHC1337"
+          ]
+        }
+      },
+      {
+        "id": "personInsured1",
+        "label": "Person Insured",
+        "section": "Billing Information",
+        "selector": "#personInsured1",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "Alex English",
+          "expectedCount": 4,
+          "expectedValues": [
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English"
+          ]
+        }
+      },
+      {
+        "id": "group1",
+        "label": "Group #",
+        "section": "Billing Information",
+        "selector": "#group1",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "567890",
+          "expectedCount": 1,
+          "expectedValues": [
+            "567890"
+          ]
+        }
+      },
+      {
+        "id": "dobOfInsured1",
+        "label": "DOB of Insured",
+        "section": "Billing Information",
+        "selector": "#dobOfInsured1",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "ifPatientIsSelfPayBillMy",
+        "label": "ifPatientIsSelfPayBillMy",
+        "section": "Billing Information",
+        "selector": "[name=\"ifPatientIsSelfPayBillMy\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "nameOnCard",
+        "label": "Name on Card",
+        "section": "Billing Information",
+        "selector": "#nameOnCard",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "acctNumber",
+        "label": "Acct Number",
+        "section": "Billing Information",
+        "selector": "#acctNumber",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "cvc",
+        "label": "CVC",
+        "section": "Billing Information",
+        "selector": "#cvc",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "expiration",
+        "label": "Expiration",
+        "section": "Billing Information",
+        "selector": "#expiration",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "amount",
+        "label": "Amount",
+        "section": "Billing Information",
+        "selector": "#amount",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "initials",
+        "label": "Initials",
+        "section": "Patient Consent",
+        "selector": "#initials",
+        "expected": "SIGNED",
+        "postAnalysis": {
+          "expected": "SIGNED",
+          "expectedCount": 2,
+          "expectedValues": [
+            "SIGNED",
+            "UNSIGNED"
+          ]
+        }
+      },
+      {
+        "id": "patientName1",
+        "label": "PATIENT NAME\n*",
+        "section": "Provider Supplied Information",
+        "selector": "#patientName1",
+        "expected": "Alex English",
+        "postAnalysis": {
+          "expected": "Alex English",
+          "expectedCount": 9,
+          "expectedValues": [
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English",
+            "Alex English"
+          ]
+        }
+      },
+      {
+        "id": "dob1",
+        "label": "DOB\n*",
+        "section": "Provider Supplied Information",
+        "selector": "#dob1",
+        "expected": "03/14/1990",
+        "postAnalysis": {
+          "expected": "03/14/1990",
+          "expectedCount": 1,
+          "expectedValues": [
+            "03/14/1990"
+          ]
+        }
+      },
+      {
+        "id": "collectionDate",
+        "label": "COLLECTION DATE\n*",
+        "section": "Provider Supplied Information",
+        "selector": "#collectionDate",
+        "expected": "08/24/2025",
+        "postAnalysis": {
+          "expected": "08/24/2025",
+          "expectedCount": 1,
+          "expectedValues": [
+            "05/26/2025"
+          ]
+        }
+      },
+      {
+        "id": "male",
+        "label": "male",
+        "section": "Provider Supplied Information",
+        "selector": "[name=\"male\"]",
+        "expected": "checked",
+        "type": "checkbox"
+      },
+      {
+        "id": "female",
+        "label": "female",
+        "section": "Provider Supplied Information",
+        "selector": "[name=\"female\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "unknown2",
+        "label": "unknown2",
+        "section": "Provider Supplied Information",
+        "selector": "[name=\"unknown2\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "providerNotes",
+        "label": "PROVIDER NOTES",
+        "section": "Provider Supplied Information",
+        "selector": "#providerNotes",
+        "expected": "Syntomatic w/ cough × 3 days",
+        "postAnalysis": {
+          "expected": "Syntomatic w/ cough × 3 days",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "allergies",
+        "label": "ALLERGIES",
+        "section": "Provider Supplied Information",
+        "selector": "#allergies",
+        "expected": "NKDA",
+        "postAnalysis": {
+          "expected": "NKDA",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "respiraid",
+        "label": "respiraid",
+        "section": "Respira-ID",
+        "selector": "[name=\"respiraid\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "nasopharyngealSwab",
+        "label": "nasopharyngealSwab",
+        "section": "Respira-ID",
+        "selector": "[name=\"nasopharyngealSwab\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "oropharyngealSwab",
+        "label": "oropharyngealSwab",
+        "section": "Respira-ID",
+        "selector": "[name=\"oropharyngealSwab\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "adenovirus1",
+        "label": "adenovirus1",
+        "section": "Respira-ID",
+        "selector": "[name=\"adenovirus1\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "adenovirus2",
+        "label": "adenovirus2",
+        "section": "Respira-ID",
+        "selector": "[name=\"adenovirus2\"]",
+        "expected": "checked",
+        "type": "checkbox"
+      },
+      {
+        "id": "coronavirusHku1Nl63Oc43",
+        "label": "coronavirusHku1Nl63Oc43",
+        "section": "Respira-ID",
+        "selector": "[name=\"coronavirusHku1Nl63Oc43\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "covid19SarsCov2",
+        "label": "covid19SarsCov2",
+        "section": "Respira-ID",
+        "selector": "[name=\"covid19SarsCov2\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "enterovirusD68",
+        "label": "enterovirusD68",
+        "section": "Respira-ID",
+        "selector": "[name=\"enterovirusD68\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "humanRhinovirus1",
+        "label": "humanRhinovirus1",
+        "section": "Respira-ID",
+        "selector": "[name=\"humanRhinovirus1\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "humanMetapneumovirus",
+        "label": "humanMetapneumovirus",
+        "section": "Respira-ID",
+        "selector": "[name=\"humanMetapneumovirus\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "influenzaAB",
+        "label": "influenzaAB",
+        "section": "Respira-ID",
+        "selector": "[name=\"influenzaAB\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "humanRespiratorySyncytialVirus",
+        "label": "humanRespiratorySyncytialVirus",
+        "section": "Respira-ID",
+        "selector": "[name=\"humanRespiratorySyncytialVirus\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "parainfluenzaVirus",
+        "label": "parainfluenzaVirus",
+        "section": "Respira-ID",
+        "selector": "[name=\"parainfluenzaVirus\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "parainfluenzaVirus4",
+        "label": "parainfluenzaVirus4",
+        "section": "Respira-ID",
+        "selector": "[name=\"parainfluenzaVirus4\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "bordetellaPertussis",
+        "label": "bordetellaPertussis",
+        "section": "Respira-ID",
+        "selector": "[name=\"bordetellaPertussis\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "chlamydophila",
+        "label": "chlamydophila",
+        "section": "Respira-ID",
+        "selector": "[name=\"chlamydophila\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "haemophilusInfluenzae",
+        "label": "haemophilusInfluenzae",
+        "section": "Respira-ID",
+        "selector": "[name=\"haemophilusInfluenzae\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "klebsiellaPneumoniae",
+        "label": "klebsiellaPneumoniae",
+        "section": "Respira-ID",
+        "selector": "[name=\"klebsiellaPneumoniae\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "legionellaPneumophila",
+        "label": "legionellaPneumophila",
+        "section": "Respira-ID",
+        "selector": "[name=\"legionellaPneumophila\"]",
+        "expected": "checked",
+        "type": "checkbox"
+      },
+      {
+        "id": "mycoplasmaPneumoniae",
+        "label": "mycoplasmaPneumoniae",
+        "section": "Respira-ID",
+        "selector": "[name=\"mycoplasmaPneumoniae\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "staphylococcus",
+        "label": "staphylococcus",
+        "section": "Respira-ID",
+        "selector": "[name=\"staphylococcus\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "streptococcus",
+        "label": "streptococcus",
+        "section": "Respira-ID",
+        "selector": "[name=\"streptococcus\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "streptococcusPyogenesGroupA",
+        "label": "streptococcusPyogenesGroupA",
+        "section": "Respira-ID",
+        "selector": "[name=\"streptococcusPyogenesGroupA\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "j029AcutePharyngitis",
+        "label": "j029AcutePharyngitis",
+        "section": "Respira-ID",
+        "selector": "[name=\"j029AcutePharyngitis\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "r0602ShortnessOfBreath",
+        "label": "r0602ShortnessOfBreath",
+        "section": "Respira-ID",
+        "selector": "[name=\"r0602ShortnessOfBreath\"]",
+        "expected": "checked",
+        "type": "checkbox"
+      },
+      {
+        "id": "3069AcuteUpperRespiratoryInfection",
+        "label": "3069AcuteUpperRespiratoryInfection",
+        "section": "Respira-ID",
+        "selector": "[name=\"3069AcuteUpperRespiratoryInfection\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "j189PneumoniaUnspecified",
+        "label": "j189PneumoniaUnspecified",
+        "section": "Respira-ID",
+        "selector": "[name=\"j189PneumoniaUnspecified\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "r051AcuteCough",
+        "label": "r051AcuteCough",
+        "section": "Respira-ID",
+        "selector": "[name=\"r051AcuteCough\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "r509Fever",
+        "label": "r509Fever",
+        "section": "Respira-ID",
+        "selector": "[name=\"r509Fever\"]",
+        "expected": "checked",
+        "type": "checkbox"
+      },
+      {
+        "id": "other",
+        "label": "other",
+        "section": "Respira-ID",
+        "selector": "[name=\"other\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "otherText",
+        "label": "Other Text",
+        "section": "Respira-ID",
+        "selector": "#otherText",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "j45991CoughVariantAsthma",
+        "label": "j45991CoughVariantAsthma",
+        "section": "Respira-ID",
+        "selector": "[name=\"j45991CoughVariantAsthma\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "j8489OtherSpecifiedInterstitial",
+        "label": "j8489OtherSpecifiedInterstitial",
+        "section": "Respira-ID",
+        "selector": "[name=\"j8489OtherSpecifiedInterstitial\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "j8410PulmonaryFibrosisUnspec",
+        "label": "j8410PulmonaryFibrosisUnspec",
+        "section": "Respira-ID",
+        "selector": "[name=\"j8410PulmonaryFibrosisUnspec\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "z03818EncounterForObservation",
+        "label": "z03818EncounterForObservation",
+        "section": "Respira-ID",
+        "selector": "[name=\"z03818EncounterForObservation\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "other2",
+        "label": "other2",
+        "section": "Respira-ID",
+        "selector": "[name=\"other2\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "otherText1",
+        "label": "Other Text",
+        "section": "Respira-ID",
+        "selector": "#otherText1",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "viralRespiraid",
+        "label": "viralRespiraid",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"viralRespiraid\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "nasopharyngealSwab1",
+        "label": "nasopharyngealSwab1",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"nasopharyngealSwab1\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "oropharyngealSwab1",
+        "label": "oropharyngealSwab1",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"oropharyngealSwab1\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "viralRespiraid1",
+        "label": "viralRespiraid1",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"viralRespiraid1\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "nosopharyngealSwab",
+        "label": "nosopharyngealSwab",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"nosopharyngealSwab\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "oropharyngealSwab2",
+        "label": "oropharyngealSwab2",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"oropharyngealSwab2\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "j029AcutePharyngitis1",
+        "label": "j029AcutePharyngitis1",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"j029AcutePharyngitis1\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "r0602ShortnessOfBreath1",
+        "label": "r0602ShortnessOfBreath1",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"r0602ShortnessOfBreath1\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "j069AcuteUpperRespiratoryInfection",
+        "label": "j069AcuteUpperRespiratoryInfection",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"j069AcuteUpperRespiratoryInfection\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "r051AcuteCough1",
+        "label": "r051AcuteCough1",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"r051AcuteCough1\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "other1",
+        "label": "other1",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"other1\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "otherText2",
+        "label": "Other Text",
+        "section": "Viral Respira-ID",
+        "selector": "#otherText2",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "j189PneumoniaUnspecified1",
+        "label": "j189PneumoniaUnspecified1",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"j189PneumoniaUnspecified1\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "j129ViralPneumoniaUnspecified",
+        "label": "j129ViralPneumoniaUnspecified",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"j129ViralPneumoniaUnspecified\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "r509Fever1",
+        "label": "r509Fever1",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"r509Fever1\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "203818EncounterForObservation",
+        "label": "203818EncounterForObservation",
+        "section": "Viral Respira-ID",
+        "selector": "[name=\"203818EncounterForObservation\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "covid19CoronavirusSarscov2",
+        "label": "covid19CoronavirusSarscov2",
+        "section": "Covid-19",
+        "selector": "[name=\"covid19CoronavirusSarscov2\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "nasopharyngealSwab2",
+        "label": "nasopharyngealSwab2",
+        "section": "Covid-19",
+        "selector": "[name=\"nasopharyngealSwab2\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "oropharyngealSwab3",
+        "label": "oropharyngealSwab3",
+        "section": "Covid-19",
+        "selector": "[name=\"oropharyngealSwab3\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "z20822ContactWithAndSuspected",
+        "label": "z20822ContactWithAndSuspected",
+        "section": "Covid-19",
+        "selector": "[name=\"z20822ContactWithAndSuspected\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "r051AcuteCough2",
+        "label": "r051AcuteCough2",
+        "section": "Covid-19",
+        "selector": "[name=\"r051AcuteCough2\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "r509FeverUnspecified",
+        "label": "r509FeverUnspecified",
+        "section": "Covid-19",
+        "selector": "[name=\"r509FeverUnspecified\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "j029AcutePharyngitis2",
+        "label": "j029AcutePharyngitis2",
+        "section": "Covid-19",
+        "selector": "[name=\"j029AcutePharyngitis2\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "r0602ShortnessOfBreath2",
+        "label": "r0602ShortnessOfBreath2",
+        "section": "Covid-19",
+        "selector": "[name=\"r0602ShortnessOfBreath2\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "r0781Pleurodynia",
+        "label": "r0781Pleurodynia",
+        "section": "Covid-19",
+        "selector": "[name=\"r0781Pleurodynia\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "j129ViralPneumoniaUnspecified1",
+        "label": "j129ViralPneumoniaUnspecified1",
+        "section": "Covid-19",
+        "selector": "[name=\"j129ViralPneumoniaUnspecified1\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "other3",
+        "label": "other3",
+        "section": "Covid-19",
+        "selector": "[name=\"other3\"]",
+        "expected": "unchecked",
+        "type": "checkbox"
+      },
+      {
+        "id": "otherText3",
+        "label": "Other Text",
+        "section": "Covid-19",
+        "selector": "#otherText3",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "medicalProviderSignature",
+        "label": "MEDICAL PROVIDER SIGNATURE*\n*",
+        "section": "Medical Provider Consent",
+        "selector": "#medicalProviderSignature",
+        "expected": "SIGNED",
+        "postAnalysis": {
+          "expected": "SIGNED",
+          "expectedCount": 2,
+          "expectedValues": [
+            "SIGNED",
+            "UNSIGNED"
+          ]
+        }
+      },
+      {
+        "id": "date",
+        "label": "DATE",
+        "section": "Medical Provider Consent",
+        "selector": "#date",
+        "expected": "03/20/1990",
+        "postAnalysis": {
+          "expected": "03/20/1990",
+          "expectedCount": 1,
+          "expectedValues": [
+            "03/03/2025"
+          ]
+        }
+      }
+    ]
+  }
+}

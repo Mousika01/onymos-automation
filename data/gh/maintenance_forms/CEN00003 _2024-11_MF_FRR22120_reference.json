@@ -1,0 +1,13 @@
+{
+  "patient": "CEN00003 2024-11 MF FRR22120",
+  "document": "CEN00003 2024-11 MF FRR22120",
+  "folder": "GH",
+  "subfolder": "maintenance forms",
+  "application": {
+    "url": "https://demo-docknow.onymos.net/"
+  },
+  "sections": [],
+  "preAnalysis": {
+    "fields": []
+  }
+}

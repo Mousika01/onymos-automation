@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocKnow Verification Report — Order Form for Demo</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --pass-bg: #ecfdf5;
+      --pass-border: #86efac;
+      --pass-text: #15803d;
+      --fail-bg: #fef2f2;
+      --fail-border: #fca5a5;
+      --fail-text: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .header h1 { margin: 0 0 6px 0; font-size: 22px; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .kpi-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-value { font-size: 26px; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { font-size: 13px; margin-top: 4px; }
+    .pass-text { color: var(--pass-text); font-weight: 600; }
+    .fail-text { color: var(--fail-text); font-weight: 600; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-lg { padding: 8px 16px; font-size: 14px; }
+    .badge-pass { background: var(--pass-bg); color: var(--pass-text); border: 1px solid var(--pass-border); }
+    .badge-fail { background: var(--fail-bg); color: var(--fail-text); border: 1px solid var(--fail-border); }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #filter-all:checked ~ .toolbar label[for="filter-all"],
+    #filter-fail:checked ~ .toolbar label[for="filter-fail"],
+    #filter-pass:checked ~ .toolbar label[for="filter-pass"] {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    #filter-fail:checked ~ .report-sections .filter-item[data-status="pass"],
+    #filter-pass:checked ~ .report-sections .filter-item[data-status="fail"] {
+      display: none !important;
+    }
+    #filter-fail:checked ~ .report-sections .form-sections-card[data-has-fail="false"] {
+      display: none !important;
+    }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    .section-card h2 { margin: 0 0 14px 0; font-size: 17px; }
+    .section-group { margin-bottom: 22px; }
+    .section-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-group-header h3 { margin: 0; font-size: 15px; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; font-size: 12px; text-transform: uppercase; color: #334155; }
+    tr.row-pass { background: #ffffff; }
+    tr.row-fail { background: var(--fail-bg); }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+    .sub-id { font-size: 11px; color: var(--muted); }
+    .reason-text { color: var(--fail-text); font-size: 12px; font-weight: 500; }
+    .alert-chip { margin-top: 4px; font-size: 11px; color: #b45309; background: #fef3c7; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+    .post-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card-pass { border-left: 5px solid #16a34a; background: #fafffc; }
+    .card-fail { border-left: 5px solid #dc2626; background: var(--fail-bg); }
+    .post-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+    .index-chip { background: #e2e8f0; padding: 2px 7px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-right: 6px; }
+    .post-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .metric-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 13px;
+    }
+    .metric-pass { border-color: var(--pass-border); }
+    .metric-fail { border-color: var(--fail-border); background: #fff5f5; }
+    .metric-label { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .mini-table th, .mini-table td { padding: 6px 10px; font-size: 12px; }
+    .reason-banner {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #fee2e2;
+      color: var(--fail-text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    details summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+    .terminal-log {
+      margin-top: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 8px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12px;
+      max-height: 450px;
+      overflow: auto;
+    }
+    .log-line { white-space: pre-wrap; }
+    .log-pass { color: #4ade80; font-weight: 600; }
+    .log-fail { color: #f87171; font-weight: 700; }
+    .log-head { color: #38bdf8; font-weight: 600; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>DocKnow Verification Report — Order Form for Demo</h1>
+        <div class="meta">
+          Document: <strong>Order Form for Demo</strong> &nbsp;|&nbsp;
+          Folder: <strong>NurseDx &gt; Kareo</strong> &nbsp;|&nbsp;
+          Generated: 2026-12-04T07:20:32.230Z
+        </div>
+      </div>
+      <div>
+        <span class="badge badge-lg badge-pass">✅ ALL CHECKS PASSED</span>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="kpi">
+        <div class="kpi-title">Overall Result</div>
+        <div class="kpi-value pass-text">53 / 53</div>
+        <div class="kpi-sub"><span class="pass-text">✅ 53 Passed</span> &nbsp; <span class="fail-text">❌ 0 Failed</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-title">Pre-Analysis Fields</div>
+        <div class="kpi-value">53</div>
+        <div class="kpi-sub"><span class="pass-text">✅ 53 Passed</span> &nbsp; <span class="fail-text">❌ 0 Failed</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-title">Post-Analysis (Magic Wand)</div>
+        <div class="kpi-value">0</div>
+        <div class="kpi-sub"><span class="pass-text">✅ 0 Passed</span> &nbsp; <span class="fail-text">❌ 0 Failed</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-title">Form Sections Loaded</div>
+        <div class="kpi-value">8 / 8</div>
+        <div class="kpi-sub">Supporting Docs Detected: <strong>0</strong></div>
+      </div>
+    </div>
+
+    <input class="filter-radio" type="radio" name="report-filter" id="filter-all" checked onchange="syncFilterGroups()" />
+    <input class="filter-radio" type="radio" name="report-filter" id="filter-fail" onchange="syncFilterGroups()" />
+    <input class="filter-radio" type="radio" name="report-filter" id="filter-pass" onchange="syncFilterGroups()" />
+
+    <div class="toolbar">
+      <strong>Filter Results:</strong>
+      <label class="btn" for="filter-all">All (53)</label>
+      <label class="btn" for="filter-fail">❌ Failed Only (0)</label>
+      <label class="btn" for="filter-pass">✅ Passed Only (53)</label>
+    </div>
+
+    <div class="report-sections">
+      
+      <div class="section-card form-sections-card" data-has-fail="false">
+        <h2>Form Sections</h2>
+        <table>
+          <thead><tr><th>#</th><th>Section</th><th>ID</th><th>Status</th></tr></thead>
+          <tbody>
+        <tr class="row-pass">
+          <td>1</td>
+          <td><strong>Sections</strong></td>
+          <td><code>section-sections</code></td>
+          <td><span class="badge badge-pass">✅ LOADED</span></td>
+        </tr>
+        <tr class="row-pass">
+          <td>2</td>
+          <td><strong>Summary</strong></td>
+          <td><code>section-summary</code></td>
+          <td><span class="badge badge-pass">✅ LOADED</span></td>
+        </tr>
+        <tr class="row-pass">
+          <td>3</td>
+          <td><strong>Provider Information</strong></td>
+          <td><code>section-provider-information</code></td>
+          <td><span class="badge badge-pass">✅ LOADED</span></td>
+        </tr>
+        <tr class="row-pass">
+          <td>4</td>
+          <td><strong>Specimen/Physician Information</strong></td>
+          <td><code>section-specimen-physician-information</code></td>
+          <td><span class="badge badge-pass">✅ LOADED</span></td>
+        </tr>
+        <tr class="row-pass">
+          <td>5</td>
+          <td><strong>Patient Information</strong></td>
+          <td><code>section-patient-information</code></td>
+          <td><span class="badge badge-pass">✅ LOADED</span></td>
+        </tr>
+        <tr class="row-pass">
+          <td>6</td>
+          <td><strong>Billing Information</strong></td>
+          <td><code>section-billing-information</code></td>
+          <td><span class="badge badge-pass">✅ LOADED</span></td>
+        </tr>
+        <tr class="row-pass">
+          <td>7</td>
+          <td><strong>Guarantor Information</strong></td>
+          <td><code>section-guarantor-information</code></td>
+          <td><span class="badge badge-pass">✅ LOADED</span></td>
+        </tr>
+        <tr class="row-pass">
+          <td>8</td>
+          <td><strong>Order Information</strong></td>
+          <td><code>section-order-information</code></td>
+          <td><span class="badge badge-pass">✅ LOADED</span></td>
+        </tr></tbody>
+        </table>
+      </div>
+
+      
+      <div class="section-card filterable-card">
+        <h2>Pre-Analysis Field Validation (By Section)</h2>
+        
+        <div class="section-group">
+          <div class="section-group-header">
+            <h3>Provider Information</h3>
+            <span class="badge badge-pass">✅ 3 / 3 Passed</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>#</th><th>Field</th><th>Expected</th><th>Actual</th><th>Status</th><th>Reason</th></tr>
+            </thead>
+            <tbody>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>1</td>
+              <td><strong>Provider Name</strong><div class="sub-id">#providerName</div></td>
+              <td><code>Vista Roseville</code></td>
+              <td><code>Vista Roseville</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>2</td>
+              <td><strong>Provider Address</strong><div class="sub-id">#providerAddress</div></td>
+              <td><code>100 Sterling Ct</code></td>
+              <td><code>100 Sterling Ct</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>3</td>
+              <td><strong>Provider Phone</strong><div class="sub-id">#providerPhone</div></td>
+              <td><code>+19257081901</code></td>
+              <td><code>+19257081901</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr></tbody>
+          </table>
+        </div>
+        <div class="section-group">
+          <div class="section-group-header">
+            <h3>Specimen/Physician Information</h3>
+            <span class="badge badge-pass">✅ 7 / 7 Passed</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>#</th><th>Field</th><th>Expected</th><th>Actual</th><th>Status</th><th>Reason</th></tr>
+            </thead>
+            <tbody>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>1</td>
+              <td><strong>Order Date</strong><div class="sub-id">#physicianOrderDate</div></td>
+              <td><code>09/09/2025</code></td>
+              <td><code>09/09/2025</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>2</td>
+              <td><strong>Test Date</strong><div class="sub-id">#physicianTestDate</div></td>
+              <td><code>09/09/2025</code></td>
+              <td><code>09/09/2025</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>3</td>
+              <td><strong>Ordering Physician</strong><div class="sub-id">#physicianOrderingPhysician</div></td>
+              <td><code>MOHAMMED UMER WARIS</code></td>
+              <td><code>MOHAMMED UMER WARIS</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>4</td>
+              <td><strong>Lab Reference #</strong><div class="sub-id">#physicianLabReference</div></td>
+              <td><code>35648612</code></td>
+              <td><code>35648612</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>5</td>
+              <td><strong>NPI</strong><div class="sub-id">#physicianNpi</div></td>
+              <td><code>-</code></td>
+              <td><code>-</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>6</td>
+              <td><strong>Practice Phone</strong><div class="sub-id">#physicianPhone</div></td>
+              <td><code>(855) 434 - 7763</code></td>
+              <td><code>(855) 434 - 7763</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>7</td>
+              <td><strong>Practice Fax</strong><div class="sub-id">#physicianFax</div></td>
+              <td><code>+19492815550</code></td>
+              <td><code>+19492815550</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr></tbody>
+          </table>
+        </div>
+        <div class="section-group">
+          <div class="section-group-header">
+            <h3>Patient Information</h3>
+            <span class="badge badge-pass">✅ 10 / 10 Passed</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>#</th><th>Field</th><th>Expected</th><th>Actual</th><th>Status</th><th>Reason</th></tr>
+            </thead>
+            <tbody>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>1</td>
+              <td><strong>Patient Name</strong><div class="sub-id">#patientName</div></td>
+              <td><code>Mustafa Smith</code></td>
+              <td><code>Mustafa Smith</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>2</td>
+              <td><strong>DoB</strong><div class="sub-id">#patientDob</div></td>
+              <td><code>03/05/1960</code></td>
+              <td><code>03/05/1960</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>3</td>
+              <td><strong>Gender</strong><div class="sub-id">#patientGender</div></td>
+              <td><code>M</code></td>
+              <td><code>M</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>4</td>
+              <td><strong>Patient ID</strong><div class="sub-id">#patientId</div></td>
+              <td><code>123456789</code></td>
+              <td><code>123456789</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>5</td>
+              <td><strong>SSN</strong><div class="sub-id">#patientSsn</div></td>
+              <td><code>-</code></td>
+              <td><code>-</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>6</td>
+              <td><strong>Address</strong><div class="sub-id">#patientAddress</div></td>
+              <td><code>124 Imaginary Lane</code></td>
+              <td><code>124 Imaginary Lane</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>7</td>
+              <td><strong>City, State, ZIP</strong><div class="sub-id">#patientCityStateZip</div></td>
+              <td><code>Roseville, CA 95661</code></td>
+              <td><code>Roseville, CA 95661</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>8</td>
+              <td><strong>Mobile Phone</strong><div class="sub-id">#patientMobilePhone</div></td>
+              <td><code>(945) 123-5890</code></td>
+              <td><code>(945) 123-5890</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>9</td>
+              <td><strong>Home Phone</strong><div class="sub-id">#patientHomePhone</div></td>
+              <td><code>(945) 123-3903</code></td>
+              <td><code>(945) 123-3903</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>10</td>
+              <td><strong>Work Phone</strong><div class="sub-id">#patientWorkPhone</div></td>
+              <td><code>-</code></td>
+              <td><code>-</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr></tbody>
+          </table>
+        </div>
+        <div class="section-group">
+          <div class="section-group-header">
+            <h3>Billing Information</h3>
+            <span class="badge badge-pass">✅ 18 / 18 Passed</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>#</th><th>Field</th><th>Expected</th><th>Actual</th><th>Status</th><th>Reason</th></tr>
+            </thead>
+            <tbody>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>1</td>
+              <td><strong>Primary Ins. Code</strong><div class="sub-id">#billlingPrimaryInsCode</div></td>
+              <td><code>413</code></td>
+              <td><code>413</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>2</td>
+              <td><strong>Primary Ins. Name</strong><div class="sub-id">#billingPrimaryName</div></td>
+              <td><code>Southern Medicare</code></td>
+              <td><code>Southern Medicare</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>3</td>
+              <td><strong>Address</strong><div class="sub-id">#billingPrimaryAddress</div></td>
+              <td><code>PO Box 1051</code></td>
+              <td><code>PO Box 1051</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>4</td>
+              <td><strong>City, State, ZIP</strong><div class="sub-id">#billingPrimaryCityStateZip</div></td>
+              <td><code>Augusta,GA, 30903-1051</code></td>
+              <td><code>Augusta,GA, 30903-1051</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>5</td>
+              <td><strong>Worker&#39;s Comp</strong><div class="sub-id">#billingPrimaryWorkersComp</div></td>
+              <td><code>No</code></td>
+              <td><code>No</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>6</td>
+              <td><strong>Policy #</strong><div class="sub-id">#billingPrimaryPolicy</div></td>
+              <td><code>1XF9XX9XX99</code></td>
+              <td><code>1XF9XX9XX99</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>7</td>
+              <td><strong>Group #</strong><div class="sub-id">#billingPrimaryGroup</div></td>
+              <td><code>-</code></td>
+              <td><code>-</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>8</td>
+              <td><strong>Emp/Group Name</strong><div class="sub-id">#billingPrimaryGroupName</div></td>
+              <td><code>-</code></td>
+              <td><code>-</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>9</td>
+              <td><strong>Insured</strong><div class="sub-id">#billingPrimaryInsured</div></td>
+              <td><code>Mustafa Smith</code></td>
+              <td><code>Mustafa Smith</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>10</td>
+              <td><strong>Secondary Ins. Code</strong><div class="sub-id">#billingSecondaryInsCode</div></td>
+              <td><code>244</code></td>
+              <td><code>244</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>11</td>
+              <td><strong>Secondary Ins. Name</strong><div class="sub-id">#billingSecondaryName</div></td>
+              <td><code>Northern Medicare</code></td>
+              <td><code>Northern Medicare</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>12</td>
+              <td><strong>Address</strong><div class="sub-id">#billingSecondaryAddress</div></td>
+              <td><code>PO Box 6774</code></td>
+              <td><code>PO Box 6774</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>13</td>
+              <td><strong>City, State, ZIP</strong><div class="sub-id">#billingSecondaryCityStateZip</div></td>
+              <td><code>Fargo,ND, 58108-6774</code></td>
+              <td><code>Fargo,ND, 58108-6774</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>14</td>
+              <td><strong>Worker&#39;s Comp</strong><div class="sub-id">#billingSecondaryWorkersComp</div></td>
+              <td><code>No</code></td>
+              <td><code>No</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>15</td>
+              <td><strong>Policy #</strong><div class="sub-id">#billingSecondaryPolicy</div></td>
+              <td><code>1XF9XX9XX99</code></td>
+              <td><code>1XF9XX9XX99</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>16</td>
+              <td><strong>Group #</strong><div class="sub-id">#billingSecondaryGroup</div></td>
+              <td><code>-</code></td>
+              <td><code>-</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>17</td>
+              <td><strong>Emp/Group Name</strong><div class="sub-id">#billingSecondaryGroupName</div></td>
+              <td><code>-</code></td>
+              <td><code>-</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>18</td>
+              <td><strong>Insured</strong><div class="sub-id">#billingSecondaryInsured</div></td>
+              <td><code>MUSTAFA SMITH</code></td>
+              <td><code>MUSTAFA SMITH</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr></tbody>
+          </table>
+        </div>
+        <div class="section-group">
+          <div class="section-group-header">
+            <h3>Guarantor Information</h3>
+            <span class="badge badge-pass">✅ 5 / 5 Passed</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>#</th><th>Field</th><th>Expected</th><th>Actual</th><th>Status</th><th>Reason</th></tr>
+            </thead>
+            <tbody>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>1</td>
+              <td><strong>Name</strong><div class="sub-id">#guarantorName</div></td>
+              <td><code>MUSTAFA SMITH</code></td>
+              <td><code>MUSTAFA SMITH</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>2</td>
+              <td><strong>Address</strong><div class="sub-id">#guarantorAddress</div></td>
+              <td><code>124 Imaginary Lane</code></td>
+              <td><code>124 Imaginary Lane</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>3</td>
+              <td><strong>City, State, ZIP</strong><div class="sub-id">#guarantorCityStateZip</div></td>
+              <td><code>Roseville, CA 95661</code></td>
+              <td><code>Roseville, CA 95661</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>4</td>
+              <td><strong>Relationship</strong><div class="sub-id">#guarantorRelationship</div></td>
+              <td><code>Self</code></td>
+              <td><code>Self</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>5</td>
+              <td><strong>Phone</strong><div class="sub-id">#guarantorPhone</div></td>
+              <td><code>(945) 123-5890</code></td>
+              <td><code>(945) 123-5890</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr></tbody>
+          </table>
+        </div>
+        <div class="section-group">
+          <div class="section-group-header">
+            <h3>Order Information</h3>
+            <span class="badge badge-pass">✅ 10 / 10 Passed</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>#</th><th>Field</th><th>Expected</th><th>Actual</th><th>Status</th><th>Reason</th></tr>
+            </thead>
+            <tbody>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>1</td>
+              <td><strong>Fasting</strong><div class="sub-id">#orderInformationFasting</div></td>
+              <td><code>Yes / No</code></td>
+              <td><code>Yes / No</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>2</td>
+              <td><strong>Collect at Draw Site</strong><div class="sub-id">#orderInformationCollectAtDrawSite</div></td>
+              <td><code>Yes / No</code></td>
+              <td><code>Yes / No</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>3</td>
+              <td><strong>ICD Codes</strong><div class="sub-id">#orderInformationIcdCodes</div></td>
+              <td><code>R79.89, R79.9</code></td>
+              <td><code>R79.89, R79.9</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>4</td>
+              <td><strong>ICD Code Descriptions</strong><div class="sub-id">#orderInformationIcdCodeDescriptions</div></td>
+              <td><code>R79.89: Other specified abnormal findings of blood chemistry, R79.9: Abnormal finding of blood chemistry, unspecified</code></td>
+              <td><code>R79.89: Other specified abnormal findings of blood chemistry, R79.9: Abnormal finding of blood chemistry, unspecified</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>5</td>
+              <td><strong>Order Information Status</strong><div class="sub-id">#orderInformationStatus</div></td>
+              <td><code>Routine</code></td>
+              <td><code>Routine</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>6</td>
+              <td><strong>Order Information Name</strong><div class="sub-id">#orderInformationName</div></td>
+              <td><code>LH TSH</code></td>
+              <td><code>LH TSH</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>7</td>
+              <td><strong>Authorizing Signature</strong><div class="sub-id">#authorizingSignature</div></td>
+              <td><code>the</code></td>
+              <td><code>the</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>8</td>
+              <td><strong>Date</strong><div class="sub-id">#authorizingSignatureDate</div></td>
+              <td><code>09/08/2025</code></td>
+              <td><code>09/08/2025</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>9</td>
+              <td><strong>Patient Signature</strong><div class="sub-id">#patientSignature</div></td>
+              <td><code>UNSIGNED</code></td>
+              <td><code>UNSIGNED</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>10</td>
+              <td><strong>Date</strong><div class="sub-id">#patientSignatureDate</div></td>
+              <td><code>[BLANK / EMPTY]</code></td>
+              <td><code>[BLANK / EMPTY]</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      
+    </div>
+
+    
+    <div class="section-card">
+      <details>
+        <summary>Full Execution Log (277 lines — Pass/Fail highlighted)</summary>
+        <div class="terminal-log"><div class="log-line log-head">
+######################################################################</div>
+<div class="log-line">  STARTING PATIENT VERIFICATION: ORDER FORM FOR DEMO</div>
+<div class="log-line log-head">######################################################################</div>
+<div class="log-line">[CONFIG] Reference File : Order_Form_for_Demo_reference.json</div>
+<div class="log-line">[CONFIG] Patient Target : Order Form for Demo</div>
+<div class="log-line">[CONFIG] Document       : Order Form for Demo</div>
+<div class="log-line">[CONFIG] Folder         : NurseDx</div>
+<div class="log-line">[CONFIG] Pre-Analysis   : 53 active fields (0 temporarily commented out)</div>
+<div class="log-line">[CONFIG] Post-Analysis  : None (Pre-Analysis only mode)</div>
+<div class="log-line log-head">======================================================================
+</div>
+<div class="log-line log-head">[STEP 1] Returning to Document Center for next patient...</div>
+<div class="log-line log-head">
+[STEP 2] Locating folder and patient document...</div>
+<div class="log-line">[SETTINGS] Checking and pinning folder: &quot;NurseDx&quot;</div>
+<div class="log-line">[SETTINGS] &quot;NurseDx&quot; is already pinned.</div>
+<div class="log-line">[SETTINGS] &quot;NurseDx&quot; is confirmed pinned.</div>
+<div class="log-line">[DOC CENTER] Opening folder: &quot;NurseDx&quot;</div>
+<div class="log-line">[DOC CENTER] Opening subfolder: &quot;Kareo&quot;</div>
+<div class="log-line log-head">
+[STEP 3] Opening document for &quot;Order Form for Demo&quot;...</div>
+<div class="log-line">[DOC CENTER] Locating row for &quot;Order Form for Demo&quot; (Action config: {})...</div>
+<div class="log-line">[DOC CENTER] Row matched using selector: //tr[contains(., &quot;Order Form for Demo&quot;) and not(contains(., &quot;Commonwell&quot;))]</div>
+<div class="log-line">[DOC CENTER] Clicking Analyze Flare icon for &quot;Order Form for Demo&quot;...</div>
+<div class="log-line">[DOC CENTER] Document view opened.</div>
+<div class="log-line log-head">
+[STEP 4] Clicking &quot;Digitize this Form&quot;...</div>
+<div class="log-line">[DOC VIEW] Waiting for &quot;Digitize this Form&quot; button...</div>
+<div class="log-line">[DOC VIEW] Clicking &quot;Digitize this Form&quot;...</div>
+<div class="log-line">[DOC VIEW] Digitized Form view loaded successfully!</div>
+<div class="log-line log-head">
+[STEP 5] Validating form sections...</div>
+<div class="log-line">
+[UC03 / SECTIONS] Validating section headers and structure...</div>
+<div class="log-line">  1. Section: &quot;Sections&quot; (Loaded: true)</div>
+<div class="log-line">  2. Section: &quot;Summary&quot; (Loaded: true)</div>
+<div class="log-line">  3. Section: &quot;Provider Information&quot; (Loaded: true)</div>
+<div class="log-line">  4. Section: &quot;Specimen/Physician Information&quot; (Loaded: true)</div>
+<div class="log-line">  5. Section: &quot;Patient Information&quot; (Loaded: true)</div>
+<div class="log-line">  6. Section: &quot;Billing Information&quot; (Loaded: true)</div>
+<div class="log-line">  7. Section: &quot;Guarantor Information&quot; (Loaded: true)</div>
+<div class="log-line">  8. Section: &quot;Order Information&quot; (Loaded: true)</div>
+<div class="log-line log-head">
+[STEP 6] Validating Pre-Analysis Form Fields...</div>
+<div class="log-line">
+[PRE-ANALYSIS VALIDATION] (UC04, UC05, UC06, UC07) Checking initial fields before Magic Wand...</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  SECTION: PROVIDER INFORMATION</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line log-pass">  1. Field: &quot;Provider Name&quot; (ID: #providerName) [PASS]</div>
+<div class="log-line">     Expected : &quot;Vista Roseville&quot;</div>
+<div class="log-line">     Actual   : &quot;Vista Roseville&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  2. Field: &quot;Provider Address&quot; (ID: #providerAddress) [PASS]</div>
+<div class="log-line">     Expected : &quot;100 Sterling Ct&quot;</div>
+<div class="log-line">     Actual   : &quot;100 Sterling Ct&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  3. Field: &quot;Provider Phone&quot; (ID: #providerPhone) [PASS]</div>
+<div class="log-line">     Expected : &quot;+19257081901&quot;</div>
+<div class="log-line">     Actual   : &quot;+19257081901&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  SECTION: SPECIMEN/PHYSICIAN INFORMATION</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line log-pass">  1. Field: &quot;Order Date&quot; (ID: #physicianOrderDate) [PASS]</div>
+<div class="log-line">     Expected : &quot;09/09/2025&quot;</div>
+<div class="log-line">     Actual   : &quot;09/09/2025&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  2. Field: &quot;Test Date&quot; (ID: #physicianTestDate) [PASS]</div>
+<div class="log-line">     Expected : &quot;09/09/2025&quot;</div>
+<div class="log-line">     Actual   : &quot;09/09/2025&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  3. Field: &quot;Ordering Physician&quot; (ID: #physicianOrderingPhysician) [PASS]</div>
+<div class="log-line">     Expected : &quot;MOHAMMED UMER WARIS&quot;</div>
+<div class="log-line">     Actual   : &quot;MOHAMMED UMER WARIS&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  4. Field: &quot;Lab Reference #&quot; (ID: #physicianLabReference) [PASS]</div>
+<div class="log-line">     Expected : &quot;35648612&quot;</div>
+<div class="log-line">     Actual   : &quot;35648612&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  5. Field: &quot;NPI&quot; (ID: #physicianNpi) [PASS]</div>
+<div class="log-line">     Expected : &quot;-&quot;</div>
+<div class="log-line">     Actual   : &quot;-&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  6. Field: &quot;Practice Phone&quot; (ID: #physicianPhone) [PASS]</div>
+<div class="log-line">     Expected : &quot;(855) 434 - 7763&quot;</div>
+<div class="log-line">     Actual   : &quot;(855) 434 - 7763&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  7. Field: &quot;Practice Fax&quot; (ID: #physicianFax) [PASS]</div>
+<div class="log-line">     Expected : &quot;+19492815550&quot;</div>
+<div class="log-line">     Actual   : &quot;+19492815550&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  SECTION: PATIENT INFORMATION</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line log-pass">  1. Field: &quot;Patient Name&quot; (ID: #patientName) [PASS]</div>
+<div class="log-line">     Expected : &quot;Mustafa Smith&quot;</div>
+<div class="log-line">     Actual   : &quot;Mustafa Smith&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  2. Field: &quot;DoB&quot; (ID: #patientDob) [PASS]</div>
+<div class="log-line">     Expected : &quot;03/05/1960&quot;</div>
+<div class="log-line">     Actual   : &quot;03/05/1960&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  3. Field: &quot;Gender&quot; (ID: #patientGender) [PASS]</div>
+<div class="log-line">     Expected : &quot;M&quot;</div>
+<div class="log-line">     Actual   : &quot;M&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  4. Field: &quot;Patient ID&quot; (ID: #patientId) [PASS]</div>
+<div class="log-line">     Expected : &quot;123456789&quot;</div>
+<div class="log-line">     Actual   : &quot;123456789&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  5. Field: &quot;SSN&quot; (ID: #patientSsn) [PASS]</div>
+<div class="log-line">     Expected : &quot;-&quot;</div>
+<div class="log-line">     Actual   : &quot;-&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  6. Field: &quot;Address&quot; (ID: #patientAddress) [PASS]</div>
+<div class="log-line">     Expected : &quot;124 Imaginary Lane&quot;</div>
+<div class="log-line">     Actual   : &quot;124 Imaginary Lane&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  7. Field: &quot;City, State, ZIP&quot; (ID: #patientCityStateZip) [PASS]</div>
+<div class="log-line">     Expected : &quot;Roseville, CA 95661&quot;</div>
+<div class="log-line">     Actual   : &quot;Roseville, CA 95661&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  8. Field: &quot;Mobile Phone&quot; (ID: #patientMobilePhone) [PASS]</div>
+<div class="log-line">     Expected : &quot;(945) 123-5890&quot;</div>
+<div class="log-line">     Actual   : &quot;(945) 123-5890&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  9. Field: &quot;Home Phone&quot; (ID: #patientHomePhone) [PASS]</div>
+<div class="log-line">     Expected : &quot;(945) 123-3903&quot;</div>
+<div class="log-line">     Actual   : &quot;(945) 123-3903&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  10. Field: &quot;Work Phone&quot; (ID: #patientWorkPhone) [PASS]</div>
+<div class="log-line">     Expected : &quot;-&quot;</div>
+<div class="log-line">     Actual   : &quot;-&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  SECTION: BILLING INFORMATION</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line log-pass">  1. Field: &quot;Primary Ins. Code&quot; (ID: #billlingPrimaryInsCode) [PASS]</div>
+<div class="log-line">     Expected : &quot;413&quot;</div>
+<div class="log-line">     Actual   : &quot;413&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  2. Field: &quot;Primary Ins. Name&quot; (ID: #billingPrimaryName) [PASS]</div>
+<div class="log-line">     Expected : &quot;Southern Medicare&quot;</div>
+<div class="log-line">     Actual   : &quot;Southern Medicare&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  3. Field: &quot;Address&quot; (ID: #billingPrimaryAddress) [PASS]</div>
+<div class="log-line">     Expected : &quot;PO Box 1051&quot;</div>
+<div class="log-line">     Actual   : &quot;PO Box 1051&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  4. Field: &quot;City, State, ZIP&quot; (ID: #billingPrimaryCityStateZip) [PASS]</div>
+<div class="log-line">     Expected : &quot;Augusta,GA, 30903-1051&quot;</div>
+<div class="log-line">     Actual   : &quot;Augusta,GA, 30903-1051&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  5. Field: &quot;Worker&#39;s Comp&quot; (ID: #billingPrimaryWorkersComp) [PASS]</div>
+<div class="log-line">     Expected : &quot;No&quot;</div>
+<div class="log-line">     Actual   : &quot;No&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  6. Field: &quot;Policy #&quot; (ID: #billingPrimaryPolicy) [PASS]</div>
+<div class="log-line">     Expected : &quot;1XF9XX9XX99&quot;</div>
+<div class="log-line">     Actual   : &quot;1XF9XX9XX99&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  7. Field: &quot;Group #&quot; (ID: #billingPrimaryGroup) [PASS]</div>
+<div class="log-line">     Expected : &quot;-&quot;</div>
+<div class="log-line">     Actual   : &quot;-&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  8. Field: &quot;Emp/Group Name&quot; (ID: #billingPrimaryGroupName) [PASS]</div>
+<div class="log-line">     Expected : &quot;-&quot;</div>
+<div class="log-line">     Actual   : &quot;-&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  9. Field: &quot;Insured&quot; (ID: #billingPrimaryInsured) [PASS]</div>
+<div class="log-line">     Expected : &quot;Mustafa Smith&quot;</div>
+<div class="log-line">     Actual   : &quot;Mustafa Smith&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  10. Field: &quot;Secondary Ins. Code&quot; (ID: #billingSecondaryInsCode) [PASS]</div>
+<div class="log-line">     Expected : &quot;244&quot;</div>
+<div class="log-line">     Actual   : &quot;244&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  11. Field: &quot;Secondary Ins. Name&quot; (ID: #billingSecondaryName) [PASS]</div>
+<div class="log-line">     Expected : &quot;Northern Medicare&quot;</div>
+<div class="log-line">     Actual   : &quot;Northern Medicare&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  12. Field: &quot;Address&quot; (ID: #billingSecondaryAddress) [PASS]</div>
+<div class="log-line">     Expected : &quot;PO Box 6774&quot;</div>
+<div class="log-line">     Actual   : &quot;PO Box 6774&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  13. Field: &quot;City, State, ZIP&quot; (ID: #billingSecondaryCityStateZip) [PASS]</div>
+<div class="log-line">     Expected : &quot;Fargo,ND, 58108-6774&quot;</div>
+<div class="log-line">     Actual   : &quot;Fargo,ND, 58108-6774&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  14. Field: &quot;Worker&#39;s Comp&quot; (ID: #billingSecondaryWorkersComp) [PASS]</div>
+<div class="log-line">     Expected : &quot;No&quot;</div>
+<div class="log-line">     Actual   : &quot;No&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  15. Field: &quot;Policy #&quot; (ID: #billingSecondaryPolicy) [PASS]</div>
+<div class="log-line">     Expected : &quot;1XF9XX9XX99&quot;</div>
+<div class="log-line">     Actual   : &quot;1XF9XX9XX99&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  16. Field: &quot;Group #&quot; (ID: #billingSecondaryGroup) [PASS]</div>
+<div class="log-line">     Expected : &quot;-&quot;</div>
+<div class="log-line">     Actual   : &quot;-&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  17. Field: &quot;Emp/Group Name&quot; (ID: #billingSecondaryGroupName) [PASS]</div>
+<div class="log-line">     Expected : &quot;-&quot;</div>
+<div class="log-line">     Actual   : &quot;-&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  18. Field: &quot;Insured&quot; (ID: #billingSecondaryInsured) [PASS]</div>
+<div class="log-line">     Expected : &quot;MUSTAFA SMITH&quot;</div>
+<div class="log-line">     Actual   : &quot;MUSTAFA SMITH&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  SECTION: GUARANTOR INFORMATION</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line log-pass">  1. Field: &quot;Name&quot; (ID: #guarantorName) [PASS]</div>
+<div class="log-line">     Expected : &quot;MUSTAFA SMITH&quot;</div>
+<div class="log-line">     Actual   : &quot;MUSTAFA SMITH&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  2. Field: &quot;Address&quot; (ID: #guarantorAddress) [PASS]</div>
+<div class="log-line">     Expected : &quot;124 Imaginary Lane&quot;</div>
+<div class="log-line">     Actual   : &quot;124 Imaginary Lane&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  3. Field: &quot;City, State, ZIP&quot; (ID: #guarantorCityStateZip) [PASS]</div>
+<div class="log-line">     Expected : &quot;Roseville, CA 95661&quot;</div>
+<div class="log-line">     Actual   : &quot;Roseville, CA 95661&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  4. Field: &quot;Relationship&quot; (ID: #guarantorRelationship) [PASS]</div>
+<div class="log-line">     Expected : &quot;Self&quot;</div>
+<div class="log-line">     Actual   : &quot;Self&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  5. Field: &quot;Phone&quot; (ID: #guarantorPhone) [PASS]</div>
+<div class="log-line">     Expected : &quot;(945) 123-5890&quot;</div>
+<div class="log-line">     Actual   : &quot;(945) 123-5890&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  SECTION: ORDER INFORMATION</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line log-pass">  1. Field: &quot;Fasting&quot; (ID: #orderInformationFasting) [PASS]</div>
+<div class="log-line">     Expected : &quot;Yes / No&quot;</div>
+<div class="log-line">     Actual   : &quot;Yes / No&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  2. Field: &quot;Collect at Draw Site&quot; (ID: #orderInformationCollectAtDrawSite) [PASS]</div>
+<div class="log-line">     Expected : &quot;Yes / No&quot;</div>
+<div class="log-line">     Actual   : &quot;Yes / No&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  3. Field: &quot;ICD Codes&quot; (ID: #orderInformationIcdCodes) [PASS]</div>
+<div class="log-line">     Expected : &quot;R79.89, R79.9&quot;</div>
+<div class="log-line">     Actual   : &quot;R79.89, R79.9&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  4. Field: &quot;ICD Code Descriptions&quot; (ID: #orderInformationIcdCodeDescriptions) [PASS]</div>
+<div class="log-line">     Expected : &quot;R79.89: Other specified abnormal findings of blood chemistry, R79.9: Abnormal finding of blood chemistry, unspecified&quot;</div>
+<div class="log-line">     Actual   : &quot;R79.89: Other specified abnormal findings of blood chemistry, R79.9: Abnormal finding of blood chemistry, unspecified&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  5. Field: &quot;Order Information Status&quot; (ID: #orderInformationStatus) [PASS]</div>
+<div class="log-line">     Expected : &quot;Routine&quot;</div>
+<div class="log-line">     Actual   : &quot;Routine&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  6. Field: &quot;Order Information Name&quot; (ID: #orderInformationName) [PASS]</div>
+<div class="log-line">     Expected : &quot;LH TSH&quot;</div>
+<div class="log-line">     Actual   : &quot;LH TSH&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  7. Field: &quot;Authorizing Signature&quot; (ID: #authorizingSignature) [PASS]</div>
+<div class="log-line">     Expected : &quot;the&quot;</div>
+<div class="log-line">     Actual   : &quot;the&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  8. Field: &quot;Date&quot; (ID: #authorizingSignatureDate) [PASS]</div>
+<div class="log-line">     Expected : &quot;09/08/2025&quot;</div>
+<div class="log-line">     Actual   : &quot;09/08/2025&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  9. Field: &quot;Patient Signature&quot; (ID: #patientSignature) [PASS]</div>
+<div class="log-line">     Expected : &quot;UNSIGNED&quot;</div>
+<div class="log-line">     Actual   : &quot;UNSIGNED&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  10. Field: &quot;Date&quot; (ID: #patientSignatureDate) [PASS]</div>
+<div class="log-line">     Expected : [BLANK / EMPTY]</div>
+<div class="log-line">     Actual   : [BLANK / EMPTY]</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line">
+[POST-ANALYSIS SKIPPED] Reference data contains Pre-Analysis only.</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  PATIENT SUMMARY: ORDER FORM FOR DEMO</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line">  Pre-Analysis  -&gt; Checked: 53 | Passed: 53 | Failed: 0</div>
+<div class="log-line">  Post-Analysis -&gt; Checked: 0 | Passed: 0 | Failed: 0</div>
+<div class="log-line">  Text Report   -&gt; C:\Users\DELL\Desktop\Onymos Automation\report\txt\nursedx\kareo\Order_Form_for_Demo_report.txt</div>
+<div class="log-line">  HTML Report   -&gt; C:\Users\DELL\Desktop\Onymos Automation\report\html\nursedx\kareo\Order_Form_for_Demo_report.html</div>
+<div class="log-line log-head">=================================================================
+</div></div>
+      </details>
+    </div>
+  </div>
+
+  <script>
+    function syncFilterGroups() {
+      const mode = document.getElementById('filter-fail').checked
+        ? 'fail'
+        : (document.getElementById('filter-pass').checked ? 'pass' : 'all');
+
+      document.querySelectorAll('.section-group').forEach(group => {
+        const items = group.querySelectorAll('.filter-item');
+        const visibleCount = Array.from(items).filter(el => {
+          return mode === 'all' || el.getAttribute('data-status') === mode;
+        }).length;
+        group.classList.toggle('hidden', visibleCount === 0);
+      });
+
+      document.querySelectorAll('.filterable-card').forEach(card => {
+        const visibleGroups = card.querySelectorAll('.section-group:not(.hidden)').length;
+        card.classList.toggle('hidden', visibleGroups === 0);
+      });
+    }
+  </script>
+</body>
+</html>

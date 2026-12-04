@@ -8,8 +8,8 @@
  * Usage: npm run setup
  */
 
-const { chromium } = require('playwright');
 const path = require('path');
+const { launchBrowser } = require('./utils/browserHelper');
 
 const SESSION_FILE = path.join(__dirname, 'auth.json');
 const APP_URL = 'https://demo-docknow.onymos.net/';
@@ -26,21 +26,7 @@ const APP_URL = 'https://demo-docknow.onymos.net/';
   console.log('     dashboard before saving the session.');
   console.log('------------------------------------------------------------');
 
-  let browser;
-  try {
-    browser = await chromium.launch({
-      channel: 'msedge',
-      headless: false,
-      slowMo: 200,
-      args: ['--start-maximized']
-    });
-  } catch (_) {
-    browser = await chromium.launch({
-      headless: false,
-      slowMo: 200,
-      args: ['--start-maximized']
-    });
-  }
+  const browser = await launchBrowser({ headless: false, slowMo: 200 });
 
   const context = await browser.newContext({ viewport: null });
   const page = await context.newPage();

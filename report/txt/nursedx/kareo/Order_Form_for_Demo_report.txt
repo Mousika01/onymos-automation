@@ -1,0 +1,295 @@
+
+######################################################################
+  STARTING PATIENT VERIFICATION: ORDER FORM FOR DEMO
+######################################################################
+[CONFIG] Reference File : Order_Form_for_Demo_reference.json
+[CONFIG] Patient Target : Order Form for Demo
+[CONFIG] Document       : Order Form for Demo
+[CONFIG] Folder         : NurseDx
+[CONFIG] Pre-Analysis   : 53 active fields (0 temporarily commented out)
+[CONFIG] Post-Analysis  : None (Pre-Analysis only mode)
+======================================================================
+
+[STEP 1] Returning to Document Center for next patient...
+
+[STEP 2] Locating folder and patient document...
+[SETTINGS] Checking and pinning folder: "NurseDx"
+[SETTINGS] "NurseDx" is already pinned.
+[SETTINGS] "NurseDx" is confirmed pinned.
+[DOC CENTER] Opening folder: "NurseDx"
+[DOC CENTER] Opening subfolder: "Kareo"
+
+[STEP 3] Opening document for "Order Form for Demo"...
+[DOC CENTER] Locating row for "Order Form for Demo" (Action config: {})...
+[DOC CENTER] Row matched using selector: //tr[contains(., "Order Form for Demo") and not(contains(., "Commonwell"))]
+[DOC CENTER] Clicking Analyze Flare icon for "Order Form for Demo"...
+[DOC CENTER] Document view opened.
+
+[STEP 4] Clicking "Digitize this Form"...
+[DOC VIEW] Waiting for "Digitize this Form" button...
+[DOC VIEW] Clicking "Digitize this Form"...
+[DOC VIEW] Digitized Form view loaded successfully!
+
+[STEP 5] Validating form sections...
+
+[UC03 / SECTIONS] Validating section headers and structure...
+  1. Section: "Sections" (Loaded: true)
+  2. Section: "Summary" (Loaded: true)
+  3. Section: "Provider Information" (Loaded: true)
+  4. Section: "Specimen/Physician Information" (Loaded: true)
+  5. Section: "Patient Information" (Loaded: true)
+  6. Section: "Billing Information" (Loaded: true)
+  7. Section: "Guarantor Information" (Loaded: true)
+  8. Section: "Order Information" (Loaded: true)
+
+[STEP 6] Validating Pre-Analysis Form Fields...
+
+[PRE-ANALYSIS VALIDATION] (UC04, UC05, UC06, UC07) Checking initial fields before Magic Wand...
+
+=================================================================
+  SECTION: PROVIDER INFORMATION
+=================================================================
+  1. Field: "Provider Name" (ID: #providerName) [PASS]
+     Expected : "Vista Roseville"
+     Actual   : "Vista Roseville"
+     Status   : PASS
+  2. Field: "Provider Address" (ID: #providerAddress) [PASS]
+     Expected : "100 Sterling Ct"
+     Actual   : "100 Sterling Ct"
+     Status   : PASS
+  3. Field: "Provider Phone" (ID: #providerPhone) [PASS]
+     Expected : "+19257081901"
+     Actual   : "+19257081901"
+     Status   : PASS
+
+=================================================================
+  SECTION: SPECIMEN/PHYSICIAN INFORMATION
+=================================================================
+  1. Field: "Order Date" (ID: #physicianOrderDate) [PASS]
+     Expected : "09/09/2025"
+     Actual   : "09/09/2025"
+     Status   : PASS
+  2. Field: "Test Date" (ID: #physicianTestDate) [PASS]
+     Expected : "09/09/2025"
+     Actual   : "09/09/2025"
+     Status   : PASS
+  3. Field: "Ordering Physician" (ID: #physicianOrderingPhysician) [PASS]
+     Expected : "MOHAMMED UMER WARIS"
+     Actual   : "MOHAMMED UMER WARIS"
+     Status   : PASS
+  4. Field: "Lab Reference #" (ID: #physicianLabReference) [PASS]
+     Expected : "35648612"
+     Actual   : "35648612"
+     Status   : PASS
+  5. Field: "NPI" (ID: #physicianNpi) [PASS]
+     Expected : "-"
+     Actual   : "-"
+     Status   : PASS
+  6. Field: "Practice Phone" (ID: #physicianPhone) [PASS]
+     Expected : "(855) 434 - 7763"
+     Actual   : "(855) 434 - 7763"
+     Status   : PASS
+  7. Field: "Practice Fax" (ID: #physicianFax) [PASS]
+     Expected : "+19492815550"
+     Actual   : "+19492815550"
+     Status   : PASS
+
+=================================================================
+  SECTION: PATIENT INFORMATION
+=================================================================
+  1. Field: "Patient Name" (ID: #patientName) [PASS]
+     Expected : "Mustafa Smith"
+     Actual   : "Mustafa Smith"
+     Status   : PASS
+  2. Field: "DoB" (ID: #patientDob) [PASS]
+     Expected : "03/05/1960"
+     Actual   : "03/05/1960"
+     Status   : PASS
+  3. Field: "Gender" (ID: #patientGender) [PASS]
+     Expected : "M"
+     Actual   : "M"
+     Status   : PASS
+  4. Field: "Patient ID" (ID: #patientId) [PASS]
+     Expected : "123456789"
+     Actual   : "123456789"
+     Status   : PASS
+  5. Field: "SSN" (ID: #patientSsn) [PASS]
+     Expected : "-"
+     Actual   : "-"
+     Status   : PASS
+  6. Field: "Address" (ID: #patientAddress) [PASS]
+     Expected : "124 Imaginary Lane"
+     Actual   : "124 Imaginary Lane"
+     Status   : PASS
+  7. Field: "City, State, ZIP" (ID: #patientCityStateZip) [PASS]
+     Expected : "Roseville, CA 95661"
+     Actual   : "Roseville, CA 95661"
+     Status   : PASS
+  8. Field: "Mobile Phone" (ID: #patientMobilePhone) [PASS]
+     Expected : "(945) 123-5890"
+     Actual   : "(945) 123-5890"
+     Status   : PASS
+  9. Field: "Home Phone" (ID: #patientHomePhone) [PASS]
+     Expected : "(945) 123-3903"
+     Actual   : "(945) 123-3903"
+     Status   : PASS
+  10. Field: "Work Phone" (ID: #patientWorkPhone) [PASS]
+     Expected : "-"
+     Actual   : "-"
+     Status   : PASS
+
+=================================================================
+  SECTION: BILLING INFORMATION
+=================================================================
+  1. Field: "Primary Ins. Code" (ID: #billlingPrimaryInsCode) [PASS]
+     Expected : "413"
+     Actual   : "413"
+     Status   : PASS
+  2. Field: "Primary Ins. Name" (ID: #billingPrimaryName) [PASS]
+     Expected : "Southern Medicare"
+     Actual   : "Southern Medicare"
+     Status   : PASS
+  3. Field: "Address" (ID: #billingPrimaryAddress) [PASS]
+     Expected : "PO Box 1051"
+     Actual   : "PO Box 1051"
+     Status   : PASS
+  4. Field: "City, State, ZIP" (ID: #billingPrimaryCityStateZip) [PASS]
+     Expected : "Augusta,GA, 30903-1051"
+     Actual   : "Augusta,GA, 30903-1051"
+     Status   : PASS
+  5. Field: "Worker's Comp" (ID: #billingPrimaryWorkersComp) [PASS]
+     Expected : "No"
+     Actual   : "No"
+     Status   : PASS
+  6. Field: "Policy #" (ID: #billingPrimaryPolicy) [PASS]
+     Expected : "1XF9XX9XX99"
+     Actual   : "1XF9XX9XX99"
+     Status   : PASS
+  7. Field: "Group #" (ID: #billingPrimaryGroup) [PASS]
+     Expected : "-"
+     Actual   : "-"
+     Status   : PASS
+  8. Field: "Emp/Group Name" (ID: #billingPrimaryGroupName) [PASS]
+     Expected : "-"
+     Actual   : "-"
+     Status   : PASS
+  9. Field: "Insured" (ID: #billingPrimaryInsured) [PASS]
+     Expected : "Mustafa Smith"
+     Actual   : "Mustafa Smith"
+     Status   : PASS
+  10. Field: "Secondary Ins. Code" (ID: #billingSecondaryInsCode) [PASS]
+     Expected : "244"
+     Actual   : "244"
+     Status   : PASS
+  11. Field: "Secondary Ins. Name" (ID: #billingSecondaryName) [PASS]
+     Expected : "Northern Medicare"
+     Actual   : "Northern Medicare"
+     Status   : PASS
+  12. Field: "Address" (ID: #billingSecondaryAddress) [PASS]
+     Expected : "PO Box 6774"
+     Actual   : "PO Box 6774"
+     Status   : PASS
+  13. Field: "City, State, ZIP" (ID: #billingSecondaryCityStateZip) [PASS]
+     Expected : "Fargo,ND, 58108-6774"
+     Actual   : "Fargo,ND, 58108-6774"
+     Status   : PASS
+  14. Field: "Worker's Comp" (ID: #billingSecondaryWorkersComp) [PASS]
+     Expected : "No"
+     Actual   : "No"
+     Status   : PASS
+  15. Field: "Policy #" (ID: #billingSecondaryPolicy) [PASS]
+     Expected : "1XF9XX9XX99"
+     Actual   : "1XF9XX9XX99"
+     Status   : PASS
+  16. Field: "Group #" (ID: #billingSecondaryGroup) [PASS]
+     Expected : "-"
+     Actual   : "-"
+     Status   : PASS
+  17. Field: "Emp/Group Name" (ID: #billingSecondaryGroupName) [PASS]
+     Expected : "-"
+     Actual   : "-"
+     Status   : PASS
+  18. Field: "Insured" (ID: #billingSecondaryInsured) [PASS]
+     Expected : "MUSTAFA SMITH"
+     Actual   : "MUSTAFA SMITH"
+     Status   : PASS
+
+=================================================================
+  SECTION: GUARANTOR INFORMATION
+=================================================================
+  1. Field: "Name" (ID: #guarantorName) [PASS]
+     Expected : "MUSTAFA SMITH"
+     Actual   : "MUSTAFA SMITH"
+     Status   : PASS
+  2. Field: "Address" (ID: #guarantorAddress) [PASS]
+     Expected : "124 Imaginary Lane"
+     Actual   : "124 Imaginary Lane"
+     Status   : PASS
+  3. Field: "City, State, ZIP" (ID: #guarantorCityStateZip) [PASS]
+     Expected : "Roseville, CA 95661"
+     Actual   : "Roseville, CA 95661"
+     Status   : PASS
+  4. Field: "Relationship" (ID: #guarantorRelationship) [PASS]
+     Expected : "Self"
+     Actual   : "Self"
+     Status   : PASS
+  5. Field: "Phone" (ID: #guarantorPhone) [PASS]
+     Expected : "(945) 123-5890"
+     Actual   : "(945) 123-5890"
+     Status   : PASS
+
+=================================================================
+  SECTION: ORDER INFORMATION
+=================================================================
+  1. Field: "Fasting" (ID: #orderInformationFasting) [PASS]
+     Expected : "Yes / No"
+     Actual   : "Yes / No"
+     Status   : PASS
+  2. Field: "Collect at Draw Site" (ID: #orderInformationCollectAtDrawSite) [PASS]
+     Expected : "Yes / No"
+     Actual   : "Yes / No"
+     Status   : PASS
+  3. Field: "ICD Codes" (ID: #orderInformationIcdCodes) [PASS]
+     Expected : "R79.89, R79.9"
+     Actual   : "R79.89, R79.9"
+     Status   : PASS
+  4. Field: "ICD Code Descriptions" (ID: #orderInformationIcdCodeDescriptions) [PASS]
+     Expected : "R79.89: Other specified abnormal findings of blood chemistry, R79.9: Abnormal finding of blood chemistry, unspecified"
+     Actual   : "R79.89: Other specified abnormal findings of blood chemistry, R79.9: Abnormal finding of blood chemistry, unspecified"
+     Status   : PASS
+  5. Field: "Order Information Status" (ID: #orderInformationStatus) [PASS]
+     Expected : "Routine"
+     Actual   : "Routine"
+     Status   : PASS
+  6. Field: "Order Information Name" (ID: #orderInformationName) [PASS]
+     Expected : "LH TSH"
+     Actual   : "LH TSH"
+     Status   : PASS
+  7. Field: "Authorizing Signature" (ID: #authorizingSignature) [PASS]
+     Expected : "the"
+     Actual   : "the"
+     Status   : PASS
+  8. Field: "Date" (ID: #authorizingSignatureDate) [PASS]
+     Expected : "09/08/2025"
+     Actual   : "09/08/2025"
+     Status   : PASS
+  9. Field: "Patient Signature" (ID: #patientSignature) [PASS]
+     Expected : "UNSIGNED"
+     Actual   : "UNSIGNED"
+     Status   : PASS
+  10. Field: "Date" (ID: #patientSignatureDate) [PASS]
+     Expected : [BLANK / EMPTY]
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+
+[POST-ANALYSIS SKIPPED] Reference data contains Pre-Analysis only.
+
+=================================================================
+  PATIENT SUMMARY: ORDER FORM FOR DEMO
+=================================================================
+  Pre-Analysis  -> Checked: 53 | Passed: 53 | Failed: 0
+  Post-Analysis -> Checked: 0 | Passed: 0 | Failed: 0
+  Text Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\txt\nursedx\kareo\Order_Form_for_Demo_report.txt
+  HTML Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\html\nursedx\kareo\Order_Form_for_Demo_report.html
+=================================================================
+

@@ -1,0 +1,6 @@
+=================================================================
+  [STOPPED] Verification could not proceed for this document.
+  Patient : CEN00003 2024-11 MF FRR22120
+  URL     : https://demo-docknow.onymos.net/
+  Reason  : "Digitize this Form" button did not appear in time on the live site for "CEN00003 2024-11 MF FRR22120".
+=================================================================

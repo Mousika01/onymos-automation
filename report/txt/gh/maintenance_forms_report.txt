@@ -1,0 +1,7 @@
+=================================================================
+  [STOPPED] Verification could not proceed for this document.
+  Patient : Maintenance Forms
+  URL     : https://demo-docknow.onymos.net/
+  Reason  : "Digitize this Form" button did not appear in time on the live site for "Maintenance Forms".
+=================================================================
+[ERROR] Screenshot saved to: C:\Users\DELL\Desktop\Onymos Automation\screenshots\1796295602290_pipeline_error.png

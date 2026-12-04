@@ -5,6 +5,7 @@
   "main": "scripts/run_verification.js",
   "scripts": {
     "start": "node scripts/run_verification.js",
+    "live": "node scripts/run_verification.js --live",
     "test:post": "node scripts/run_verification.js --post-only",
     "test:post:maddie": "node scripts/run_verification.js maddie --post-only",
     "test": "cucumber-js",

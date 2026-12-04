@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocKnow Verification Report — athenatest</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --pass-bg: #ecfdf5;
+      --pass-border: #86efac;
+      --pass-text: #15803d;
+      --fail-bg: #fef2f2;
+      --fail-border: #fca5a5;
+      --fail-text: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .header h1 { margin: 0 0 6px 0; font-size: 22px; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .kpi-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-value { font-size: 26px; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { font-size: 13px; margin-top: 4px; }
+    .pass-text { color: var(--pass-text); font-weight: 600; }
+    .fail-text { color: var(--fail-text); font-weight: 600; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-lg { padding: 8px 16px; font-size: 14px; }
+    .badge-pass { background: var(--pass-bg); color: var(--pass-text); border: 1px solid var(--pass-border); }
+    .badge-fail { background: var(--fail-bg); color: var(--fail-text); border: 1px solid var(--fail-border); }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #filter-all:checked ~ .toolbar label[for="filter-all"],
+    #filter-fail:checked ~ .toolbar label[for="filter-fail"],
+    #filter-pass:checked ~ .toolbar label[for="filter-pass"] {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    #filter-fail:checked ~ .report-sections .filter-item[data-status="pass"],
+    #filter-pass:checked ~ .report-sections .filter-item[data-status="fail"] {
+      display: none !important;
+    }
+    #filter-fail:checked ~ .report-sections .form-sections-card[data-has-fail="false"] {
+      display: none !important;
+    }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    .section-card h2 { margin: 0 0 14px 0; font-size: 17px; }
+    .section-group { margin-bottom: 22px; }
+    .section-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-group-header h3 { margin: 0; font-size: 15px; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; font-size: 12px; text-transform: uppercase; color: #334155; }
+    tr.row-pass { background: #ffffff; }
+    tr.row-fail { background: var(--fail-bg); }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+    .sub-id { font-size: 11px; color: var(--muted); }
+    .reason-text { color: var(--fail-text); font-size: 12px; font-weight: 500; }
+    .alert-chip { margin-top: 4px; font-size: 11px; color: #b45309; background: #fef3c7; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+    .post-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card-pass { border-left: 5px solid #16a34a; background: #fafffc; }
+    .card-fail { border-left: 5px solid #dc2626; background: var(--fail-bg); }
+    .post-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+    .index-chip { background: #e2e8f0; padding: 2px 7px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-right: 6px; }
+    .post-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .metric-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 13px;
+    }
+    .metric-pass { border-color: var(--pass-border); }
+    .metric-fail { border-color: var(--fail-border); background: #fff5f5; }
+    .metric-label { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .mini-table th, .mini-table td { padding: 6px 10px; font-size: 12px; }
+    .reason-banner {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #fee2e2;
+      color: var(--fail-text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    details summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+    .terminal-log {
+      margin-top: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 8px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12px;
+      max-height: 450px;
+      overflow: auto;
+    }
+    .log-line { white-space: pre-wrap; }
+    .log-pass { color: #4ade80; font-weight: 600; }
+    .log-fail { color: #f87171; font-weight: 700; }
+    .log-head { color: #38bdf8; font-weight: 600; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>DocKnow Verification Report — athenatest</h1>
+        <div class="meta">
+          Document: <strong>athenatest</strong> &nbsp;|&nbsp;
+          Folder: <strong>NurseDx</strong> &nbsp;|&nbsp;
+          Generated: 2026-12-03T11:47:43.102Z
+        </div>
+      </div>
+      <div>
+        <span class="badge badge-lg badge-pass">✅ ALL CHECKS PASSED</span>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="kpi">
+        <div class="kpi-title">Overall Result</div>
+        <div class="kpi-value pass-text">50 / 50</div>
+        <div class="kpi-sub"><span class="pass-text">✅ 50 Passed</span> &nbsp; <span class="fail-text">❌ 0 Failed</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-title">Pre-Analysis Fields</div>
+        <div class="kpi-value">25</div>
+        <div class="kpi-sub"><span class="pass-text">✅ 25 Passed</span> &nbsp; <span class="fail-text">❌ 0 Failed</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-title">Post-Analysis (Magic Wand)</div>
+        <div class="kpi-value">25</div>
+        <div class="kpi-sub"><span class="pass-text">✅ 25 Passed</span> &nbsp; <span class="fail-text">❌ 0 Failed</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-title">Form Sections Loaded</div>
+        <div class="kpi-value">6 / 6</div>
+        <div class="kpi-sub">Supporting Docs Detected: <strong>2</strong></div>
+      </div>
+    </div>
+
+    <input class="filter-radio" type="radio" name="report-filter" id="filter-all" checked onchange="syncFilterGroups()" />
+    <input class="filter-radio" type="radio" name="report-filter" id="filter-fail" onchange="syncFilterGroups()" />
+    <input class="filter-radio" type="radio" name="report-filter" id="filter-pass" onchange="syncFilterGroups()" />
+
+    <div class="toolbar">
+      <strong>Filter Results:</strong>
+      <label class="btn" for="filter-all">All (50)</label>
+      <label class="btn" for="filter-fail">❌ Failed Only (0)</label>
+      <label class="btn" for="filter-pass">✅ Passed Only (50)</label>
+    </div>
+
+    <div class="report-sections">
+      
+      <div class="section-card form-sections-card" data-has-fail="false">
+        <h2>Form Sections</h2>
+        <table>
+          <thead><tr><th>#</th><th>Section</th><th>ID</th><th>Status</th></tr></thead>
+          <tbody>
+        <tr class="row-pass">
+          <td>1</td>
+          <td><strong>Sections</strong></td>
+          <td><code>section-sections</code></td>
+          <td><span class="badge badge-pass">✅ LOADED</span></td>
+        </tr>
+        <tr class="row-pass">
+          <td>2</td>
+          <td><strong>Summary</strong></td>
+          <td><code>section-summary</code></td>
+          <td><span class="badge badge-pass">✅ LOADED</span></td>
+        </tr>
+        <tr class="row-pass">
+          <td>3</td>
+          <td><strong>Order</strong></td>
+          <td><code>section-order</code></td>
+          <td><span class="badge badge-pass">✅ LOADED</span></td>
+        </tr>
+        <tr class="row-pass">
+          <td>4</td>
+          <td><strong>Patient Information</strong></td>
+          <td><code>section-patient-information</code></td>
+          <td><span class="badge badge-pass">✅ LOADED</span></td>
+        </tr>
+        <tr class="row-pass">
+          <td>5</td>
+          <td><strong>Billing Information</strong></td>
+          <td><code>section-billing-information</code></td>
+          <td><span class="badge badge-pass">✅ LOADED</span></td>
+        </tr>
+        <tr class="row-pass">
+          <td>6</td>
+          <td><strong>Other</strong></td>
+          <td><code>section-other</code></td>
+          <td><span class="badge badge-pass">✅ LOADED</span></td>
+        </tr></tbody>
+        </table>
+      </div>
+
+      
+      <div class="section-card filterable-card">
+        <h2>Pre-Analysis Field Validation (By Section)</h2>
+        
+        <div class="section-group">
+          <div class="section-group-header">
+            <h3>Order</h3>
+            <span class="badge badge-pass">✅ 9 / 9 Passed</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>#</th><th>Field</th><th>Expected</th><th>Actual</th><th>Status</th><th>Reason</th></tr>
+            </thead>
+            <tbody>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>1</td>
+              <td><strong>Lab Order Date</strong><div class="sub-id">#labOrderDate</div></td>
+              <td><code>09/16/2025</code></td>
+              <td><code>09/16/2025</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>2</td>
+              <td><strong>Lab</strong><div class="sub-id">#lab</div></td>
+              <td><code>NURSEDX LAB SERVICES</code></td>
+              <td><code>NURSEDX LAB SERVICES</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>3</td>
+              <td><strong>Lab Address</strong><div class="sub-id">#nurseDXLabServicesAddress</div></td>
+              <td><code>6392 MCLEOD DR STE 9 LAS VEGAS, CA 89120</code></td>
+              <td><code>6392 MCLEOD DR STE 9 LAS VEGAS, CA 89120</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>4</td>
+              <td><strong>Lab Phone</strong><div class="sub-id">#labPhone</div></td>
+              <td><code>+17024442427</code></td>
+              <td><code>+17024442427</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>5</td>
+              <td><strong>Lab Fax</strong><div class="sub-id">#labFax</div></td>
+              <td><code>+17024442467</code></td>
+              <td><code>+17024442467</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>6</td>
+              <td><strong>Ordering Provider</strong><div class="sub-id">#orderingProvider</div></td>
+              <td><code>MARY GESSNER-PETERSON, DO Main Office</code></td>
+              <td><code>MARY GESSNER-PETERSON, DO Main Office</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>7</td>
+              <td><strong>Ordering Provider Address</strong><div class="sub-id">#orderingPhysicianAddress</div></td>
+              <td><code>1832 Alpine Blvd Suite B ALPINE, CA 91901-3876</code></td>
+              <td><code>1832 Alpine Blvd Suite B ALPINE, CA 91901-3876</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>8</td>
+              <td><strong>Ordering Provider Phone</strong><div class="sub-id">#orderingProviderPhone</div></td>
+              <td><code>+16193264445</code></td>
+              <td><code>+16193264445</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>9</td>
+              <td><strong>Ordering Provider Fax</strong><div class="sub-id">#orderingProviderFax</div></td>
+              <td><code>+16197221721</code></td>
+              <td><code>+16197221721</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr></tbody>
+          </table>
+        </div>
+        <div class="section-group">
+          <div class="section-group-header">
+            <h3>Patient Information</h3>
+            <span class="badge badge-pass">✅ 6 / 6 Passed</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>#</th><th>Field</th><th>Expected</th><th>Actual</th><th>Status</th><th>Reason</th></tr>
+            </thead>
+            <tbody>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>1</td>
+              <td><strong>Patient Name</strong><div class="sub-id">#patientName</div></td>
+              <td><code>SMITH, JOANNA M</code></td>
+              <td><code>SMITH, JOANNA M</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>2</td>
+              <td><strong>Patient ID</strong><div class="sub-id">#patientID</div></td>
+              <td><code>24059</code></td>
+              <td><code>24059</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>3</td>
+              <td><strong>Sex</strong><div class="sub-id">#patientSex</div></td>
+              <td><code>F</code></td>
+              <td><code>F</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>4</td>
+              <td><strong>DOB</strong><div class="sub-id">#patientSexDOBAgeDOB</div></td>
+              <td><code>11/16/1959</code></td>
+              <td><code>11/16/1959</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>5</td>
+              <td><strong>Address</strong><div class="sub-id">#patientAddress</div></td>
+              <td><code>8712 N MAGNOLIA AVE SPC 166 SANTEE, CA 92071-4547</code></td>
+              <td><code>8712 N MAGNOLIA AVE SPC 166 SANTEE, CA 92071-4547</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>6</td>
+              <td><strong>Phone</strong><div class="sub-id">#patientPhone</div></td>
+              <td><code>+16198890000</code></td>
+              <td><code>+16198890000</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr></tbody>
+          </table>
+        </div>
+        <div class="section-group">
+          <div class="section-group-header">
+            <h3>Billing Information</h3>
+            <span class="badge badge-pass">✅ 7 / 7 Passed</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>#</th><th>Field</th><th>Expected</th><th>Actual</th><th>Status</th><th>Reason</th></tr>
+            </thead>
+            <tbody>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>1</td>
+              <td><strong>Primary Insurance</strong><div class="sub-id">#primaryInsurance</div></td>
+              <td><code>MEDICARE-CA SOUTHERN (MEDICARE)</code></td>
+              <td><code>MEDICARE-CA SOUTHERN (MEDICARE)</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>2</td>
+              <td><strong>ID</strong><div class="sub-id">#primaryInsurancePolicyID</div></td>
+              <td><code>1Y13Y12YY00</code></td>
+              <td><code>1Y13Y12YY00</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>3</td>
+              <td><strong>Policy Holder</strong><div class="sub-id">#primaryInsurancePolicyHolder</div></td>
+              <td><code>SMITH, JOANNA. M</code></td>
+              <td><code>SMITH, JOANNA. M</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>4</td>
+              <td><strong>Secondary Insurance</strong><div class="sub-id">#secondaryInsurance</div></td>
+              <td><code>Molina Healthcare of CA (Medicaid Replacement - HMO)</code></td>
+              <td><code>Molina Healthcare of CA (Medicaid Replacement - HMO)</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>5</td>
+              <td><strong>ID</strong><div class="sub-id">#secondaryInsurancePolicyID</div></td>
+              <td><code>123456789</code></td>
+              <td><code>123456789</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>6</td>
+              <td><strong>Group</strong><div class="sub-id">#secondaryInsuranceGroup</div></td>
+              <td><code>HTP123456789</code></td>
+              <td><code>HTP123456789</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>7</td>
+              <td><strong>Policy Holder</strong><div class="sub-id">#secondaryInsurancePolicyHolder</div></td>
+              <td><code>SMITH, JOANNA M</code></td>
+              <td><code>SMITH, JOANNA M</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr></tbody>
+          </table>
+        </div>
+        <div class="section-group">
+          <div class="section-group-header">
+            <h3>Other</h3>
+            <span class="badge badge-pass">✅ 3 / 3 Passed</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>#</th><th>Field</th><th>Expected</th><th>Actual</th><th>Status</th><th>Reason</th></tr>
+            </thead>
+            <tbody>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>1</td>
+              <td><strong>Drawn by:</strong><div class="sub-id">#drawnBy</div></td>
+              <td><code>[BLANK / EMPTY]</code></td>
+              <td><code>[BLANK / EMPTY]</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>2</td>
+              <td><strong>Date/Time Drawn:</strong><div class="sub-id">#datetimeDrawn</div></td>
+              <td><code>[BLANK / EMPTY]</code></td>
+              <td><code>[BLANK / EMPTY]</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr class="filter-item row-pass" data-status="pass">
+              <td>3</td>
+              <td><strong>Ordering Provider Signature</strong><div class="sub-id">#orderingProviderSignature</div></td>
+              <td><code>SIGNED</code></td>
+              <td><code>SIGNED</code></td>
+              <td><span class="badge badge-pass">✅ PASS</span></td>
+              <td><span class="muted">—</span></td>
+            </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      
+      <div class="section-card filterable-card">
+        <h2>Post-Analysis Validation (Magic Wand — By Section)</h2>
+        
+        <div class="section-group">
+          <div class="section-group-header">
+            <h3>Order</h3>
+            <span class="badge badge-pass">✅ 9 / 9 Passed</span>
+          </div>
+          
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#1</span>
+                  <strong>Lab Order Date</strong>
+                  <span class="sub-id">(#labOrderDate)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>09/16/2025</code></span>
+                  <span>Found: <code>09/16/2025</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#2</span>
+                  <strong>Lab</strong>
+                  <span class="sub-id">(#lab)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>NURSEDX LAB SERVICES</code></span>
+                  <span>Found: <code>NURSEDX LAB SERVICES</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#3</span>
+                  <strong>Lab Address</strong>
+                  <span class="sub-id">(#nurseDXLabServicesAddress)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>6392 MCLEOD DR STE 9 LAS VEGAS, CA 89120</code></span>
+                  <span>Found: <code>6392 MCLEOD DR STE 9 LAS VEGAS, CA 89120</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#4</span>
+                  <strong>Lab Phone</strong>
+                  <span class="sub-id">(#labPhone)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>+17024442427</code></span>
+                  <span>Found: <code>+17024442427</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#5</span>
+                  <strong>Lab Fax</strong>
+                  <span class="sub-id">(#labFax)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>+17024442467</code></span>
+                  <span>Found: <code>+17024442467</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#6</span>
+                  <strong>Ordering Provider</strong>
+                  <span class="sub-id">(#orderingProvider)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>MARY GESSNER-PETERSON, DO Main Office</code></span>
+                  <span>Found: <code>MARY GESSNER-PETERSON, DO Main Office</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#7</span>
+                  <strong>Ordering Provider Address</strong>
+                  <span class="sub-id">(#orderingPhysicianAddress)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>1832 Alpine Blvd Suite B ALPINE, CA 91901-3876</code></span>
+                  <span>Found: <code>1832 Alpine Blvd Suite B ALPINE, CA 91901-3876</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#8</span>
+                  <strong>Ordering Provider Phone</strong>
+                  <span class="sub-id">(#orderingProviderPhone)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>+16193264445</code></span>
+                  <span>Found: <code>+16193264445</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#9</span>
+                  <strong>Ordering Provider Fax</strong>
+                  <span class="sub-id">(#orderingProviderFax)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>+16197221721</code></span>
+                  <span>Found: <code>+16197221721</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+        </div>
+        <div class="section-group">
+          <div class="section-group-header">
+            <h3>Patient Information</h3>
+            <span class="badge badge-pass">✅ 6 / 6 Passed</span>
+          </div>
+          
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#1</span>
+                  <strong>Patient Name</strong>
+                  <span class="sub-id">(#patientName)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>SMITH, JOANNA M</code></span>
+                  <span>Found: <code>SMITH, JOANNA M</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#2</span>
+                  <strong>Patient ID</strong>
+                  <span class="sub-id">(#patientID)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>24059</code></span>
+                  <span>Found: <code>24059</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#3</span>
+                  <strong>Sex</strong>
+                  <span class="sub-id">(#patientSex)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>F</code></span>
+                  <span>Found: <code>F</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#4</span>
+                  <strong>DOB</strong>
+                  <span class="sub-id">(#patientSexDOBAgeDOB)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>11/16/1959</code></span>
+                  <span>Found: <code>11/16/1959</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>1</strong></span>
+                  <span>Found: <strong>1</strong> ✅</span>
+                </div>
+              </div>
+              
+              <table class="mini-table">
+                <thead>
+                  <tr><th>Option</th><th>Expected</th><th>Found</th><th>Match</th></tr>
+                </thead>
+                <tbody>
+              <tr class="row-pass">
+                <td>Option 1</td>
+                <td><code>11/16/1959</code></td>
+                <td><code>11/16/1959</code></td>
+                <td><span class="icon-pass">✅</span></td>
+              </tr></tbody>
+              </table>
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#5</span>
+                  <strong>Address</strong>
+                  <span class="sub-id">(#patientAddress)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>8712 N MAGNOLIA AVE SPC 166 SANTEE, CA 92071-4547</code></span>
+                  <span>Found: <code>8712 N MAGNOLIA AVE SPC 166 SANTEE, CA 92071-4547</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#6</span>
+                  <strong>Phone</strong>
+                  <span class="sub-id">(#patientPhone)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>+16198890000</code></span>
+                  <span>Found: <code>+16198890000</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+        </div>
+        <div class="section-group">
+          <div class="section-group-header">
+            <h3>Billing Information</h3>
+            <span class="badge badge-pass">✅ 7 / 7 Passed</span>
+          </div>
+          
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#1</span>
+                  <strong>Primary Insurance</strong>
+                  <span class="sub-id">(#primaryInsurance)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>MEDICARE-CA SOUTHERN (MEDICARE)</code></span>
+                  <span>Found: <code>MEDICARE-CA SOUTHERN (MEDICARE)</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#2</span>
+                  <strong>ID</strong>
+                  <span class="sub-id">(#primaryInsurancePolicyID)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>1Y13Y12YY00</code></span>
+                  <span>Found: <code>1Y13Y12YY00</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#3</span>
+                  <strong>Policy Holder</strong>
+                  <span class="sub-id">(#primaryInsurancePolicyHolder)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>SMITH, JOANNA. M</code></span>
+                  <span>Found: <code>SMITH, JOANNA. M</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#4</span>
+                  <strong>Secondary Insurance</strong>
+                  <span class="sub-id">(#secondaryInsurance)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>Molina Healthcare of CA (Medicaid Replacement - HMO)</code></span>
+                  <span>Found: <code>Molina Healthcare of CA (Medicaid Replacement - HMO)</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#5</span>
+                  <strong>ID</strong>
+                  <span class="sub-id">(#secondaryInsurancePolicyID)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>123456789</code></span>
+                  <span>Found: <code>123456789</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#6</span>
+                  <strong>Group</strong>
+                  <span class="sub-id">(#secondaryInsuranceGroup)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>HTP123456789</code></span>
+                  <span>Found: <code>HTP123456789</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#7</span>
+                  <strong>Policy Holder</strong>
+                  <span class="sub-id">(#secondaryInsurancePolicyHolder)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>SMITH, JOANNA M</code></span>
+                  <span>Found: <code>SMITH, JOANNA M</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+        </div>
+        <div class="section-group">
+          <div class="section-group-header">
+            <h3>Other</h3>
+            <span class="badge badge-pass">✅ 3 / 3 Passed</span>
+          </div>
+          
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#1</span>
+                  <strong>Drawn by:</strong>
+                  <span class="sub-id">(#drawnBy)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code></code></span>
+                  <span>Found: <code>[BLANK / EMPTY]</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#2</span>
+                  <strong>Date/Time Drawn:</strong>
+                  <span class="sub-id">(#datetimeDrawn)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code></code></span>
+                  <span>Found: <code>[BLANK / EMPTY]</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>0</strong></span>
+                  <span>Found: <strong>0</strong> ✅</span>
+                </div>
+              </div>
+              
+              
+            </div>
+            <div class="post-card filter-item card-pass" data-status="pass">
+              <div class="post-card-header">
+                <div>
+                  <span class="index-chip">#3</span>
+                  <strong>Ordering Provider Signature</strong>
+                  <span class="sub-id">(#orderingProviderSignature)</span>
+                </div>
+                <span class="badge badge-pass">✅ SUCCESS</span>
+              </div>
+              <div class="post-metrics">
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Field Value</span>
+                  <span>Expected: <code>SIGNED</code></span>
+                  <span>Found: <code>SIGNED</code> ✅</span>
+                </div>
+                <div class="metric-box metric-pass">
+                  <span class="metric-label">Select Options Count</span>
+                  <span>Expected: <strong>2</strong></span>
+                  <span>Found: <strong>2</strong> ✅</span>
+                </div>
+              </div>
+              
+              <table class="mini-table">
+                <thead>
+                  <tr><th>Option</th><th>Expected</th><th>Found</th><th>Match</th></tr>
+                </thead>
+                <tbody>
+              <tr class="row-pass">
+                <td>Option 1</td>
+                <td><code>SIGNED</code></td>
+                <td><code>SIGNED</code></td>
+                <td><span class="icon-pass">✅</span></td>
+              </tr>
+              <tr class="row-pass">
+                <td>Option 2</td>
+                <td><code>UNSIGNED</code></td>
+                <td><code>UNSIGNED</code></td>
+                <td><span class="icon-pass">✅</span></td>
+              </tr></tbody>
+              </table>
+              
+            </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="section-card">
+      <details>
+        <summary>Full Execution Log (379 lines — Pass/Fail highlighted)</summary>
+        <div class="terminal-log"><div class="log-line log-head">
+######################################################################</div>
+<div class="log-line">  STARTING PATIENT VERIFICATION: ATHENATEST</div>
+<div class="log-line log-head">######################################################################</div>
+<div class="log-line">[CONFIG] Reference File : athenatest_reference.json</div>
+<div class="log-line">[CONFIG] Patient Target : athenatest</div>
+<div class="log-line">[CONFIG] Document       : athenatest</div>
+<div class="log-line">[CONFIG] Folder         : NurseDx</div>
+<div class="log-line">[CONFIG] Pre-Analysis   : 25 active fields (0 temporarily commented out)</div>
+<div class="log-line">[CONFIG] Post-Analysis  : 25 fields</div>
+<div class="log-line log-head">======================================================================
+</div>
+<div class="log-line log-head">[STEP 1] Returning to Document Center for next patient...</div>
+<div class="log-line log-head">
+[STEP 2] Locating folder and patient document...</div>
+<div class="log-line">[SETTINGS] Checking and pinning folder: &quot;NurseDx&quot;</div>
+<div class="log-line">[SETTINGS] &quot;NurseDx&quot; is already pinned.</div>
+<div class="log-line">[SETTINGS] &quot;NurseDx&quot; is confirmed pinned.</div>
+<div class="log-line">[DOC CENTER] Opening folder: &quot;NurseDx&quot;</div>
+<div class="log-line">[DOC CENTER] Opening subfolder: &quot;Athena&quot;</div>
+<div class="log-line log-head">
+[STEP 3] Opening document for &quot;athenatest&quot;...</div>
+<div class="log-line">[DOC CENTER] Locating row for &quot;athenatest&quot; (Action config: {})...</div>
+<div class="log-line">[DOC CENTER] Row matched using selector: //tr[contains(., &quot;athenatest&quot;) and not(contains(., &quot;Commonwell&quot;))]</div>
+<div class="log-line">[DOC CENTER] Clicking Analyze Flare icon for &quot;athenatest&quot;...</div>
+<div class="log-line">[DOC CENTER] Document view opened.</div>
+<div class="log-line log-head">
+[STEP 4] Clicking &quot;Digitize this Form&quot;...</div>
+<div class="log-line">[DOC VIEW] Waiting for &quot;Digitize this Form&quot; button...</div>
+<div class="log-line">[DOC VIEW] Clicking &quot;Digitize this Form&quot;...</div>
+<div class="log-line">[DOC VIEW] Digitized Form view loaded successfully!</div>
+<div class="log-line log-head">
+[STEP 5] Validating form sections...</div>
+<div class="log-line">
+[UC03 / SECTIONS] Validating section headers and structure...</div>
+<div class="log-line">  1. Section: &quot;Sections&quot; (Loaded: true)</div>
+<div class="log-line">  2. Section: &quot;Summary&quot; (Loaded: true)</div>
+<div class="log-line">  3. Section: &quot;Order&quot; (Loaded: true)</div>
+<div class="log-line">  4. Section: &quot;Patient Information&quot; (Loaded: true)</div>
+<div class="log-line">  5. Section: &quot;Billing Information&quot; (Loaded: true)</div>
+<div class="log-line">  6. Section: &quot;Other&quot; (Loaded: true)</div>
+<div class="log-line log-head">
+[STEP 6] Validating Pre-Analysis Form Fields...</div>
+<div class="log-line">
+[PRE-ANALYSIS VALIDATION] (UC04, UC05, UC06, UC07) Checking initial fields before Magic Wand...</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  SECTION: ORDER</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line log-pass">  1. Field: &quot;Lab Order Date&quot; (ID: #labOrderDate) [PASS]</div>
+<div class="log-line">     Expected : &quot;09/16/2025&quot;</div>
+<div class="log-line">     Actual   : &quot;09/16/2025&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  2. Field: &quot;Lab&quot; (ID: #lab) [PASS]</div>
+<div class="log-line">     Expected : &quot;NURSEDX LAB SERVICES&quot;</div>
+<div class="log-line">     Actual   : &quot;NURSEDX LAB SERVICES&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  3. Field: &quot;Lab Address&quot; (ID: #nurseDXLabServicesAddress) [PASS]</div>
+<div class="log-line">     Expected : &quot;6392 MCLEOD DR STE 9 LAS VEGAS, CA 89120&quot;</div>
+<div class="log-line">     Actual   : &quot;6392 MCLEOD DR STE 9 LAS VEGAS, CA 89120&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  4. Field: &quot;Lab Phone&quot; (ID: #labPhone) [PASS]</div>
+<div class="log-line">     Expected : &quot;+17024442427&quot;</div>
+<div class="log-line">     Actual   : &quot;+17024442427&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  5. Field: &quot;Lab Fax&quot; (ID: #labFax) [PASS]</div>
+<div class="log-line">     Expected : &quot;+17024442467&quot;</div>
+<div class="log-line">     Actual   : &quot;+17024442467&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  6. Field: &quot;Ordering Provider&quot; (ID: #orderingProvider) [PASS]</div>
+<div class="log-line">     Expected : &quot;MARY GESSNER-PETERSON, DO Main Office&quot;</div>
+<div class="log-line">     Actual   : &quot;MARY GESSNER-PETERSON, DO Main Office&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  7. Field: &quot;Ordering Provider Address&quot; (ID: #orderingPhysicianAddress) [PASS]</div>
+<div class="log-line">     Expected : &quot;1832 Alpine Blvd Suite B ALPINE, CA 91901-3876&quot;</div>
+<div class="log-line">     Actual   : &quot;1832 Alpine Blvd Suite B ALPINE, CA 91901-3876&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  8. Field: &quot;Ordering Provider Phone&quot; (ID: #orderingProviderPhone) [PASS]</div>
+<div class="log-line">     Expected : &quot;+16193264445&quot;</div>
+<div class="log-line">     Actual   : &quot;+16193264445&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  9. Field: &quot;Ordering Provider Fax&quot; (ID: #orderingProviderFax) [PASS]</div>
+<div class="log-line">     Expected : &quot;+16197221721&quot;</div>
+<div class="log-line">     Actual   : &quot;+16197221721&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  SECTION: PATIENT INFORMATION</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line log-pass">  1. Field: &quot;Patient Name&quot; (ID: #patientName) [PASS]</div>
+<div class="log-line">     Expected : &quot;SMITH, JOANNA M&quot;</div>
+<div class="log-line">     Actual   : &quot;SMITH, JOANNA M&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  2. Field: &quot;Patient ID&quot; (ID: #patientID) [PASS]</div>
+<div class="log-line">     Expected : &quot;24059&quot;</div>
+<div class="log-line">     Actual   : &quot;24059&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  3. Field: &quot;Sex&quot; (ID: #patientSex) [PASS]</div>
+<div class="log-line">     Expected : &quot;F&quot;</div>
+<div class="log-line">     Actual   : &quot;F&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  4. Field: &quot;DOB&quot; (ID: #patientSexDOBAgeDOB) [PASS]</div>
+<div class="log-line">     Expected : &quot;11/16/1959&quot;</div>
+<div class="log-line">     Actual   : &quot;11/16/1959&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  5. Field: &quot;Address&quot; (ID: #patientAddress) [PASS]</div>
+<div class="log-line">     Expected : &quot;8712 N MAGNOLIA AVE SPC 166 SANTEE, CA 92071-4547&quot;</div>
+<div class="log-line">     Actual   : &quot;8712 N MAGNOLIA AVE SPC 166 SANTEE, CA 92071-4547&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  6. Field: &quot;Phone&quot; (ID: #patientPhone) [PASS]</div>
+<div class="log-line">     Expected : &quot;+16198890000&quot;</div>
+<div class="log-line">     Actual   : &quot;+16198890000&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  SECTION: BILLING INFORMATION</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line log-pass">  1. Field: &quot;Primary Insurance&quot; (ID: #primaryInsurance) [PASS]</div>
+<div class="log-line">     Expected : &quot;MEDICARE-CA SOUTHERN (MEDICARE)&quot;</div>
+<div class="log-line">     Actual   : &quot;MEDICARE-CA SOUTHERN (MEDICARE)&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  2. Field: &quot;ID&quot; (ID: #primaryInsurancePolicyID) [PASS]</div>
+<div class="log-line">     Expected : &quot;1Y13Y12YY00&quot;</div>
+<div class="log-line">     Actual   : &quot;1Y13Y12YY00&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  3. Field: &quot;Policy Holder&quot; (ID: #primaryInsurancePolicyHolder) [PASS]</div>
+<div class="log-line">     Expected : &quot;SMITH, JOANNA. M&quot;</div>
+<div class="log-line">     Actual   : &quot;SMITH, JOANNA. M&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  4. Field: &quot;Secondary Insurance&quot; (ID: #secondaryInsurance) [PASS]</div>
+<div class="log-line">     Expected : &quot;Molina Healthcare of CA (Medicaid Replacement - HMO)&quot;</div>
+<div class="log-line">     Actual   : &quot;Molina Healthcare of CA (Medicaid Replacement - HMO)&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  5. Field: &quot;ID&quot; (ID: #secondaryInsurancePolicyID) [PASS]</div>
+<div class="log-line">     Expected : &quot;123456789&quot;</div>
+<div class="log-line">     Actual   : &quot;123456789&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  6. Field: &quot;Group&quot; (ID: #secondaryInsuranceGroup) [PASS]</div>
+<div class="log-line">     Expected : &quot;HTP123456789&quot;</div>
+<div class="log-line">     Actual   : &quot;HTP123456789&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  7. Field: &quot;Policy Holder&quot; (ID: #secondaryInsurancePolicyHolder) [PASS]</div>
+<div class="log-line">     Expected : &quot;SMITH, JOANNA M&quot;</div>
+<div class="log-line">     Actual   : &quot;SMITH, JOANNA M&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  SECTION: OTHER</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line log-pass">  1. Field: &quot;Drawn by:&quot; (ID: #drawnBy) [PASS]</div>
+<div class="log-line">     Expected : [BLANK / EMPTY]</div>
+<div class="log-line">     Actual   : [BLANK / EMPTY]</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  2. Field: &quot;Date/Time Drawn:&quot; (ID: #datetimeDrawn) [PASS]</div>
+<div class="log-line">     Expected : [BLANK / EMPTY]</div>
+<div class="log-line">     Actual   : [BLANK / EMPTY]</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-pass">  3. Field: &quot;Ordering Provider Signature&quot; (ID: #orderingProviderSignature) [PASS]</div>
+<div class="log-line">     Expected : &quot;SIGNED&quot;</div>
+<div class="log-line">     Actual   : &quot;SIGNED&quot;</div>
+<div class="log-line log-pass">     Status   : PASS</div>
+<div class="log-line log-head">
+[STEP 7] Executing Magic Pen &amp; Post-Analysis validation...</div>
+<div class="log-line">
+[UC08 - ACTION] Locating and clicking Magic Pen button (top right of Digitized Form)...</div>
+<div class="log-line">[UC08 - ACTION] Magic Pen clicked using selector: button:has([data-testid=&quot;AutoFixNormalOutlinedIcon&quot;])</div>
+<div class="log-line">
+[POST-ANALYSIS VALIDATION] (UC09, UC10, UC11, UC12) Validating candidate lists, values, and counts...</div>
+<div class="log-line">  [POST-ANALYSIS] Total supporting document items detected: 2</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  POST-ANALYSIS SECTION: ORDER</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Lab Order Date expected: 09/16/2025</div>
+<div class="log-line">Lab Order Date found: 09/16/2025</div>
+<div class="log-line">
+Lab Order Date select options expected: 0</div>
+<div class="log-line">Lab Order Date select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Lab expected: NURSEDX LAB SERVICES</div>
+<div class="log-line">Lab found: NURSEDX LAB SERVICES</div>
+<div class="log-line">
+Lab select options expected: 0</div>
+<div class="log-line">Lab select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Lab Address expected: 6392 MCLEOD DR STE 9 LAS VEGAS, CA 89120</div>
+<div class="log-line">Lab Address found: 6392 MCLEOD DR STE 9 LAS VEGAS, CA 89120</div>
+<div class="log-line">
+Lab Address select options expected: 0</div>
+<div class="log-line">Lab Address select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Lab Phone expected: +17024442427</div>
+<div class="log-line">Lab Phone found: +17024442427</div>
+<div class="log-line">
+Lab Phone select options expected: 0</div>
+<div class="log-line">Lab Phone select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Lab Fax expected: +17024442467</div>
+<div class="log-line">Lab Fax found: +17024442467</div>
+<div class="log-line">
+Lab Fax select options expected: 0</div>
+<div class="log-line">Lab Fax select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Ordering Provider expected: MARY GESSNER-PETERSON, DO Main Office</div>
+<div class="log-line">Ordering Provider found: MARY GESSNER-PETERSON, DO Main Office</div>
+<div class="log-line">
+Ordering Provider select options expected: 0</div>
+<div class="log-line">Ordering Provider select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Ordering Provider Address expected: 1832 Alpine Blvd Suite B ALPINE, CA 91901-3876</div>
+<div class="log-line">Ordering Provider Address found: 1832 Alpine Blvd Suite B ALPINE, CA 91901-3876</div>
+<div class="log-line">
+Ordering Provider Address select options expected: 0</div>
+<div class="log-line">Ordering Provider Address select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Ordering Provider Phone expected: +16193264445</div>
+<div class="log-line">Ordering Provider Phone found: +16193264445</div>
+<div class="log-line">
+Ordering Provider Phone select options expected: 0</div>
+<div class="log-line">Ordering Provider Phone select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Ordering Provider Fax expected: +16197221721</div>
+<div class="log-line">Ordering Provider Fax found: +16197221721</div>
+<div class="log-line">
+Ordering Provider Fax select options expected: 0</div>
+<div class="log-line">Ordering Provider Fax select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  POST-ANALYSIS SECTION: PATIENT INFORMATION</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Patient Name expected: SMITH, JOANNA M</div>
+<div class="log-line">Patient Name found: SMITH, JOANNA M</div>
+<div class="log-line">
+Patient Name select options expected: 0</div>
+<div class="log-line">Patient Name select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Patient ID expected: 24059</div>
+<div class="log-line">Patient ID found: 24059</div>
+<div class="log-line">
+Patient ID select options expected: 0</div>
+<div class="log-line">Patient ID select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Sex expected: F</div>
+<div class="log-line">Sex found: F</div>
+<div class="log-line">
+Sex select options expected: 0</div>
+<div class="log-line">Sex select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">DOB expected: 11/16/1959</div>
+<div class="log-line">DOB found: 11/16/1959</div>
+<div class="log-line">
+DOB select options expected: 1</div>
+<div class="log-line">DOB select options found: 1</div>
+<div class="log-line">
+DOB select option 1 expected: 11/16/1959</div>
+<div class="log-line">DOB select option 1 found: 11/16/1959</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Address expected: 8712 N MAGNOLIA AVE SPC 166 SANTEE, CA 92071-4547</div>
+<div class="log-line">Address found: 8712 N MAGNOLIA AVE SPC 166 SANTEE, CA 92071-4547</div>
+<div class="log-line">
+Address select options expected: 0</div>
+<div class="log-line">Address select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Phone expected: +16198890000</div>
+<div class="log-line">Phone found: +16198890000</div>
+<div class="log-line">
+Phone select options expected: 0</div>
+<div class="log-line">Phone select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  POST-ANALYSIS SECTION: BILLING INFORMATION</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Primary Insurance expected: MEDICARE-CA SOUTHERN (MEDICARE)</div>
+<div class="log-line">Primary Insurance found: MEDICARE-CA SOUTHERN (MEDICARE)</div>
+<div class="log-line">
+Primary Insurance select options expected: 0</div>
+<div class="log-line">Primary Insurance select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">ID expected: 1Y13Y12YY00</div>
+<div class="log-line">ID found: 1Y13Y12YY00</div>
+<div class="log-line">
+ID select options expected: 0</div>
+<div class="log-line">ID select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Policy Holder expected: SMITH, JOANNA. M</div>
+<div class="log-line">Policy Holder found: SMITH, JOANNA. M</div>
+<div class="log-line">
+Policy Holder select options expected: 0</div>
+<div class="log-line">Policy Holder select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Secondary Insurance expected: Molina Healthcare of CA (Medicaid Replacement - HMO)</div>
+<div class="log-line">Secondary Insurance found: Molina Healthcare of CA (Medicaid Replacement - HMO)</div>
+<div class="log-line">
+Secondary Insurance select options expected: 0</div>
+<div class="log-line">Secondary Insurance select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">ID expected: 123456789</div>
+<div class="log-line">ID found: 123456789</div>
+<div class="log-line">
+ID select options expected: 0</div>
+<div class="log-line">ID select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Group expected: HTP123456789</div>
+<div class="log-line">Group found: HTP123456789</div>
+<div class="log-line">
+Group select options expected: 0</div>
+<div class="log-line">Group select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Policy Holder expected: SMITH, JOANNA M</div>
+<div class="log-line">Policy Holder found: SMITH, JOANNA M</div>
+<div class="log-line">
+Policy Holder select options expected: 0</div>
+<div class="log-line">Policy Holder select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  POST-ANALYSIS SECTION: OTHER</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Drawn by: expected: </div>
+<div class="log-line">Drawn by: found: [BLANK / EMPTY]</div>
+<div class="log-line">
+Drawn by: select options expected: 0</div>
+<div class="log-line">Drawn by: select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Date/Time Drawn: expected: </div>
+<div class="log-line">Date/Time Drawn: found: [BLANK / EMPTY]</div>
+<div class="log-line">
+Date/Time Drawn: select options expected: 0</div>
+<div class="log-line">Date/Time Drawn: select options found: 0</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line">
+-------------------------------------------------------</div>
+<div class="log-line log-head">Post magic-wand:</div>
+<div class="log-line">Ordering Provider Signature expected: SIGNED</div>
+<div class="log-line">Ordering Provider Signature found: SIGNED</div>
+<div class="log-line">
+Ordering Provider Signature select options expected: 2</div>
+<div class="log-line">Ordering Provider Signature select options found: 2</div>
+<div class="log-line">
+Ordering Provider Signature select option 1 expected: SIGNED</div>
+<div class="log-line">Ordering Provider Signature select option 1 found: SIGNED</div>
+<div class="log-line">
+Ordering Provider Signature select option 2 expected: UNSIGNED</div>
+<div class="log-line">Ordering Provider Signature select option 2 found: UNSIGNED</div>
+<div class="log-line log-pass">
+Test : Success</div>
+<div class="log-line">-------------------------------------------------------</div>
+<div class="log-line log-head">
+=================================================================</div>
+<div class="log-line">  PATIENT SUMMARY: ATHENATEST</div>
+<div class="log-line log-head">=================================================================</div>
+<div class="log-line">  Pre-Analysis  -&gt; Checked: 25 | Passed: 25 | Failed: 0</div>
+<div class="log-line">  Post-Analysis -&gt; Checked: 25 | Passed: 25 | Failed: 0</div>
+<div class="log-line">  Text Report   -&gt; C:\Users\DELL\Desktop\Onymos Automation\report\txt\nursedx\athenatest_report.txt</div>
+<div class="log-line">  HTML Report   -&gt; C:\Users\DELL\Desktop\Onymos Automation\report\html\nursedx\athenatest_report.html</div>
+<div class="log-line log-head">=================================================================
+</div></div>
+      </details>
+    </div>
+  </div>
+
+  <script>
+    function syncFilterGroups() {
+      const mode = document.getElementById('filter-fail').checked
+        ? 'fail'
+        : (document.getElementById('filter-pass').checked ? 'pass' : 'all');
+
+      document.querySelectorAll('.section-group').forEach(group => {
+        const items = group.querySelectorAll('.filter-item');
+        const visibleCount = Array.from(items).filter(el => {
+          return mode === 'all' || el.getAttribute('data-status') === mode;
+        }).length;
+        group.classList.toggle('hidden', visibleCount === 0);
+      });
+
+      document.querySelectorAll('.filterable-card').forEach(card => {
+        const visibleGroups = card.querySelectorAll('.section-group:not(.hidden)').length;
+        card.classList.toggle('hidden', visibleGroups === 0);
+      });
+    }
+  </script>
+</body>
+</html>

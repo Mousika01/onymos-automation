@@ -1,0 +1,419 @@
+{
+  "patient": "Order Form for Demo",
+  "document": "Order Form for Demo",
+  "folder": "NurseDx",
+  "subfolder": "Kareo",
+  "application": {
+    "url": "https://demo-docknow.onymos.net/"
+  },
+  "sections": [
+    {
+      "id": "section-sections",
+      "name": "Sections"
+    },
+    {
+      "id": "section-summary",
+      "name": "Summary"
+    },
+    {
+      "id": "section-provider-information",
+      "name": "Provider Information"
+    },
+    {
+      "id": "section-specimen-physician-information",
+      "name": "Specimen/Physician Information"
+    },
+    {
+      "id": "section-patient-information",
+      "name": "Patient Information"
+    },
+    {
+      "id": "section-billing-information",
+      "name": "Billing Information"
+    },
+    {
+      "id": "section-guarantor-information",
+      "name": "Guarantor Information"
+    },
+    {
+      "id": "section-order-information",
+      "name": "Order Information"
+    }
+  ],
+  "preAnalysis": {
+    "fields": [
+      {
+        "id": "providerName",
+        "label": "Provider Name",
+        "section": "Provider Information",
+        "selector": "#providerName",
+        "expected": "Vista Roseville"
+      },
+      {
+        "id": "providerAddress",
+        "label": "Provider Address",
+        "section": "Provider Information",
+        "selector": "#providerAddress",
+        "expected": "100 Sterling Ct"
+      },
+      {
+        "id": "providerPhone",
+        "label": "Provider Phone",
+        "section": "Provider Information",
+        "selector": "#providerPhone",
+        "expected": "+19257081901"
+      },
+      {
+        "id": "physicianOrderDate",
+        "label": "Order Date",
+        "section": "Specimen/Physician Information",
+        "selector": "#physicianOrderDate",
+        "expected": "09/09/2025"
+      },
+      {
+        "id": "physicianTestDate",
+        "label": "Test Date",
+        "section": "Specimen/Physician Information",
+        "selector": "#physicianTestDate",
+        "expected": "09/09/2025"
+      },
+      {
+        "id": "physicianOrderingPhysician",
+        "label": "Ordering Physician",
+        "section": "Specimen/Physician Information",
+        "selector": "#physicianOrderingPhysician",
+        "expected": "MOHAMMED UMER WARIS"
+      },
+      {
+        "id": "physicianLabReference",
+        "label": "Lab Reference #",
+        "section": "Specimen/Physician Information",
+        "selector": "#physicianLabReference",
+        "expected": "35648612"
+      },
+      {
+        "id": "physicianNpi",
+        "label": "NPI",
+        "section": "Specimen/Physician Information",
+        "selector": "#physicianNpi",
+        "expected": "-"
+      },
+      {
+        "id": "physicianPhone",
+        "label": "Practice Phone",
+        "section": "Specimen/Physician Information",
+        "selector": "#physicianPhone",
+        "expected": "(855) 434 - 7763"
+      },
+      {
+        "id": "physicianFax",
+        "label": "Practice Fax",
+        "section": "Specimen/Physician Information",
+        "selector": "#physicianFax",
+        "expected": "+19492815550"
+      },
+      {
+        "id": "patientName",
+        "label": "Patient Name",
+        "section": "Patient Information",
+        "selector": "#patientName",
+        "expected": "Mustafa Smith"
+      },
+      {
+        "id": "patientDob",
+        "label": "DoB",
+        "section": "Patient Information",
+        "selector": "#patientDob",
+        "expected": "03/05/1960"
+      },
+      {
+        "id": "patientGender",
+        "label": "Gender",
+        "section": "Patient Information",
+        "selector": "#patientGender",
+        "expected": "M"
+      },
+      {
+        "id": "patientId",
+        "label": "Patient ID",
+        "section": "Patient Information",
+        "selector": "#patientId",
+        "expected": "123456789"
+      },
+      {
+        "id": "patientSsn",
+        "label": "SSN",
+        "section": "Patient Information",
+        "selector": "#patientSsn",
+        "expected": "-"
+      },
+      {
+        "id": "patientAddress",
+        "label": "Address",
+        "section": "Patient Information",
+        "selector": "#patientAddress",
+        "expected": "124 Imaginary Lane"
+      },
+      {
+        "id": "patientCityStateZip",
+        "label": "City, State, ZIP",
+        "section": "Patient Information",
+        "selector": "#patientCityStateZip",
+        "expected": "Roseville, CA 95661"
+      },
+      {
+        "id": "patientMobilePhone",
+        "label": "Mobile Phone",
+        "section": "Patient Information",
+        "selector": "#patientMobilePhone",
+        "expected": "(945) 123-5890"
+      },
+      {
+        "id": "patientHomePhone",
+        "label": "Home Phone",
+        "section": "Patient Information",
+        "selector": "#patientHomePhone",
+        "expected": "(945) 123-3903"
+      },
+      {
+        "id": "patientWorkPhone",
+        "label": "Work Phone",
+        "section": "Patient Information",
+        "selector": "#patientWorkPhone",
+        "expected": "-"
+      },
+      {
+        "id": "billlingPrimaryInsCode",
+        "label": "Primary Ins. Code",
+        "section": "Billing Information",
+        "selector": "#billlingPrimaryInsCode",
+        "expected": "413"
+      },
+      {
+        "id": "billingPrimaryName",
+        "label": "Primary Ins. Name",
+        "section": "Billing Information",
+        "selector": "#billingPrimaryName",
+        "expected": "Southern Medicare"
+      },
+      {
+        "id": "billingPrimaryAddress",
+        "label": "Address",
+        "section": "Billing Information",
+        "selector": "#billingPrimaryAddress",
+        "expected": "PO Box 1051"
+      },
+      {
+        "id": "billingPrimaryCityStateZip",
+        "label": "City, State, ZIP",
+        "section": "Billing Information",
+        "selector": "#billingPrimaryCityStateZip",
+        "expected": "Augusta,GA, 30903-1051"
+      },
+      {
+        "id": "billingPrimaryWorkersComp",
+        "label": "Worker's Comp",
+        "section": "Billing Information",
+        "selector": "#billingPrimaryWorkersComp",
+        "expected": "No"
+      },
+      {
+        "id": "billingPrimaryPolicy",
+        "label": "Policy #",
+        "section": "Billing Information",
+        "selector": "#billingPrimaryPolicy",
+        "expected": "1XF9XX9XX99"
+      },
+      {
+        "id": "billingPrimaryGroup",
+        "label": "Group #",
+        "section": "Billing Information",
+        "selector": "#billingPrimaryGroup",
+        "expected": "-"
+      },
+      {
+        "id": "billingPrimaryGroupName",
+        "label": "Emp/Group Name",
+        "section": "Billing Information",
+        "selector": "#billingPrimaryGroupName",
+        "expected": "-"
+      },
+      {
+        "id": "billingPrimaryInsured",
+        "label": "Insured",
+        "section": "Billing Information",
+        "selector": "#billingPrimaryInsured",
+        "expected": "Mustafa Smith"
+      },
+      {
+        "id": "billingSecondaryInsCode",
+        "label": "Secondary Ins. Code",
+        "section": "Billing Information",
+        "selector": "#billingSecondaryInsCode",
+        "expected": "244"
+      },
+      {
+        "id": "billingSecondaryName",
+        "label": "Secondary Ins. Name",
+        "section": "Billing Information",
+        "selector": "#billingSecondaryName",
+        "expected": "Northern Medicare"
+      },
+      {
+        "id": "billingSecondaryAddress",
+        "label": "Address",
+        "section": "Billing Information",
+        "selector": "#billingSecondaryAddress",
+        "expected": "PO Box 6774"
+      },
+      {
+        "id": "billingSecondaryCityStateZip",
+        "label": "City, State, ZIP",
+        "section": "Billing Information",
+        "selector": "#billingSecondaryCityStateZip",
+        "expected": "Fargo,ND, 58108-6774"
+      },
+      {
+        "id": "billingSecondaryWorkersComp",
+        "label": "Worker's Comp",
+        "section": "Billing Information",
+        "selector": "#billingSecondaryWorkersComp",
+        "expected": "No"
+      },
+      {
+        "id": "billingSecondaryPolicy",
+        "label": "Policy #",
+        "section": "Billing Information",
+        "selector": "#billingSecondaryPolicy",
+        "expected": "1XF9XX9XX99"
+      },
+      {
+        "id": "billingSecondaryGroup",
+        "label": "Group #",
+        "section": "Billing Information",
+        "selector": "#billingSecondaryGroup",
+        "expected": "-"
+      },
+      {
+        "id": "billingSecondaryGroupName",
+        "label": "Emp/Group Name",
+        "section": "Billing Information",
+        "selector": "#billingSecondaryGroupName",
+        "expected": "-"
+      },
+      {
+        "id": "billingSecondaryInsured",
+        "label": "Insured",
+        "section": "Billing Information",
+        "selector": "#billingSecondaryInsured",
+        "expected": "MUSTAFA SMITH"
+      },
+      {
+        "id": "guarantorName",
+        "label": "Name",
+        "section": "Guarantor Information",
+        "selector": "#guarantorName",
+        "expected": "MUSTAFA SMITH"
+      },
+      {
+        "id": "guarantorAddress",
+        "label": "Address",
+        "section": "Guarantor Information",
+        "selector": "#guarantorAddress",
+        "expected": "124 Imaginary Lane"
+      },
+      {
+        "id": "guarantorCityStateZip",
+        "label": "City, State, ZIP",
+        "section": "Guarantor Information",
+        "selector": "#guarantorCityStateZip",
+        "expected": "Roseville, CA 95661"
+      },
+      {
+        "id": "guarantorRelationship",
+        "label": "Relationship",
+        "section": "Guarantor Information",
+        "selector": "#guarantorRelationship",
+        "expected": "Self"
+      },
+      {
+        "id": "guarantorPhone",
+        "label": "Phone",
+        "section": "Guarantor Information",
+        "selector": "#guarantorPhone",
+        "expected": "(945) 123-5890"
+      },
+      {
+        "id": "orderInformationFasting",
+        "label": "Fasting",
+        "section": "Order Information",
+        "selector": "#orderInformationFasting",
+        "expected": "Yes / No"
+      },
+      {
+        "id": "orderInformationCollectAtDrawSite",
+        "label": "Collect at Draw Site",
+        "section": "Order Information",
+        "selector": "#orderInformationCollectAtDrawSite",
+        "expected": "Yes / No"
+      },
+      {
+        "id": "orderInformationIcdCodes",
+        "label": "ICD Codes",
+        "section": "Order Information",
+        "selector": "#orderInformationIcdCodes",
+        "expected": "R79.89, R79.9"
+      },
+      {
+        "id": "orderInformationIcdCodeDescriptions",
+        "label": "ICD Code Descriptions",
+        "section": "Order Information",
+        "selector": "#orderInformationIcdCodeDescriptions",
+        "expected": "R79.89: Other specified abnormal findings of blood chemistry, R79.9: Abnormal finding of blood chemistry, unspecified"
+      },
+      {
+        "id": "orderInformationStatus",
+        "label": "Order Information Status",
+        "section": "Order Information",
+        "selector": "#orderInformationStatus",
+        "expected": "Routine"
+      },
+      {
+        "id": "orderInformationName",
+        "label": "Order Information Name",
+        "section": "Order Information",
+        "selector": "#orderInformationName",
+        "expected": "LH TSH"
+      },
+      {
+        "id": "authorizingSignature",
+        "label": "Authorizing Signature",
+        "section": "Order Information",
+        "selector": "#authorizingSignature",
+        "expected": "the"
+      },
+      {
+        "id": "authorizingSignatureDate",
+        "label": "Date",
+        "section": "Order Information",
+        "selector": "#authorizingSignatureDate",
+        "expected": "09/08/2025"
+      },
+      {
+        "id": "patientSignature",
+        "label": "Patient Signature",
+        "section": "Order Information",
+        "selector": "#patientSignature",
+        "expected": "UNSIGNED"
+      },
+      {
+        "id": "patientSignatureDate",
+        "label": "Date",
+        "section": "Order Information",
+        "selector": "#patientSignatureDate",
+        "expected": "",
+        "expectedBlank": true
+      }
+    ]
+  }
+}

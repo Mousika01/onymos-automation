@@ -479,9 +479,6 @@ async function extractFormAndReferenceData(page) {
 
   } catch (err) {
     console.error('\n[ERROR] Automation encountered an error:', err.message);
-    const screenshotPath = path.join(__dirname, 'error_screenshot.png');
-    await page.screenshot({ path: screenshotPath, fullPage: true }).catch(() => {});
-    console.error(`[ERROR] Screenshot captured at: ${screenshotPath}`);
   } finally {
     await browser.close();
     console.log('[BROWSER] Microsoft Edge closed.');

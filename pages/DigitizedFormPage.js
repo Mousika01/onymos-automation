@@ -62,6 +62,8 @@ class DigitizedFormPage extends BasePage {
   async findFieldInput(fieldInfo) {
     const isExpectedCheckbox = fieldInfo.type === 'checkbox';
     const isUsableMatch = async (loc, timeoutMs) => {
+      if ((await loc.count().catch(() => 0)) === 0) return false;
+      await loc.scrollIntoViewIfNeeded().catch(() => {});
       if (!(await loc.isVisible({ timeout: timeoutMs }).catch(() => false))) return false;
       if (!isExpectedCheckbox) {
         const t = await loc.getAttribute('type').catch(() => '');
@@ -266,6 +268,8 @@ class DigitizedFormPage extends BasePage {
     for (const sel of penSelectors) {
       const btn = this.page.locator(sel).first();
       if (await btn.isVisible({ timeout: 2000 }).catch(() => false)) {
+        const isEnabled = await btn.isEnabled().catch(() => true);
+        if (!isEnabled) continue;
         await btn.scrollIntoViewIfNeeded().catch(() => { });
         await btn.click({ force: true });
         console.log(`[UC08 - ACTION] Magic Pen clicked using selector: ${sel}`);
@@ -379,6 +383,7 @@ class DigitizedFormPage extends BasePage {
           'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'
         ]);
         const isStateField = fieldId.toLowerCase().includes('state');
+        const isSignatureField = fieldId.toLowerCase().includes('signature');
 
         let listbox = null;
 
@@ -413,7 +418,9 @@ class DigitizedFormPage extends BasePage {
             const txt = opt.innerText?.trim();
             // Collect all candidate occurrence items from dropdown
             if (txt) {
-              if (isStateField || (!usStates.has(txt) && txt !== 'SIGNED' && txt !== 'UNSIGNED')) {
+              const keepState = isStateField || !usStates.has(txt);
+              const keepSignature = isSignatureField || (txt !== 'SIGNED' && txt !== 'UNSIGNED');
+              if (keepState && keepSignature) {
                 items.push(txt);
               }
             }
@@ -427,7 +434,9 @@ class DigitizedFormPage extends BasePage {
             box.querySelectorAll('[role="option"], .react-aria-ListBoxItem, [class*="candidate"]').forEach(el => {
               const txt = el.innerText?.trim();
               if (txt && txt.length > 0 && txt.length < 50) {
-                if (isStateField || (!usStates.has(txt) && txt !== 'SIGNED' && txt !== 'UNSIGNED')) {
+                const keepState = isStateField || !usStates.has(txt);
+                const keepSignature = isSignatureField || (txt !== 'SIGNED' && txt !== 'UNSIGNED');
+                if (keepState && keepSignature) {
                   items.push(txt);
                 }
               }
@@ -443,14 +452,20 @@ class DigitizedFormPage extends BasePage {
       const hasExpectedMain = field.expected !== undefined;
       const expectedVal = hasExpectedMain ? String(field.expected) : (expectedList.length > 0 ? expectedList[0] : '');
 
-      // Filter out any global states/signatures that might have leaked from form selects
-      const usStatesJunk = new Set([
+      // Filter out any global states/signatures that might have leaked from other form selects
+      const usStatesOnly = new Set([
         'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY',
         'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND',
-        'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY', 'SIGNED', 'UNSIGNED'
+        'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'
       ]);
       const isStateField = field.id.toLowerCase().includes('state');
-      const cleanCandidates = candidateTexts.filter(c => isStateField || !usStatesJunk.has(c.trim()));
+      const isSignatureField = field.id.toLowerCase().includes('signature') || (field.label || '').toLowerCase().includes('signature');
+      const cleanCandidates = candidateTexts.filter(c => {
+        const trimmed = c.trim();
+        if (!isStateField && usStatesOnly.has(trimmed)) return false;
+        if (!isSignatureField && (trimmed === 'SIGNED' || trimmed === 'UNSIGNED')) return false;
+        return true;
+      });
 
       // 1. Validate main input value against postAnalysis.expected (if configured)
       const mainValueMatches = !hasExpectedMain
@@ -551,6 +566,229 @@ class DigitizedFormPage extends BasePage {
       totalSupportingDocs,
       fieldResults: results,
     };
+  }
+
+  /**
+   * Generic Live Section Discovery: Detect actual section headers present on the live Digitized Form
+   */
+  async discoverLiveSections() {
+    console.log('\n[UC03 / SECTIONS] Discovering live form sections...');
+
+    // Expand any collapsed accordions first so all sections and fields are visible
+    await this.page.evaluate(() => {
+      document.querySelectorAll('[class*="MuiAccordionSummary"][aria-expanded="false"], button[aria-expanded="false"]').forEach(btn => {
+        try { btn.click(); } catch (_) {}
+      });
+    });
+    await this.page.waitForTimeout(800);
+
+    const sectionTitles = await this.page.evaluate(() => {
+      const ignore = new Set([
+        'Digitized Form',
+        'Check Eligibility',
+        'Check Prior Auth',
+        'Submit',
+        'Exit',
+        'Document Center',
+        'Metrics Dashboard',
+        'Home',
+        'Settings',
+        'Create New',
+      ]);
+      const titles = [];
+      const addTitle = (raw) => {
+        const line = String(raw || '').split(/\r?\n/)[0].trim();
+        if (!line || line.length < 2 || line.length > 80) return;
+        if (/^\d+$/.test(line) || ignore.has(line)) return;
+        if (!titles.includes(line)) titles.push(line);
+      };
+
+      // 1. MUI AccordionSummary headers
+      document.querySelectorAll('[class*="MuiAccordionSummary"]').forEach(el => {
+        const heading = el.querySelector('h1, h2, h3, h4, h5, h6, p, span, div') || el;
+        addTitle(heading.innerText);
+      });
+
+      // 2. Semantic section/heading elements inside the form area
+      if (titles.length === 0) {
+        const formRoot = document.querySelector('form') || document.body;
+        formRoot.querySelectorAll('[id^="section-"] h2, [id^="section-"] h3, section h2, section h3, h2, h3, h4, [role="heading"]').forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+          // Exclude left navigation sidebar
+          if (rect.left < 220) return;
+          addTitle(el.innerText);
+        });
+      }
+
+      return titles;
+    });
+
+    const results = sectionTitles.map(name => ({
+      id: 'section-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+      name,
+      isLoaded: true,
+    }));
+
+    results.forEach((sec, idx) => {
+      console.log(`  ${idx + 1}. Section: "${sec.name}" (Loaded: ${sec.isLoaded})`);
+    });
+
+    return results;
+  }
+
+  /**
+   * Generic Live Discovery: Extract all visible form fields across loaded sections
+   * when no static *_reference.json exists for a document.
+   */
+  async discoverLivePreFields(loadedSections = []) {
+    for (const sec of loadedSections) {
+      if (sec.isLoaded) {
+        await this.ensureSectionExpanded(sec.name);
+      }
+    }
+
+    const discovered = await this.page.evaluate((sectionNames) => {
+      const fields = [];
+      const seenIds = new Set();
+
+      // Pre-compute y-positions of discovered section header elements in the form panel
+      const headerPositions = [];
+      for (const secName of sectionNames) {
+        const matchEl = Array.from(document.querySelectorAll('[class*="MuiAccordionSummary"], h1, h2, h3, h4, [role="heading"], p, span, div'))
+          .find(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0 || rect.left < 220) return false;
+            const firstLine = (el.innerText || '').split(/\r?\n/)[0].trim();
+            return firstLine === secName;
+          });
+        if (matchEl) {
+          headerPositions.push({ name: secName, top: matchEl.getBoundingClientRect().top });
+        }
+      }
+      headerPositions.sort((a, b) => a.top - b.top);
+
+      const inputs = Array.from(document.querySelectorAll('input[id], textarea[id], input[name], textarea[name]'));
+
+      for (const el of inputs) {
+        const type = (el.getAttribute('type') || 'text').toLowerCase();
+        if (type === 'hidden' || type === 'search') continue;
+
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0 && type !== 'checkbox' && type !== 'radio') continue;
+
+        const id = el.id || el.getAttribute('name');
+        if (!id || id === 'toggleSwitch' || seenIds.has(id)) continue;
+        seenIds.add(id);
+
+        // Find label text near element
+        let label = '';
+        if (el.id) {
+          const lbl = document.querySelector(`label[for="${CSS.escape(el.id)}"]`);
+          if (lbl) label = lbl.innerText?.trim() || '';
+        }
+        if (!label) {
+          const container = el.closest('.MuiFormControl-root, .react-aria-ComboBox, label, div');
+          const lbl = container ? container.querySelector('label, span') : null;
+          if (lbl && lbl.innerText) label = lbl.innerText.split('\n')[0].trim();
+        }
+        if (!label) label = id;
+
+        // Determine actual section: 1) enclosing accordion/section, 2) nearest header above input
+        let section = 'General Information';
+        const accordion = el.closest('.MuiAccordion-root, [class*="MuiAccordion-root"], section, [id^="section-"]');
+        if (accordion) {
+          const summary = accordion.querySelector('[class*="MuiAccordionSummary"], h1, h2, h3, h4, [role="heading"]');
+          const summaryLine = (summary?.innerText || accordion.innerText || '').split(/\r?\n/)[0].trim();
+          const matched = sectionNames.find(s => s === summaryLine) || sectionNames.find(s => (accordion.innerText || '').includes(s));
+          if (matched) {
+            section = matched;
+          } else if (summaryLine && summaryLine.length > 1 && summaryLine.length <= 80) {
+            section = summaryLine;
+          }
+        }
+        if (section === 'General Information' && headerPositions.length > 0) {
+          const above = headerPositions.filter(h => h.top <= rect.top + 10);
+          if (above.length > 0) {
+            section = above[above.length - 1].name;
+          }
+        }
+
+        const isCheckbox = type === 'checkbox' || type === 'radio';
+        const val = isCheckbox
+          ? (el.checked || el.getAttribute('aria-checked') === 'true' ? 'checked' : 'unchecked')
+          : (el.value || '');
+
+        const fieldObj = {
+          id,
+          label,
+          section,
+          selector: el.id ? `#${el.id}` : `[name="${el.getAttribute('name')}"]`,
+          expected: val,
+        };
+        if (isCheckbox) fieldObj.type = 'checkbox';
+        if (!isCheckbox && val.trim() === '') fieldObj.expectedBlank = true;
+        fields.push(fieldObj);
+      }
+      return fields;
+    }, loadedSections.map(s => s.name));
+
+    return discovered;
+  }
+
+  /**
+   * Generic Live Post-Analysis: Inspect fields that have supporting-doc candidates after Magic Pen
+   */
+  async discoverLivePostFields(preFields = []) {
+    const candidateFields = [];
+    for (const field of preFields) {
+      if (field.type === 'checkbox') continue;
+      const input = await this.findFieldInput(field);
+      if (!input) continue;
+
+      await input.scrollIntoViewIfNeeded().catch(() => {});
+      const currentVal = (await input.inputValue().catch(() => '')) || '';
+      await input.click().catch(() => {});
+      await this.page.waitForTimeout(450);
+
+      const candidates = await this.page.evaluate((fieldId) => {
+        const items = [];
+        const inputEl = document.getElementById(fieldId);
+        let listbox = null;
+        if (inputEl) {
+          const controlsId = inputEl.getAttribute('aria-controls') || inputEl.getAttribute('aria-owns');
+          if (controlsId) listbox = document.getElementById(controlsId);
+        }
+        if (!listbox && inputEl) {
+          const inputRect = inputEl.getBoundingClientRect();
+          const nearby = Array.from(document.querySelectorAll('.react-aria-Popover, [role="listbox"], [role="dialog"], [data-trigger="ComboBox"]'))
+            .filter(el => {
+              const r = el.getBoundingClientRect();
+              if (r.width === 0 || r.height === 0 || window.getComputedStyle(el).display === 'none') return false;
+              return Math.abs(r.top - inputRect.bottom) < 120 && Math.abs(r.left - inputRect.left) < 250;
+            });
+          if (nearby.length > 0) listbox = nearby[nearby.length - 1];
+        }
+        if (listbox) {
+          listbox.querySelectorAll('[role="option"], .react-aria-ListBoxItem, [class*="option"], [class*="candidate-item"], li').forEach(opt => {
+            const txt = opt.innerText?.trim();
+            if (txt) items.push(txt);
+          });
+        }
+        return items;
+      }, field.id);
+
+      await this.page.keyboard.press('Escape').catch(() => {});
+      candidateFields.push({
+        ...field,
+        postAnalysis: {
+          expected: currentVal,
+          expectedCount: candidates.length,
+          expectedValues: candidates,
+        },
+      });
+    }
+    return candidateFields;
   }
 }
 

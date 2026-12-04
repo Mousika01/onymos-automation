@@ -24,14 +24,6 @@ class BasePage {
     await locator.fill('');
     await locator.fill(text);
   }
-
-  async captureStepScreenshot(stepName) {
-    const sanitized = stepName.replace(/[^a-zA-Z0-9_-]/g, '_');
-    return await this.page.screenshot({
-      path: `screenshots/${Date.now()}_${sanitized}.png`,
-      fullPage: true,
-    });
-  }
 }
 
 module.exports = BasePage;

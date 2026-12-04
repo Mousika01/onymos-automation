@@ -20,1061 +20,1099 @@
 [DOC VIEW] Clicking "Digitize this Form"...
 [DOC VIEW] Digitized Form view loaded successfully!
 
-[STEP 5] Validating form sections...
+[STEP 5] Discovering & validating live form sections...
 
-[UC03 / SECTIONS] Validating section headers and structure...
-  1. Section: "Patient Information" (Loaded: true)
-  2. Section: "Ordering Physician Information" (Loaded: false)
-  3. Section: "Primary Insurance Information" (Loaded: false)
-  4. Section: "Secondary Insurance Information" (Loaded: false)
-  5. Section: "Bill to Patient" (Loaded: false)
-  6. Section: "Current Cancer Diagnosis" (Loaded: false)
-  7. Section: "Testing Options" (Loaded: false)
-  8. Section: "Ancestry" (Loaded: false)
-  9. Section: "History" (Loaded: true)
-  10. Section: "Authorization and Consent Information" (Loaded: false)
-  11. Section: "Pathology Information" (Loaded: false)
+[UC03 / SECTIONS] Discovering live form sections...
+  1. Section: "Sections" (Loaded: true)
+  2. Section: "Summary" (Loaded: true)
+  3. Section: "Diagnosis Codes" (Loaded: true)
+  4. Section: "Patient Information" (Loaded: true)
+  5. Section: "Insurance and Injury Information" (Loaded: true)
+  6. Section: "Patient Information (cont.)" (Loaded: true)
+  7. Section: "Requesting Provider" (Loaded: true)
+  8. Section: "Profile Requested" (Loaded: true)
+  9. Section: "InterACT Rx" (Loaded: true)
+  10. Section: "Other Tests Requested" (Loaded: true)
+  11. Section: "Other Tests Requested Not Included in Profile" (Loaded: true)
+  12. Section: "Footer" (Loaded: true)
+  13. Section: "Additional Comments" (Loaded: true)
 
-[STEP 6] Validating Pre-Analysis Form Fields (259 discovered)...
+[STEP 6] Validating Pre-Analysis Form Fields (258 discovered)...
 
 [PRE-ANALYSIS VALIDATION] (UC04, UC05, UC06, UC07) Checking initial fields before Magic Wand...
 
 =================================================================
-  SECTION: GENERAL INFORMATION
+  SECTION: DIAGNOSIS CODES
 =================================================================
-  1. Field: "toggleSwitch" (ID: #toggleSwitch) [PASS]
-     Expected : "unchecked"
-     Actual   : "unchecked"
-     Status   : PASS
-  2. Field: "z79891LongTermCurrentUse" (ID: #z79891LongTermCurrentUse) [PASS]
+  1. Field: "z79891LongTermCurrentUse" (ID: #z79891LongTermCurrentUse) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  3. Field: "f1120OpioidDependenceUncomplicated" (ID: #f1120OpioidDependenceUncomplicated) [PASS]
+  2. Field: "f1120OpioidDependenceUncomplicated" (ID: #f1120OpioidDependenceUncomplicated) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  4. Field: "z79899OtherLongTermCurrent" (ID: #z79899OtherLongTermCurrent) [PASS]
+  3. Field: "z79899OtherLongTermCurrent" (ID: #z79899OtherLongTermCurrent) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  5. Field: "g894ChronicPainSyndrome" (ID: #g894ChronicPainSyndrome) [PASS]
+  4. Field: "g894ChronicPainSyndrome" (ID: #g894ChronicPainSyndrome) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  6. Field: "others24369130899260734" (ID: #others24369130899260734) [PASS]
+  5. Field: "others24369130899260734" (ID: #others24369130899260734) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  7. Field: "Other ICD Codes" (ID: #otherICDCodes) [PASS]
+  6. Field: "Other ICD Codes" (ID: #otherICDCodes) [PASS]
      Expected : [BLANK / EMPTY]
      Actual   : [BLANK / EMPTY]
      Status   : PASS
-  8. Field: "First Name" (ID: #firstName) [PASS]
+
+=================================================================
+  SECTION: PATIENT INFORMATION
+=================================================================
+  1. Field: "First Name" (ID: #firstName) [PASS]
      Expected : "Sarah"
      Actual   : "Sarah"
      Status   : PASS
-  9. Field: "Last Name" (ID: #lastName) [PASS]
+  2. Field: "Last Name" (ID: #lastName) [PASS]
      Expected : "Martine"
      Actual   : "Martine"
      Status   : PASS
-  10. Field: "DOB" (ID: #dob) [PASS]
+  3. Field: "DOB" (ID: #dob) [PASS]
      Expected : "03/21/1974"
      Actual   : "03/21/1974"
      Status   : PASS
-  11. Field: "INSURANCE" (ID: #insurance) [PASS]
+
+=================================================================
+  SECTION: INSURANCE AND INJURY INFORMATION
+=================================================================
+  1. Field: "INSURANCE" (ID: #insurance) [PASS]
      Expected : "Medicaid MO"
      Actual   : "Medicaid MO"
      Status   : PASS
-  12. Field: "ID Number" (ID: #idNumber) [PASS]
+  2. Field: "ID Number" (ID: #idNumber) [PASS]
      Expected : "59448962"
      Actual   : "59448962"
      Status   : PASS
-  13. Field: "comm" (ID: #comm) [PASS]
+  3. Field: "comm" (ID: #comm) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  14. Field: "medicaid" (ID: #medicaid) [PASS]
+  4. Field: "medicaid" (ID: #medicaid) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  15. Field: "medicare" (ID: #medicare) [PASS]
+  5. Field: "medicare" (ID: #medicare) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  16. Field: "auto" (ID: #auto) [PASS]
+  6. Field: "auto" (ID: #auto) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  17. Field: "lopWc" (ID: #lopWc) [PASS]
+  7. Field: "lopWc" (ID: #lopWc) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  18. Field: "wC" (ID: #wC) [PASS]
+  8. Field: "wC" (ID: #wC) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  19. Field: "uninsuredSelf" (ID: #uninsuredSelf) [PASS]
+  9. Field: "uninsuredSelf" (ID: #uninsuredSelf) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  20. Field: "Date of Injury" (ID: #dateOfInjury) [PASS]
+  10. Field: "Date of Injury" (ID: #dateOfInjury) [PASS]
      Expected : "11/14/2025"
      Actual   : "11/14/2025"
      Status   : PASS
-  21. Field: "Injury-Related Diagnosis Code" (ID: #injuryrelatedDiagnosisCode) [PASS]
+  11. Field: "Injury-Related Diagnosis Code" (ID: #injuryrelatedDiagnosisCode) [PASS]
      Expected : [BLANK / EMPTY]
      Actual   : [BLANK / EMPTY]
      Status   : PASS
-  22. Field: "Client Name" (ID: #clientName) [PASS]
+  12. Field: "Client Name" (ID: #clientName) [PASS]
      Expected : [BLANK / EMPTY]
      Actual   : [BLANK / EMPTY]
      Status   : PASS
-  23. Field: "Patient S.S.#" (ID: #patientSs) [PASS]
+
+=================================================================
+  SECTION: PATIENT INFORMATION (CONT.)
+=================================================================
+  1. Field: "Patient S.S.#" (ID: #patientSs) [PASS]
      Expected : "581-12-7345"
      Actual   : "581-12-7345"
      Status   : PASS
-  24. Field: "First Name1" (ID: #firstName1) [PASS]
+  2. Field: "First Name1" (ID: #firstName1) [PASS]
      Expected : "Sarah"
      Actual   : "Sarah"
      Status   : PASS
-  25. Field: "MI" (ID: #middleInitial) [PASS]
+  3. Field: "MI" (ID: #middleInitial) [PASS]
      Expected : "A"
      Actual   : "A"
      Status   : PASS
-  26. Field: "Last Name" (ID: #lastName1) [PASS]
+  4. Field: "Last Name" (ID: #lastName1) [PASS]
      Expected : "Martinez"
      Actual   : "Martinez"
      Status   : PASS
-  27. Field: "sexM" (ID: #sexM) [PASS]
+  5. Field: "sexM" (ID: #sexM) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  28. Field: "female" (ID: #female) [PASS]
+  6. Field: "female" (ID: #female) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  29. Field: "Date of Birth" (ID: #date) [PASS]
+  7. Field: "Date of Birth" (ID: #date) [PASS]
      Expected : "03/12/1974"
      Actual   : "03/12/1974"
      Status   : PASS
-  30. Field: "Address" (ID: #address) [PASS]
+  8. Field: "Address" (ID: #address) [PASS]
      Expected : "587 Marble Lane"
      Actual   : "587 Marble Lane"
      Status   : PASS
-  31. Field: "City" (ID: #city) [PASS]
+  9. Field: "City" (ID: #city) [PASS]
      Expected : "windsor"
      Actual   : "windsor"
      Status   : PASS
-  32. Field: "State" (ID: #state) [PASS]
+  10. Field: "State" (ID: #state) [PASS]
      Expected : "MO"
      Actual   : "MO"
      Status   : PASS
-  33. Field: "Zip Code" (ID: #zipCode) [PASS]
+  11. Field: "Zip Code" (ID: #zipCode) [PASS]
      Expected : "65235"
      Actual   : "65235"
      Status   : PASS
-  34. Field: "Phone Number" (ID: #phoneNumber) [PASS]
+  12. Field: "Phone Number" (ID: #phoneNumber) [PASS]
      Expected : "(573) 269-8991"
      Actual   : "(573) 269-8991"
      Status   : PASS
-  35. Field: "Collector's Initials" (ID: #collectorsInitials) [PASS]
+  13. Field: "Collector's Initials" (ID: #collectorsInitials) [PASS]
      Expected : "LUG"
      Actual   : "LUG"
      Status   : PASS
-  36. Field: "Date Collected" (ID: #dateCollected) [PASS]
+  14. Field: "Date Collected" (ID: #dateCollected) [PASS]
      Expected : "12/30/2025"
      Actual   : "12/30/2025"
      Status   : PASS
-  37. Field: "orderingProvider1" (ID: #orderingProvider1) [PASS]
+
+=================================================================
+  SECTION: REQUESTING PROVIDER
+=================================================================
+  1. Field: "orderingProvider1" (ID: #orderingProvider1) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  38. Field: "1st Ordering Provider Name" (ID: #orderingProviderName1) [PASS]
+  2. Field: "1st Ordering Provider Name" (ID: #orderingProviderName1) [PASS]
      Expected : "Luvel Glanton, MD"
      Actual   : "Luvel Glanton, MD"
      Status   : PASS
-  39. Field: "orderingProvider2" (ID: #orderingProvider2) [PASS]
+  3. Field: "orderingProvider2" (ID: #orderingProvider2) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  40. Field: "2nd Ordering Provider Name" (ID: #orderingProviderName2) [PASS]
+  4. Field: "2nd Ordering Provider Name" (ID: #orderingProviderName2) [PASS]
      Expected : "Robert Kelly, MD"
      Actual   : "Robert Kelly, MD"
      Status   : PASS
-  41. Field: "orderingProvider3" (ID: #orderingProvider3) [PASS]
+  5. Field: "orderingProvider3" (ID: #orderingProvider3) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  42. Field: "3rd Ordering Provider Name" (ID: #orderingProviderName3) [PASS]
+  6. Field: "3rd Ordering Provider Name" (ID: #orderingProviderName3) [PASS]
      Expected : [BLANK / EMPTY]
      Actual   : [BLANK / EMPTY]
      Status   : PASS
-  43. Field: "orderingProvider4" (ID: #orderingProvider4) [PASS]
+  7. Field: "orderingProvider4" (ID: #orderingProvider4) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  44. Field: "4th Ordering Provider Name" (ID: #orderingProviderName4) [PASS]
+  8. Field: "4th Ordering Provider Name" (ID: #orderingProviderName4) [PASS]
      Expected : [BLANK / EMPTY]
      Actual   : [BLANK / EMPTY]
      Status   : PASS
-  45. Field: "orderingProvider5" (ID: #orderingProvider5) [PASS]
+  9. Field: "orderingProvider5" (ID: #orderingProvider5) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  46. Field: "5th Ordering Provider Name" (ID: #orderingProviderName5) [PASS]
+  10. Field: "5th Ordering Provider Name" (ID: #orderingProviderName5) [PASS]
      Expected : [BLANK / EMPTY]
      Actual   : [BLANK / EMPTY]
      Status   : PASS
-  47. Field: "orderingProvider6" (ID: #orderingProvider6) [PASS]
+  11. Field: "orderingProvider6" (ID: #orderingProvider6) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  48. Field: "6th Ordering Provider Name" (ID: #orderingProviderName6) [PASS]
+  12. Field: "6th Ordering Provider Name" (ID: #orderingProviderName6) [PASS]
      Expected : [BLANK / EMPTY]
      Actual   : [BLANK / EMPTY]
      Status   : PASS
-  49. Field: "00168uQuantitativeMetabolite" (ID: #00168uQuantitativeMetabolite) [PASS]
+
+=================================================================
+  SECTION: PROFILE REQUESTED
+=================================================================
+  1. Field: "00168uQuantitativeMetabolite" (ID: #00168uQuantitativeMetabolite) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  50. Field: "00195uIncludesQmpexcluding" (ID: #00195uIncludesQmpexcluding) [PASS]
+  2. Field: "00195uIncludesQmpexcluding" (ID: #00195uIncludesQmpexcluding) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  51. Field: "00197uIncludesQmpplusAmphetamines" (ID: #00197uIncludesQmpplusAmphetamines) [PASS]
+  3. Field: "00197uIncludesQmpplusAmphetamines" (ID: #00197uIncludesQmpplusAmphetamines) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  52. Field: "00197iuIncludesQmpplusAmphetamines" (ID: #00197iuIncludesQmpplusAmphetamines) [PASS]
+  4. Field: "00197iuIncludesQmpplusAmphetamines" (ID: #00197iuIncludesQmpplusAmphetamines) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  53. Field: "00199uIncludesQmpplusTests" (ID: #00199uIncludesQmpplusTests) [PASS]
+  5. Field: "00199uIncludesQmpplusTests" (ID: #00199uIncludesQmpplusTests) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  54. Field: "aLaCarteNoProfileRequested" (ID: #aLaCarteNoProfileRequested) [PASS]
+  6. Field: "aLaCarteNoProfileRequested" (ID: #aLaCarteNoProfileRequested) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  55. Field: "00021DrugdrugInteractionTest" (ID: #00021DrugdrugInteractionTest) [PASS]
+
+=================================================================
+  SECTION: INTERACT RX
+=================================================================
+  1. Field: "00021DrugdrugInteractionTest" (ID: #00021DrugdrugInteractionTest) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  56. Field: "intoleranceToPrescribedTherapy" (ID: #intoleranceToPrescribedTherapy) [PASS]
+  2. Field: "intoleranceToPrescribedTherapy" (ID: #intoleranceToPrescribedTherapy) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  57. Field: "incompleteMedListDueToComplex" (ID: #incompleteMedListDueToComplex) [PASS]
+  3. Field: "incompleteMedListDueToComplex" (ID: #incompleteMedListDueToComplex) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  58. Field: "reducedResponseToPrescribed" (ID: #reducedResponseToPrescribed) [PASS]
+  4. Field: "reducedResponseToPrescribed" (ID: #reducedResponseToPrescribed) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  59. Field: "morbidityRiskDueToPossible" (ID: #morbidityRiskDueToPossible) [PASS]
+  5. Field: "morbidityRiskDueToPossible" (ID: #morbidityRiskDueToPossible) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  60. Field: "doseIncreaseOfPrescribedMedication" (ID: #doseIncreaseOfPrescribedMedication) [PASS]
+  6. Field: "doseIncreaseOfPrescribedMedication" (ID: #doseIncreaseOfPrescribedMedication) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  61. Field: "other" (ID: #other) [PASS]
+  7. Field: "other" (ID: #other) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  62. Field: "noDrugsPrescribed" (ID: #noDrugsPrescribed) [PASS]
+
+=================================================================
+  SECTION: OTHER TESTS REQUESTED
+=================================================================
+  1. Field: "noDrugsPrescribed" (ID: #noDrugsPrescribed) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  63. Field: "04430co" (ID: #04430co) [PASS]
+  2. Field: "04430co" (ID: #04430co) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  64. Field: "daily" (ID: #daily) [PASS]
+  3. Field: "daily" (ID: #daily) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  65. Field: "prn" (ID: #prn) [PASS]
+  4. Field: "prn" (ID: #prn) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  66. Field: "daily1" (ID: #daily1) [PASS]
+  5. Field: "daily1" (ID: #daily1) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  67. Field: "prn1" (ID: #prn1) [PASS]
+  6. Field: "prn1" (ID: #prn1) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  68. Field: "daily2" (ID: #daily2) [PASS]
+  7. Field: "daily2" (ID: #daily2) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  69. Field: "prn2" (ID: #prn2) [PASS]
+  8. Field: "prn2" (ID: #prn2) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  70. Field: "daily3" (ID: #daily3) [PASS]
+  9. Field: "daily3" (ID: #daily3) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  71. Field: "prn3" (ID: #prn3) [PASS]
+  10. Field: "prn3" (ID: #prn3) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  72. Field: "daily4" (ID: #daily4) [PASS]
+  11. Field: "daily4" (ID: #daily4) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  73. Field: "prn4" (ID: #prn4) [PASS]
+  12. Field: "prn4" (ID: #prn4) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  74. Field: "daily5" (ID: #daily5) [PASS]
+  13. Field: "daily5" (ID: #daily5) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  75. Field: "prn5" (ID: #prn5) [PASS]
+  14. Field: "prn5" (ID: #prn5) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  76. Field: "04496" (ID: #04496) [PASS]
+  15. Field: "04496" (ID: #04496) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  77. Field: "daily6" (ID: #daily6) [PASS]
+  16. Field: "daily6" (ID: #daily6) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  78. Field: "prn6" (ID: #prn6) [PASS]
+  17. Field: "prn6" (ID: #prn6) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  79. Field: "daily7" (ID: #daily7) [PASS]
+  18. Field: "daily7" (ID: #daily7) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  80. Field: "prn7" (ID: #prn7) [PASS]
+  19. Field: "prn7" (ID: #prn7) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  81. Field: "daily8" (ID: #daily8) [PASS]
+  20. Field: "daily8" (ID: #daily8) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  82. Field: "prn8" (ID: #prn8) [PASS]
+  21. Field: "prn8" (ID: #prn8) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  83. Field: "04495co" (ID: #04495co) [PASS]
+  22. Field: "04495co" (ID: #04495co) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  84. Field: "daily9" (ID: #daily9) [PASS]
+  23. Field: "daily9" (ID: #daily9) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  85. Field: "prn9" (ID: #prn9) [PASS]
+  24. Field: "prn9" (ID: #prn9) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  86. Field: "04469co" (ID: #04469co) [PASS]
+  25. Field: "04469co" (ID: #04469co) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  87. Field: "daily10" (ID: #daily10) [PASS]
+  26. Field: "daily10" (ID: #daily10) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  88. Field: "prn10" (ID: #prn10) [PASS]
+  27. Field: "prn10" (ID: #prn10) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  89. Field: "01365u" (ID: #01365u) [PASS]
+  28. Field: "01365u" (ID: #01365u) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  90. Field: "04462co" (ID: #04462co) [PASS]
+  29. Field: "04462co" (ID: #04462co) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  91. Field: "daily11" (ID: #daily11) [PASS]
+  30. Field: "daily11" (ID: #daily11) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  92. Field: "prn11" (ID: #prn11) [PASS]
+  31. Field: "prn11" (ID: #prn11) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  93. Field: "04003co" (ID: #04003co) [PASS]
+  32. Field: "04003co" (ID: #04003co) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  94. Field: "daily12" (ID: #daily12) [PASS]
+  33. Field: "daily12" (ID: #daily12) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  95. Field: "prn12" (ID: #prn12) [PASS]
+  34. Field: "prn12" (ID: #prn12) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  96. Field: "04458co" (ID: #04458co) [PASS]
+  35. Field: "04458co" (ID: #04458co) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  97. Field: "04460co" (ID: #04460co) [PASS]
+  36. Field: "04460co" (ID: #04460co) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  98. Field: "daily13" (ID: #daily13) [PASS]
+  37. Field: "daily13" (ID: #daily13) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  99. Field: "prn13" (ID: #prn13) [PASS]
+  38. Field: "prn13" (ID: #prn13) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  100. Field: "daily14" (ID: #daily14) [PASS]
+  39. Field: "daily14" (ID: #daily14) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  101. Field: "prn14" (ID: #prn14) [PASS]
+  40. Field: "prn14" (ID: #prn14) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  102. Field: "daily15" (ID: #daily15) [PASS]
+  41. Field: "daily15" (ID: #daily15) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  103. Field: "prn15" (ID: #prn15) [PASS]
+  42. Field: "prn15" (ID: #prn15) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  104. Field: "daily16" (ID: #daily16) [PASS]
+  43. Field: "daily16" (ID: #daily16) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  105. Field: "prn16" (ID: #prn16) [PASS]
+  44. Field: "prn16" (ID: #prn16) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  106. Field: "daily17" (ID: #daily17) [PASS]
+  45. Field: "daily17" (ID: #daily17) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  107. Field: "prn17" (ID: #prn17) [PASS]
+  46. Field: "prn17" (ID: #prn17) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  108. Field: "daily18" (ID: #daily18) [PASS]
+  47. Field: "daily18" (ID: #daily18) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  109. Field: "prn18" (ID: #prn18) [PASS]
+  48. Field: "prn18" (ID: #prn18) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  110. Field: "daily19" (ID: #daily19) [PASS]
+  49. Field: "daily19" (ID: #daily19) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  111. Field: "prn19" (ID: #prn19) [PASS]
+  50. Field: "prn19" (ID: #prn19) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  112. Field: "01929u" (ID: #01929u) [PASS]
+  51. Field: "01929u" (ID: #01929u) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  113. Field: "daily20" (ID: #daily20) [PASS]
+  52. Field: "daily20" (ID: #daily20) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  114. Field: "prn20" (ID: #prn20) [PASS]
+  53. Field: "prn20" (ID: #prn20) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  115. Field: "04125co" (ID: #04125co) [PASS]
+  54. Field: "04125co" (ID: #04125co) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  116. Field: "00184" (ID: #00184) [PASS]
+  55. Field: "00184" (ID: #00184) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  117. Field: "daily21" (ID: #daily21) [PASS]
+  56. Field: "daily21" (ID: #daily21) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  118. Field: "prn21" (ID: #prn21) [PASS]
+  57. Field: "prn21" (ID: #prn21) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  119. Field: "daily22" (ID: #daily22) [PASS]
+  58. Field: "daily22" (ID: #daily22) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  120. Field: "prn22" (ID: #prn22) [PASS]
+  59. Field: "prn22" (ID: #prn22) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  121. Field: "daily23" (ID: #daily23) [PASS]
+  60. Field: "daily23" (ID: #daily23) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  122. Field: "prn23" (ID: #prn23) [PASS]
+  61. Field: "prn23" (ID: #prn23) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  123. Field: "00184i" (ID: #00184i) [PASS]
+  62. Field: "00184i" (ID: #00184i) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  124. Field: "04450" (ID: #04450) [PASS]
+  63. Field: "04450" (ID: #04450) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  125. Field: "00181" (ID: #00181) [PASS]
+  64. Field: "00181" (ID: #00181) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  126. Field: "daily24" (ID: #daily24) [PASS]
+  65. Field: "daily24" (ID: #daily24) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  127. Field: "prn24" (ID: #prn24) [PASS]
+  66. Field: "prn24" (ID: #prn24) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  128. Field: "04497" (ID: #04497) [PASS]
+  67. Field: "04497" (ID: #04497) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  129. Field: "daily25" (ID: #daily25) [PASS]
+  68. Field: "daily25" (ID: #daily25) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  130. Field: "prn25" (ID: #prn25) [PASS]
+  69. Field: "prn25" (ID: #prn25) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  131. Field: "04465" (ID: #04465) [PASS]
+  70. Field: "04465" (ID: #04465) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  132. Field: "04420" (ID: #04420) [PASS]
+
+=================================================================
+  SECTION: OTHER TESTS REQUESTED NOT INCLUDED IN PROFILE
+=================================================================
+  1. Field: "04420" (ID: #04420) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  133. Field: "daily26" (ID: #daily26) [PASS]
+  2. Field: "daily26" (ID: #daily26) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  134. Field: "pRN26" (ID: #pRN26) [PASS]
+  3. Field: "pRN26" (ID: #pRN26) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  135. Field: "daily27" (ID: #daily27) [PASS]
+  4. Field: "daily27" (ID: #daily27) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  136. Field: "pRN27" (ID: #pRN27) [PASS]
+  5. Field: "pRN27" (ID: #pRN27) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  137. Field: "daily28" (ID: #daily28) [PASS]
+  6. Field: "daily28" (ID: #daily28) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  138. Field: "pRN28" (ID: #pRN28) [PASS]
+  7. Field: "pRN28" (ID: #pRN28) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  139. Field: "04440" (ID: #04440) [PASS]
+  8. Field: "04440" (ID: #04440) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  140. Field: "04470" (ID: #04470) [PASS]
+  9. Field: "04470" (ID: #04470) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  141. Field: "04130u" (ID: #04130u) [PASS]
+  10. Field: "04130u" (ID: #04130u) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  142. Field: "daily29" (ID: #daily29) [PASS]
+  11. Field: "daily29" (ID: #daily29) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  143. Field: "pRN29" (ID: #pRN29) [PASS]
+  12. Field: "pRN29" (ID: #pRN29) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  144. Field: "daily30" (ID: #daily30) [PASS]
+  13. Field: "daily30" (ID: #daily30) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  145. Field: "pRN30" (ID: #pRN30) [PASS]
+  14. Field: "pRN30" (ID: #pRN30) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  146. Field: "daily31" (ID: #daily31) [PASS]
+  15. Field: "daily31" (ID: #daily31) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  147. Field: "pRN31" (ID: #pRN31) [PASS]
+  16. Field: "pRN31" (ID: #pRN31) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  148. Field: "daily32" (ID: #daily32) [PASS]
+  17. Field: "daily32" (ID: #daily32) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  149. Field: "pRN32" (ID: #pRN32) [PASS]
+  18. Field: "pRN32" (ID: #pRN32) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  150. Field: "daily33" (ID: #daily33) [PASS]
+  19. Field: "daily33" (ID: #daily33) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  151. Field: "pRN33" (ID: #pRN33) [PASS]
+  20. Field: "pRN33" (ID: #pRN33) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  152. Field: "daily34" (ID: #daily34) [PASS]
+  21. Field: "daily34" (ID: #daily34) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  153. Field: "pRN34" (ID: #pRN34) [PASS]
+  22. Field: "pRN34" (ID: #pRN34) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  154. Field: "daily35" (ID: #daily35) [PASS]
+  23. Field: "daily35" (ID: #daily35) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  155. Field: "pRN35" (ID: #pRN35) [PASS]
+  24. Field: "pRN35" (ID: #pRN35) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  156. Field: "daily36" (ID: #daily36) [PASS]
+  25. Field: "daily36" (ID: #daily36) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  157. Field: "pRN36" (ID: #pRN36) [PASS]
+  26. Field: "pRN36" (ID: #pRN36) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  158. Field: "daily37" (ID: #daily37) [PASS]
+  27. Field: "daily37" (ID: #daily37) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  159. Field: "pRN37" (ID: #pRN37) [PASS]
+  28. Field: "pRN37" (ID: #pRN37) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  160. Field: "04101u" (ID: #04101u) [PASS]
+  29. Field: "04101u" (ID: #04101u) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  161. Field: "daily38" (ID: #daily38) [PASS]
+  30. Field: "daily38" (ID: #daily38) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  162. Field: "pRN38" (ID: #pRN38) [PASS]
+  31. Field: "pRN38" (ID: #pRN38) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  163. Field: "01642u" (ID: #01642u) [PASS]
+  32. Field: "01642u" (ID: #01642u) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  164. Field: "daily39" (ID: #daily39) [PASS]
+  33. Field: "daily39" (ID: #daily39) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  165. Field: "pRN39" (ID: #pRN39) [PASS]
+  34. Field: "pRN39" (ID: #pRN39) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  166. Field: "04805" (ID: #04805) [PASS]
+  35. Field: "04805" (ID: #04805) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  167. Field: "daily40" (ID: #daily40) [PASS]
+  36. Field: "daily40" (ID: #daily40) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  168. Field: "pRN40" (ID: #pRN40) [PASS]
+  37. Field: "pRN40" (ID: #pRN40) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  169. Field: "04801" (ID: #04801) [PASS]
+  38. Field: "04801" (ID: #04801) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  170. Field: "daily41" (ID: #daily41) [PASS]
+  39. Field: "daily41" (ID: #daily41) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  171. Field: "pRN41" (ID: #pRN41) [PASS]
+  40. Field: "pRN41" (ID: #pRN41) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  172. Field: "04806" (ID: #04806) [PASS]
+  41. Field: "04806" (ID: #04806) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  173. Field: "daily42" (ID: #daily42) [PASS]
+  42. Field: "daily42" (ID: #daily42) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  174. Field: "pRN42" (ID: #pRN42) [PASS]
+  43. Field: "pRN42" (ID: #pRN42) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  175. Field: "01220u" (ID: #01220u) [PASS]
+  44. Field: "01220u" (ID: #01220u) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  176. Field: "01240" (ID: #01240) [PASS]
+  45. Field: "01240" (ID: #01240) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  177. Field: "daily43" (ID: #daily43) [PASS]
+  46. Field: "daily43" (ID: #daily43) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  178. Field: "pRN43" (ID: #pRN43) [PASS]
+  47. Field: "pRN43" (ID: #pRN43) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  179. Field: "daily44" (ID: #daily44) [PASS]
+  48. Field: "daily44" (ID: #daily44) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  180. Field: "pRN44" (ID: #pRN44) [PASS]
+  49. Field: "pRN44" (ID: #pRN44) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  181. Field: "daily45" (ID: #daily45) [PASS]
+  50. Field: "daily45" (ID: #daily45) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  182. Field: "pRN45" (ID: #pRN45) [PASS]
+  51. Field: "pRN45" (ID: #pRN45) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  183. Field: "04808" (ID: #04808) [PASS]
+  52. Field: "04808" (ID: #04808) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  184. Field: "daily46" (ID: #daily46) [PASS]
+  53. Field: "daily46" (ID: #daily46) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  185. Field: "pRN46" (ID: #pRN46) [PASS]
+  54. Field: "pRN46" (ID: #pRN46) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  186. Field: "01441" (ID: #01441) [PASS]
+  55. Field: "01441" (ID: #01441) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  187. Field: "04466" (ID: #04466) [PASS]
+  56. Field: "04466" (ID: #04466) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  188. Field: "daily47" (ID: #daily47) [PASS]
+  57. Field: "daily47" (ID: #daily47) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  189. Field: "pRN47" (ID: #pRN47) [PASS]
+  58. Field: "pRN47" (ID: #pRN47) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  190. Field: "04802" (ID: #04802) [PASS]
+  59. Field: "04802" (ID: #04802) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  191. Field: "daily48" (ID: #daily48) [PASS]
+  60. Field: "daily48" (ID: #daily48) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  192. Field: "pRN48" (ID: #pRN48) [PASS]
+  61. Field: "pRN48" (ID: #pRN48) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  193. Field: "04803" (ID: #04803) [PASS]
+  62. Field: "04803" (ID: #04803) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  194. Field: "daily49" (ID: #daily49) [PASS]
+  63. Field: "daily49" (ID: #daily49) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  195. Field: "pRN49" (ID: #pRN49) [PASS]
+  64. Field: "pRN49" (ID: #pRN49) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  196. Field: "00180" (ID: #00180) [PASS]
+  65. Field: "00180" (ID: #00180) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  197. Field: "daily50" (ID: #daily50) [PASS]
+  66. Field: "daily50" (ID: #daily50) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  198. Field: "pRN50" (ID: #pRN50) [PASS]
+  67. Field: "pRN50" (ID: #pRN50) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  199. Field: "01630u" (ID: #01630u) [PASS]
+  68. Field: "01630u" (ID: #01630u) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  200. Field: "daily51" (ID: #daily51) [PASS]
+  69. Field: "daily51" (ID: #daily51) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  201. Field: "pRN51" (ID: #pRN51) [PASS]
+  70. Field: "pRN51" (ID: #pRN51) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  202. Field: "01640u" (ID: #01640u) [PASS]
+  71. Field: "01640u" (ID: #01640u) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  203. Field: "daily52" (ID: #daily52) [PASS]
+  72. Field: "daily52" (ID: #daily52) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  204. Field: "pRN52" (ID: #pRN52) [PASS]
+  73. Field: "pRN52" (ID: #pRN52) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  205. Field: "01638u" (ID: #01638u) [PASS]
+  74. Field: "01638u" (ID: #01638u) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  206. Field: "04120" (ID: #04120) [PASS]
+  75. Field: "04120" (ID: #04120) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  207. Field: "04160" (ID: #04160) [PASS]
+  76. Field: "04160" (ID: #04160) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  208. Field: "04200" (ID: #04200) [PASS]
+  77. Field: "04200" (ID: #04200) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  209. Field: "04201" (ID: #04201) [PASS]
+  78. Field: "04201" (ID: #04201) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  210. Field: "04140" (ID: #04140) [PASS]
+  79. Field: "04140" (ID: #04140) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  211. Field: "04110" (ID: #04110) [PASS]
+  80. Field: "04110" (ID: #04110) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  212. Field: "daily53" (ID: #daily53) [PASS]
+  81. Field: "daily53" (ID: #daily53) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  213. Field: "pRN53" (ID: #pRN53) [PASS]
+  82. Field: "pRN53" (ID: #pRN53) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  214. Field: "04804" (ID: #04804) [PASS]
+  83. Field: "04804" (ID: #04804) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  215. Field: "02210" (ID: #02210) [PASS]
+  84. Field: "02210" (ID: #02210) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  216. Field: "daily54" (ID: #daily54) [PASS]
+  85. Field: "daily54" (ID: #daily54) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  217. Field: "pRN54" (ID: #pRN54) [PASS]
+  86. Field: "pRN54" (ID: #pRN54) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  218. Field: "daily55" (ID: #daily55) [PASS]
+  87. Field: "daily55" (ID: #daily55) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  219. Field: "pRN55" (ID: #pRN55) [PASS]
+  88. Field: "pRN55" (ID: #pRN55) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  220. Field: "00186" (ID: #00186) [PASS]
+  89. Field: "00186" (ID: #00186) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  221. Field: "daily56" (ID: #daily56) [PASS]
+  90. Field: "daily56" (ID: #daily56) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  222. Field: "pRN56" (ID: #pRN56) [PASS]
+  91. Field: "pRN56" (ID: #pRN56) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  223. Field: "daily57" (ID: #daily57) [PASS]
+  92. Field: "daily57" (ID: #daily57) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  224. Field: "pRN57" (ID: #pRN57) [PASS]
+  93. Field: "pRN57" (ID: #pRN57) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  225. Field: "daily58" (ID: #daily58) [PASS]
+  94. Field: "daily58" (ID: #daily58) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  226. Field: "pRN58" (ID: #pRN58) [PASS]
+  95. Field: "pRN58" (ID: #pRN58) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  227. Field: "daily59" (ID: #daily59) [PASS]
+  96. Field: "daily59" (ID: #daily59) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  228. Field: "pRN59" (ID: #pRN59) [PASS]
+  97. Field: "pRN59" (ID: #pRN59) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  229. Field: "00187" (ID: #00187) [PASS]
+  98. Field: "00187" (ID: #00187) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  230. Field: "daily60" (ID: #daily60) [PASS]
+  99. Field: "daily60" (ID: #daily60) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  231. Field: "pRN60" (ID: #pRN60) [PASS]
+  100. Field: "pRN60" (ID: #pRN60) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  232. Field: "daily61" (ID: #daily61) [PASS]
+  101. Field: "daily61" (ID: #daily61) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  233. Field: "pRN61" (ID: #pRN61) [PASS]
+  102. Field: "pRN61" (ID: #pRN61) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  234. Field: "daily62" (ID: #daily62) [PASS]
+  103. Field: "daily62" (ID: #daily62) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  235. Field: "pRN62" (ID: #pRN62) [PASS]
+  104. Field: "pRN62" (ID: #pRN62) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  236. Field: "daily63" (ID: #daily63) [PASS]
+  105. Field: "daily63" (ID: #daily63) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  237. Field: "pRN63" (ID: #pRN63) [PASS]
+  106. Field: "pRN63" (ID: #pRN63) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  238. Field: "daily64" (ID: #daily64) [PASS]
+  107. Field: "daily64" (ID: #daily64) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  239. Field: "pRN64" (ID: #pRN64) [PASS]
+  108. Field: "pRN64" (ID: #pRN64) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  240. Field: "02122" (ID: #02122) [PASS]
+  109. Field: "02122" (ID: #02122) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  241. Field: "daily65" (ID: #daily65) [PASS]
+  110. Field: "daily65" (ID: #daily65) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  242. Field: "pRN65" (ID: #pRN65) [PASS]
+  111. Field: "pRN65" (ID: #pRN65) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  243. Field: "02127" (ID: #02127) [PASS]
+  112. Field: "02127" (ID: #02127) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  244. Field: "daily66" (ID: #daily66) [PASS]
+  113. Field: "daily66" (ID: #daily66) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  245. Field: "pRN66" (ID: #pRN66) [PASS]
+  114. Field: "pRN66" (ID: #pRN66) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  246. Field: "01648u" (ID: #01648u) [PASS]
+  115. Field: "01648u" (ID: #01648u) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  247. Field: "04491" (ID: #04491) [PASS]
+  116. Field: "04491" (ID: #04491) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  248. Field: "daily67" (ID: #daily67) [PASS]
+  117. Field: "daily67" (ID: #daily67) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  249. Field: "pRN67" (ID: #pRN67) [PASS]
+  118. Field: "pRN67" (ID: #pRN67) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  250. Field: "daily68" (ID: #daily68) [PASS]
+  119. Field: "daily68" (ID: #daily68) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  251. Field: "pRN68" (ID: #pRN68) [PASS]
+  120. Field: "pRN68" (ID: #pRN68) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  252. Field: "daily69" (ID: #daily69) [PASS]
+  121. Field: "daily69" (ID: #daily69) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  253. Field: "pRN69" (ID: #pRN69) [PASS]
+  122. Field: "pRN69" (ID: #pRN69) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  254. Field: "otherTestRequested" (ID: #otherTestRequested) [PASS]
+  123. Field: "otherTestRequested" (ID: #otherTestRequested) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  255. Field: "Lab Use Only" (ID: #labUseOnly) [PASS]
+
+=================================================================
+  SECTION: FOOTER
+=================================================================
+  1. Field: "Lab Use Only" (ID: #labUseOnly) [PASS]
      Expected : [BLANK / EMPTY]
      Actual   : [BLANK / EMPTY]
      Status   : PASS
-  256. Field: "Comments" (ID: #comments) [PASS]
+  2. Field: "Comments" (ID: #comments) [PASS]
      Expected : [BLANK / EMPTY]
      Actual   : [BLANK / EMPTY]
      Status   : PASS
-  257. Field: "Provider Signature" (ID: #providerSignature) [PASS]
+  3. Field: "Provider Signature" (ID: #providerSignature) [PASS]
      Expected : "SIGNED"
      Actual   : "SIGNED"
      Status   : PASS
-  258. Field: "Date" (ID: #date1) [PASS]
+  4. Field: "Date" (ID: #date1) [PASS]
      Expected : "11/14/2025"
      Actual   : "11/14/2025"
      Status   : PASS
-  259. Field: "additionalComments" (ID: #additionalComments) [FAIL]
+
+=================================================================
+  SECTION: ADDITIONAL COMMENTS
+=================================================================
+  1. Field: "additionalComments" (ID: #additionalComments) [FAIL]
      Expected : [BLANK / EMPTY]
      Actual   : [NOT FOUND / NOT VISIBLE ON FORM]
      Status   : FAIL — Structural mismatch: Field element not found or not visible on form (UC07)
@@ -1088,7 +1126,7 @@
   [POST-ANALYSIS] Total supporting document items detected: 18
 
 =================================================================
-  POST-ANALYSIS SECTION: GENERAL INFORMATION
+  POST-ANALYSIS SECTION: DIAGNOSIS CODES
 =================================================================
 
 -------------------------------------------------------
@@ -1101,6 +1139,10 @@ Other ICD Codes select options found: 0
 
 Test : Success
 -------------------------------------------------------
+
+=================================================================
+  POST-ANALYSIS SECTION: PATIENT INFORMATION
+=================================================================
 
 -------------------------------------------------------
 Post magic-wand:
@@ -1189,6 +1231,10 @@ DOB select option 3 found: 03/21/1974
 Test : Success
 -------------------------------------------------------
 
+=================================================================
+  POST-ANALYSIS SECTION: INSURANCE AND INJURY INFORMATION
+=================================================================
+
 -------------------------------------------------------
 Post magic-wand:
 INSURANCE expected: Medicaid MO
@@ -1273,6 +1319,10 @@ Client Name select option 4 found: MARTINEZ, SARAH
 
 Test : Success
 -------------------------------------------------------
+
+=================================================================
+  POST-ANALYSIS SECTION: PATIENT INFORMATION (CONT.)
+=================================================================
 
 -------------------------------------------------------
 Post magic-wand:
@@ -1407,17 +1457,15 @@ Address expected: 587 Marble Lane
 Address found: 587 Marble Lane
 
 Address select options expected: 2
-Address select options found: 0
+Address select options found: 2
 
 Address select option 1 expected: 5780 MARBLE LANE
-Address select option 1 found: [NOT FOUND]
+Address select option 1 found: 5780 MARBLE LANE
 
 Address select option 2 expected: 5780 MARBLE LANE
-Address select option 2 found: [NOT FOUND]
+Address select option 2 found: 5780 MARBLE LANE
 
-Reason: Data Mismatch: Expected candidate values ["5780 MARBLE LANE","5780 MARBLE LANE"], but found [].
-
-Test : Failed
+Test : Success
 -------------------------------------------------------
 
 -------------------------------------------------------
@@ -1505,6 +1553,10 @@ Date Collected select options found: 0
 Test : Success
 -------------------------------------------------------
 
+=================================================================
+  POST-ANALYSIS SECTION: REQUESTING PROVIDER
+=================================================================
+
 -------------------------------------------------------
 Post magic-wand:
 1st Ordering Provider Name expected: Luvel Glanton, MD
@@ -1571,6 +1623,10 @@ Post magic-wand:
 Test : Success
 -------------------------------------------------------
 
+=================================================================
+  POST-ANALYSIS SECTION: FOOTER
+=================================================================
+
 -------------------------------------------------------
 Post magic-wand:
 Lab Use Only expected: 
@@ -1623,14 +1679,14 @@ Date select options found: 0
 Test : Success
 -------------------------------------------------------
 
-[REFERENCE SAVED] Draft reference JSON created: C:\Users\DELL\Desktop\Onymos Automation\data\aegis_sarah_martinez_10530676_new_reference.json
+[REFERENCE SAVED] Draft reference JSON created: C:\Users\DELL\Desktop\Onymos Automation\data\aegis\sarah_martinez_10530676_new_reference.json
 
 =================================================================
   PATIENT SUMMARY: SARAH MARTINEZ - 10530676 (NEW)
 =================================================================
-  Pre-Analysis  -> Checked: 259 | Passed: 258 | Failed: 1
-  Post-Analysis -> Checked: 30 | Passed: 28 | Failed: 2
-  Text Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\txt\aegis_sarah_martinez_10530676_new_report.txt
-  HTML Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\html\aegis_sarah_martinez_10530676_new_report.html
+  Pre-Analysis  -> Checked: 258 | Passed: 257 | Failed: 1
+  Post-Analysis -> Checked: 30 | Passed: 29 | Failed: 1
+  Text Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\txt\aegis\sarah_martinez_10530676_new_report.txt
+  HTML Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\html\aegis\sarah_martinez_10530676_new_report.html
 =================================================================
 

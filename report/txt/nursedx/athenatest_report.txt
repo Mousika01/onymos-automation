@@ -1,0 +1,479 @@
+
+######################################################################
+  STARTING PATIENT VERIFICATION: ATHENATEST
+######################################################################
+[CONFIG] Reference File : athenatest_reference.json
+[CONFIG] Patient Target : athenatest
+[CONFIG] Document       : athenatest
+[CONFIG] Folder         : NurseDx
+[CONFIG] Pre-Analysis   : 25 active fields (0 temporarily commented out)
+[CONFIG] Post-Analysis  : 25 fields
+======================================================================
+
+[STEP 1] Returning to Document Center for next patient...
+
+[STEP 2] Locating folder and patient document...
+[SETTINGS] Checking and pinning folder: "NurseDx"
+[SETTINGS] "NurseDx" is already pinned.
+[SETTINGS] "NurseDx" is confirmed pinned.
+[DOC CENTER] Opening folder: "NurseDx"
+[DOC CENTER] Opening subfolder: "Athena"
+
+[STEP 3] Opening document for "athenatest"...
+[DOC CENTER] Locating row for "athenatest" (Action config: {})...
+[DOC CENTER] Row matched using selector: //tr[contains(., "athenatest") and not(contains(., "Commonwell"))]
+[DOC CENTER] Clicking Analyze Flare icon for "athenatest"...
+[DOC CENTER] Document view opened.
+
+[STEP 4] Clicking "Digitize this Form"...
+[DOC VIEW] Waiting for "Digitize this Form" button...
+[DOC VIEW] Clicking "Digitize this Form"...
+[DOC VIEW] Digitized Form view loaded successfully!
+
+[STEP 5] Validating form sections...
+
+[UC03 / SECTIONS] Validating section headers and structure...
+  1. Section: "Sections" (Loaded: true)
+  2. Section: "Summary" (Loaded: true)
+  3. Section: "Order" (Loaded: true)
+  4. Section: "Patient Information" (Loaded: true)
+  5. Section: "Billing Information" (Loaded: true)
+  6. Section: "Other" (Loaded: true)
+
+[STEP 6] Validating Pre-Analysis Form Fields...
+
+[PRE-ANALYSIS VALIDATION] (UC04, UC05, UC06, UC07) Checking initial fields before Magic Wand...
+
+=================================================================
+  SECTION: ORDER
+=================================================================
+  1. Field: "Lab Order Date" (ID: #labOrderDate) [PASS]
+     Expected : "09/16/2025"
+     Actual   : "09/16/2025"
+     Status   : PASS
+  2. Field: "Lab" (ID: #lab) [PASS]
+     Expected : "NURSEDX LAB SERVICES"
+     Actual   : "NURSEDX LAB SERVICES"
+     Status   : PASS
+  3. Field: "Lab Address" (ID: #nurseDXLabServicesAddress) [PASS]
+     Expected : "6392 MCLEOD DR STE 9 LAS VEGAS, CA 89120"
+     Actual   : "6392 MCLEOD DR STE 9 LAS VEGAS, CA 89120"
+     Status   : PASS
+  4. Field: "Lab Phone" (ID: #labPhone) [PASS]
+     Expected : "+17024442427"
+     Actual   : "+17024442427"
+     Status   : PASS
+  5. Field: "Lab Fax" (ID: #labFax) [PASS]
+     Expected : "+17024442467"
+     Actual   : "+17024442467"
+     Status   : PASS
+  6. Field: "Ordering Provider" (ID: #orderingProvider) [PASS]
+     Expected : "MARY GESSNER-PETERSON, DO Main Office"
+     Actual   : "MARY GESSNER-PETERSON, DO Main Office"
+     Status   : PASS
+  7. Field: "Ordering Provider Address" (ID: #orderingPhysicianAddress) [PASS]
+     Expected : "1832 Alpine Blvd Suite B ALPINE, CA 91901-3876"
+     Actual   : "1832 Alpine Blvd Suite B ALPINE, CA 91901-3876"
+     Status   : PASS
+  8. Field: "Ordering Provider Phone" (ID: #orderingProviderPhone) [PASS]
+     Expected : "+16193264445"
+     Actual   : "+16193264445"
+     Status   : PASS
+  9. Field: "Ordering Provider Fax" (ID: #orderingProviderFax) [PASS]
+     Expected : "+16197221721"
+     Actual   : "+16197221721"
+     Status   : PASS
+
+=================================================================
+  SECTION: PATIENT INFORMATION
+=================================================================
+  1. Field: "Patient Name" (ID: #patientName) [PASS]
+     Expected : "SMITH, JOANNA M"
+     Actual   : "SMITH, JOANNA M"
+     Status   : PASS
+  2. Field: "Patient ID" (ID: #patientID) [PASS]
+     Expected : "24059"
+     Actual   : "24059"
+     Status   : PASS
+  3. Field: "Sex" (ID: #patientSex) [PASS]
+     Expected : "F"
+     Actual   : "F"
+     Status   : PASS
+  4. Field: "DOB" (ID: #patientSexDOBAgeDOB) [PASS]
+     Expected : "11/16/1959"
+     Actual   : "11/16/1959"
+     Status   : PASS
+  5. Field: "Address" (ID: #patientAddress) [PASS]
+     Expected : "8712 N MAGNOLIA AVE SPC 166 SANTEE, CA 92071-4547"
+     Actual   : "8712 N MAGNOLIA AVE SPC 166 SANTEE, CA 92071-4547"
+     Status   : PASS
+  6. Field: "Phone" (ID: #patientPhone) [PASS]
+     Expected : "+16198890000"
+     Actual   : "+16198890000"
+     Status   : PASS
+
+=================================================================
+  SECTION: BILLING INFORMATION
+=================================================================
+  1. Field: "Primary Insurance" (ID: #primaryInsurance) [PASS]
+     Expected : "MEDICARE-CA SOUTHERN (MEDICARE)"
+     Actual   : "MEDICARE-CA SOUTHERN (MEDICARE)"
+     Status   : PASS
+  2. Field: "ID" (ID: #primaryInsurancePolicyID) [PASS]
+     Expected : "1Y13Y12YY00"
+     Actual   : "1Y13Y12YY00"
+     Status   : PASS
+  3. Field: "Policy Holder" (ID: #primaryInsurancePolicyHolder) [PASS]
+     Expected : "SMITH, JOANNA. M"
+     Actual   : "SMITH, JOANNA. M"
+     Status   : PASS
+  4. Field: "Secondary Insurance" (ID: #secondaryInsurance) [PASS]
+     Expected : "Molina Healthcare of CA (Medicaid Replacement - HMO)"
+     Actual   : "Molina Healthcare of CA (Medicaid Replacement - HMO)"
+     Status   : PASS
+  5. Field: "ID" (ID: #secondaryInsurancePolicyID) [PASS]
+     Expected : "123456789"
+     Actual   : "123456789"
+     Status   : PASS
+  6. Field: "Group" (ID: #secondaryInsuranceGroup) [PASS]
+     Expected : "HTP123456789"
+     Actual   : "HTP123456789"
+     Status   : PASS
+  7. Field: "Policy Holder" (ID: #secondaryInsurancePolicyHolder) [PASS]
+     Expected : "SMITH, JOANNA M"
+     Actual   : "SMITH, JOANNA M"
+     Status   : PASS
+
+=================================================================
+  SECTION: OTHER
+=================================================================
+  1. Field: "Drawn by:" (ID: #drawnBy) [PASS]
+     Expected : [BLANK / EMPTY]
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  2. Field: "Date/Time Drawn:" (ID: #datetimeDrawn) [PASS]
+     Expected : [BLANK / EMPTY]
+     Actual   : [BLANK / EMPTY]
+     Status   : PASS
+  3. Field: "Ordering Provider Signature" (ID: #orderingProviderSignature) [PASS]
+     Expected : "SIGNED"
+     Actual   : "SIGNED"
+     Status   : PASS
+
+[STEP 7] Executing Magic Pen & Post-Analysis validation...
+
+[UC08 - ACTION] Locating and clicking Magic Pen button (top right of Digitized Form)...
+[UC08 - ACTION] Magic Pen clicked using selector: button:has([data-testid="AutoFixNormalOutlinedIcon"])
+
+[POST-ANALYSIS VALIDATION] (UC09, UC10, UC11, UC12) Validating candidate lists, values, and counts...
+  [POST-ANALYSIS] Total supporting document items detected: 2
+
+=================================================================
+  POST-ANALYSIS SECTION: ORDER
+=================================================================
+
+-------------------------------------------------------
+Post magic-wand:
+Lab Order Date expected: 09/16/2025
+Lab Order Date found: 09/16/2025
+
+Lab Order Date select options expected: 0
+Lab Order Date select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Lab expected: NURSEDX LAB SERVICES
+Lab found: NURSEDX LAB SERVICES
+
+Lab select options expected: 0
+Lab select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Lab Address expected: 6392 MCLEOD DR STE 9 LAS VEGAS, CA 89120
+Lab Address found: 6392 MCLEOD DR STE 9 LAS VEGAS, CA 89120
+
+Lab Address select options expected: 0
+Lab Address select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Lab Phone expected: +17024442427
+Lab Phone found: +17024442427
+
+Lab Phone select options expected: 0
+Lab Phone select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Lab Fax expected: +17024442467
+Lab Fax found: +17024442467
+
+Lab Fax select options expected: 0
+Lab Fax select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Ordering Provider expected: MARY GESSNER-PETERSON, DO Main Office
+Ordering Provider found: MARY GESSNER-PETERSON, DO Main Office
+
+Ordering Provider select options expected: 0
+Ordering Provider select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Ordering Provider Address expected: 1832 Alpine Blvd Suite B ALPINE, CA 91901-3876
+Ordering Provider Address found: 1832 Alpine Blvd Suite B ALPINE, CA 91901-3876
+
+Ordering Provider Address select options expected: 0
+Ordering Provider Address select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Ordering Provider Phone expected: +16193264445
+Ordering Provider Phone found: +16193264445
+
+Ordering Provider Phone select options expected: 0
+Ordering Provider Phone select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Ordering Provider Fax expected: +16197221721
+Ordering Provider Fax found: +16197221721
+
+Ordering Provider Fax select options expected: 0
+Ordering Provider Fax select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+=================================================================
+  POST-ANALYSIS SECTION: PATIENT INFORMATION
+=================================================================
+
+-------------------------------------------------------
+Post magic-wand:
+Patient Name expected: SMITH, JOANNA M
+Patient Name found: SMITH, JOANNA M
+
+Patient Name select options expected: 0
+Patient Name select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Patient ID expected: 24059
+Patient ID found: 24059
+
+Patient ID select options expected: 0
+Patient ID select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Sex expected: F
+Sex found: F
+
+Sex select options expected: 0
+Sex select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+DOB expected: 11/16/1959
+DOB found: 11/16/1959
+
+DOB select options expected: 1
+DOB select options found: 1
+
+DOB select option 1 expected: 11/16/1959
+DOB select option 1 found: 11/16/1959
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Address expected: 8712 N MAGNOLIA AVE SPC 166 SANTEE, CA 92071-4547
+Address found: 8712 N MAGNOLIA AVE SPC 166 SANTEE, CA 92071-4547
+
+Address select options expected: 0
+Address select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Phone expected: +16198890000
+Phone found: +16198890000
+
+Phone select options expected: 0
+Phone select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+=================================================================
+  POST-ANALYSIS SECTION: BILLING INFORMATION
+=================================================================
+
+-------------------------------------------------------
+Post magic-wand:
+Primary Insurance expected: MEDICARE-CA SOUTHERN (MEDICARE)
+Primary Insurance found: MEDICARE-CA SOUTHERN (MEDICARE)
+
+Primary Insurance select options expected: 0
+Primary Insurance select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+ID expected: 1Y13Y12YY00
+ID found: 1Y13Y12YY00
+
+ID select options expected: 0
+ID select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Policy Holder expected: SMITH, JOANNA. M
+Policy Holder found: SMITH, JOANNA. M
+
+Policy Holder select options expected: 0
+Policy Holder select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Secondary Insurance expected: Molina Healthcare of CA (Medicaid Replacement - HMO)
+Secondary Insurance found: Molina Healthcare of CA (Medicaid Replacement - HMO)
+
+Secondary Insurance select options expected: 0
+Secondary Insurance select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+ID expected: 123456789
+ID found: 123456789
+
+ID select options expected: 0
+ID select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Group expected: HTP123456789
+Group found: HTP123456789
+
+Group select options expected: 0
+Group select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Policy Holder expected: SMITH, JOANNA M
+Policy Holder found: SMITH, JOANNA M
+
+Policy Holder select options expected: 0
+Policy Holder select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+=================================================================
+  POST-ANALYSIS SECTION: OTHER
+=================================================================
+
+-------------------------------------------------------
+Post magic-wand:
+Drawn by: expected: 
+Drawn by: found: [BLANK / EMPTY]
+
+Drawn by: select options expected: 0
+Drawn by: select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Date/Time Drawn: expected: 
+Date/Time Drawn: found: [BLANK / EMPTY]
+
+Date/Time Drawn: select options expected: 0
+Date/Time Drawn: select options found: 0
+
+Test : Success
+-------------------------------------------------------
+
+-------------------------------------------------------
+Post magic-wand:
+Ordering Provider Signature expected: SIGNED
+Ordering Provider Signature found: SIGNED
+
+Ordering Provider Signature select options expected: 2
+Ordering Provider Signature select options found: 2
+
+Ordering Provider Signature select option 1 expected: SIGNED
+Ordering Provider Signature select option 1 found: SIGNED
+
+Ordering Provider Signature select option 2 expected: UNSIGNED
+Ordering Provider Signature select option 2 found: UNSIGNED
+
+Test : Success
+-------------------------------------------------------
+
+=================================================================
+  PATIENT SUMMARY: ATHENATEST
+=================================================================
+  Pre-Analysis  -> Checked: 25 | Passed: 25 | Failed: 0
+  Post-Analysis -> Checked: 25 | Passed: 25 | Failed: 0
+  Text Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\txt\nursedx\athenatest_report.txt
+  HTML Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\html\nursedx\athenatest_report.html
+=================================================================
+

@@ -3,9 +3,9 @@ const BasePage = require('./BasePage');
 class DocumentViewPage extends BasePage {
   constructor(page) {
     super(page);
-    this.digitizeButton = page.locator(
-      'button:has-text("Digitize this Form"), button:has-text("Digitize this form"), button:has-text("Digitize"), :text("Digitize this Form")'
-    ).first();
+    this.digitizeButton = page.getByText('Digitize this Form', { exact: true })
+      .or(page.locator('button:has-text("Digitize this Form"), button:has-text("Digitize this form")'))
+      .first();
     this.askQuestionButton = page.getByText('Ask a question about your documents').first();
   }
 
@@ -13,9 +13,20 @@ class DocumentViewPage extends BasePage {
     await this.digitizeButton.waitFor({ state: 'visible', timeout: 90000 });
   }
 
+  async hasDigitizeButton(timeoutMs = 20000) {
+    return await this.digitizeButton.isVisible({ timeout: timeoutMs }).catch(() => false);
+  }
+
   async clickDigitizeForm() {
     console.log('[DOC VIEW] Waiting for "Digitize this Form" button...');
     await this.digitizeButton.waitFor({ state: 'visible', timeout: 90000 });
+    const isEnabled = await this.digitizeButton.isEnabled().catch(() => false);
+    if (!isEnabled) {
+      const err = new Error('"Digitize this Form" button is disabled on the live site for this document.');
+      err.isFriendly = true;
+      err.isDisabledOnSite = true;
+      throw err;
+    }
     console.log('[DOC VIEW] Clicking "Digitize this Form"...');
     await this.digitizeButton.click();
     await this.page.waitForTimeout(3000);

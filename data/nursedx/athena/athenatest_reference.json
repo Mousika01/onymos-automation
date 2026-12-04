@@ -1,0 +1,346 @@
+{
+  "patient": "athenatest",
+  "document": "athenatest",
+  "folder": "NurseDx",
+  "subfolder": "Athena",
+  "application": {
+    "url": "https://demo-docknow.onymos.net/"
+  },
+  "sections": [
+    {
+      "id": "section-sections",
+      "name": "Sections"
+    },
+    {
+      "id": "section-summary",
+      "name": "Summary"
+    },
+    {
+      "id": "section-order",
+      "name": "Order"
+    },
+    {
+      "id": "section-patient-information",
+      "name": "Patient Information"
+    },
+    {
+      "id": "section-billing-information",
+      "name": "Billing Information"
+    },
+    {
+      "id": "section-other",
+      "name": "Other"
+    }
+  ],
+  "preAnalysis": {
+    "fields": [
+      {
+        "id": "labOrderDate",
+        "label": "Lab Order Date",
+        "section": "Order",
+        "selector": "#labOrderDate",
+        "expected": "09/16/2025",
+        "postAnalysis": {
+          "expected": "09/16/2025",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "lab",
+        "label": "Lab",
+        "section": "Order",
+        "selector": "#lab",
+        "expected": "NURSEDX LAB SERVICES",
+        "postAnalysis": {
+          "expected": "NURSEDX LAB SERVICES",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "nurseDXLabServicesAddress",
+        "label": "Lab Address",
+        "section": "Order",
+        "selector": "#nurseDXLabServicesAddress",
+        "expected": "6392 MCLEOD DR STE 9 LAS VEGAS, CA 89120",
+        "postAnalysis": {
+          "expected": "6392 MCLEOD DR STE 9 LAS VEGAS, CA 89120",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "labPhone",
+        "label": "Lab Phone",
+        "section": "Order",
+        "selector": "#labPhone",
+        "expected": "+17024442427",
+        "postAnalysis": {
+          "expected": "+17024442427",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "labFax",
+        "label": "Lab Fax",
+        "section": "Order",
+        "selector": "#labFax",
+        "expected": "+17024442467",
+        "postAnalysis": {
+          "expected": "+17024442467",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "orderingProvider",
+        "label": "Ordering Provider",
+        "section": "Order",
+        "selector": "#orderingProvider",
+        "expected": "MARY GESSNER-PETERSON, DO Main Office",
+        "postAnalysis": {
+          "expected": "MARY GESSNER-PETERSON, DO Main Office",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "orderingPhysicianAddress",
+        "label": "Ordering Provider Address",
+        "section": "Order",
+        "selector": "#orderingPhysicianAddress",
+        "expected": "1832 Alpine Blvd Suite B ALPINE, CA 91901-3876",
+        "postAnalysis": {
+          "expected": "1832 Alpine Blvd Suite B ALPINE, CA 91901-3876",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "orderingProviderPhone",
+        "label": "Ordering Provider Phone",
+        "section": "Order",
+        "selector": "#orderingProviderPhone",
+        "expected": "+16193264445",
+        "postAnalysis": {
+          "expected": "+16193264445",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "orderingProviderFax",
+        "label": "Ordering Provider Fax",
+        "section": "Order",
+        "selector": "#orderingProviderFax",
+        "expected": "+16197221721",
+        "postAnalysis": {
+          "expected": "+16197221721",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "patientName",
+        "label": "Patient Name",
+        "section": "Patient Information",
+        "selector": "#patientName",
+        "expected": "SMITH, JOANNA M",
+        "postAnalysis": {
+          "expected": "SMITH, JOANNA M",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "patientID",
+        "label": "Patient ID",
+        "section": "Patient Information",
+        "selector": "#patientID",
+        "expected": "24059",
+        "postAnalysis": {
+          "expected": "24059",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "patientSex",
+        "label": "Sex",
+        "section": "Patient Information",
+        "selector": "#patientSex",
+        "expected": "F",
+        "postAnalysis": {
+          "expected": "F",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "patientSexDOBAgeDOB",
+        "label": "DOB",
+        "section": "Patient Information",
+        "selector": "#patientSexDOBAgeDOB",
+        "expected": "11/16/1959",
+        "postAnalysis": {
+          "expected": "11/16/1959",
+          "expectedCount": 1,
+          "expectedValues": [
+            "11/16/1959"
+          ]
+        }
+      },
+      {
+        "id": "patientAddress",
+        "label": "Address",
+        "section": "Patient Information",
+        "selector": "#patientAddress",
+        "expected": "8712 N MAGNOLIA AVE SPC 166 SANTEE, CA 92071-4547",
+        "postAnalysis": {
+          "expected": "8712 N MAGNOLIA AVE SPC 166 SANTEE, CA 92071-4547",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "patientPhone",
+        "label": "Phone",
+        "section": "Patient Information",
+        "selector": "#patientPhone",
+        "expected": "+16198890000",
+        "postAnalysis": {
+          "expected": "+16198890000",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "primaryInsurance",
+        "label": "Primary Insurance",
+        "section": "Billing Information",
+        "selector": "#primaryInsurance",
+        "expected": "MEDICARE-CA SOUTHERN (MEDICARE)",
+        "postAnalysis": {
+          "expected": "MEDICARE-CA SOUTHERN (MEDICARE)",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "primaryInsurancePolicyID",
+        "label": "ID",
+        "section": "Billing Information",
+        "selector": "#primaryInsurancePolicyID",
+        "expected": "1Y13Y12YY00",
+        "postAnalysis": {
+          "expected": "1Y13Y12YY00",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "primaryInsurancePolicyHolder",
+        "label": "Policy Holder",
+        "section": "Billing Information",
+        "selector": "#primaryInsurancePolicyHolder",
+        "expected": "SMITH, JOANNA. M",
+        "postAnalysis": {
+          "expected": "SMITH, JOANNA. M",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "secondaryInsurance",
+        "label": "Secondary Insurance",
+        "section": "Billing Information",
+        "selector": "#secondaryInsurance",
+        "expected": "Molina Healthcare of CA (Medicaid Replacement - HMO)",
+        "postAnalysis": {
+          "expected": "Molina Healthcare of CA (Medicaid Replacement - HMO)",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "secondaryInsurancePolicyID",
+        "label": "ID",
+        "section": "Billing Information",
+        "selector": "#secondaryInsurancePolicyID",
+        "expected": "123456789",
+        "postAnalysis": {
+          "expected": "123456789",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "secondaryInsuranceGroup",
+        "label": "Group",
+        "section": "Billing Information",
+        "selector": "#secondaryInsuranceGroup",
+        "expected": "HTP123456789",
+        "postAnalysis": {
+          "expected": "HTP123456789",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "secondaryInsurancePolicyHolder",
+        "label": "Policy Holder",
+        "section": "Billing Information",
+        "selector": "#secondaryInsurancePolicyHolder",
+        "expected": "SMITH, JOANNA M",
+        "postAnalysis": {
+          "expected": "SMITH, JOANNA M",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "drawnBy",
+        "label": "Drawn by:",
+        "section": "Other",
+        "selector": "#drawnBy",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "datetimeDrawn",
+        "label": "Date/Time Drawn:",
+        "section": "Other",
+        "selector": "#datetimeDrawn",
+        "expected": "",
+        "expectedBlank": true,
+        "postAnalysis": {
+          "expected": "",
+          "expectedCount": 0,
+          "expectedValues": []
+        }
+      },
+      {
+        "id": "orderingProviderSignature",
+        "label": "Ordering Provider Signature",
+        "section": "Other",
+        "selector": "#orderingProviderSignature",
+        "expected": "SIGNED",
+        "postAnalysis": {
+          "expected": "SIGNED",
+          "expectedCount": 2,
+          "expectedValues": [
+            "SIGNED",
+            "UNSIGNED"
+          ]
+        }
+      }
+    ]
+  }
+}

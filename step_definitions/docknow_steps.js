@@ -15,7 +15,7 @@ const baseURL = process.env.BASE_URL || 'https://demo-docknow.onymos.net/';
 const email = process.env.LOGIN_EMAIL || 'mousika.ganesan@piquota.com';
 const password = process.env.LOGIN_PASSWORD || '2003@Trichy';
 const authFile = path.resolve(__dirname, '../auth.json');
-const refDataPath = path.resolve(__dirname, '../data/maddie_johnson_reference.json');
+const refDataPath = path.resolve(__dirname, '../data/north_valley_medical_center/maddie_johnson_reference.json');
 
 // Load reference data
 const referenceData = JSON.parse(fs.readFileSync(refDataPath, 'utf-8'));
