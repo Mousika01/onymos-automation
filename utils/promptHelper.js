@@ -66,8 +66,27 @@ async function promptLiveSelection(title, items, allowAll = false) {
   return [matched];
 }
 
+async function promptAnalysisMode(patientName) {
+  console.log('\n============================================================');
+  console.log(`  Select Analysis Mode for "${patientName}"`);
+  console.log('============================================================');
+  console.log('  1. Pre-Analysis Only');
+  console.log('  2. Post-Analysis Only (Magic Pen)  [~6-7 mins]');
+  console.log('  3. Both (Pre-Analysis + Post-Analysis)  [~6-7 mins]');
+  console.log('------------------------------------------------------------');
+  console.log('  Note: Post-Analysis may take 6 to 7 minutes to complete');
+  console.log('        depending on the number of fields and sections.');
+  console.log('============================================================');
+
+  const answer = (await askTerminal('\nEnter option [1, 2, or 3] (default 3): ')).toLowerCase();
+  if (answer === '1' || answer === 'pre') return 'pre';
+  if (answer === '2' || answer === 'post') return 'post';
+  return 'both';
+}
+
 module.exports = {
   askTerminal,
   promptPatientSelection,
   promptLiveSelection,
+  promptAnalysisMode,
 };

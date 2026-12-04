@@ -20,7 +20,10 @@ async function launchBrowser({ headless = false, slowMo = 300 } = {}) {
       channel: 'msedge',
       headless,
       slowMo,
-      args,
+      args: [
+        ...args,
+        '--disable-features=msImplicitSignin,msEdgeIdentitySignIn',
+      ],
     });
   } catch (_) {
     return await chromium.launch({

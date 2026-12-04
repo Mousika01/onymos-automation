@@ -20,7 +20,7 @@ class DigitizedFormPage extends BasePage {
 
     for (const sec of sections) {
       const secLocator = this.page.locator(`text="${sec.name}"`).or(this.page.locator(`:text("${sec.name}")`)).first();
-      await secLocator.scrollIntoViewIfNeeded().catch(() => { });
+      await secLocator.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => { });
       const isVisible = await secLocator.isVisible({ timeout: 5000 }).catch(() => false);
 
       results.push({
@@ -63,7 +63,7 @@ class DigitizedFormPage extends BasePage {
     const isExpectedCheckbox = fieldInfo.type === 'checkbox';
     const isUsableMatch = async (loc, timeoutMs) => {
       if ((await loc.count().catch(() => 0)) === 0) return false;
-      await loc.scrollIntoViewIfNeeded().catch(() => {});
+      await loc.scrollIntoViewIfNeeded({ timeout: timeoutMs }).catch(() => {});
       if (!(await loc.isVisible({ timeout: timeoutMs }).catch(() => false))) return false;
       if (!isExpectedCheckbox) {
         const t = await loc.getAttribute('type').catch(() => '');
@@ -166,7 +166,7 @@ class DigitizedFormPage extends BasePage {
       let isChecked = false;
 
       if (isVisible) {
-        await inputLocator.scrollIntoViewIfNeeded().catch(() => { });
+        await inputLocator.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => { });
         const tag = await inputLocator.evaluate(el => el.tagName.toLowerCase()).catch(() => '');
         const type = await inputLocator.getAttribute('type').catch(() => '');
         isCheckbox = type === 'checkbox' || type === 'radio' || field.type === 'checkbox';
@@ -248,6 +248,28 @@ class DigitizedFormPage extends BasePage {
     }
 
     return results;
+  }
+
+  /**
+   * Check whether the Magic Pen / Magic Wand button is present and enabled on the Digitized Form.
+   */
+  async hasMagicPen(timeoutMs = 3000) {
+    const specificSelector = [
+      'button:has([data-testid="AutoFixNormalOutlinedIcon"])',
+      '[data-testid="AutoFixNormalOutlinedIcon"]',
+      'button:has(svg[data-testid*="AutoFix"])',
+      'button:has-text("Check Prior Auth") + button',
+    ].join(', ');
+
+    const btn = this.page.locator(specificSelector).first();
+    if (await btn.isVisible({ timeout: timeoutMs }).catch(() => false)) {
+      if (await btn.isEnabled().catch(() => true)) return true;
+    }
+
+    return await this.page.evaluate(() => {
+      const svg = document.querySelector('[data-testid*="AutoFix"], [data-testid*="Magic"], [data-testid*="Pen"]');
+      return Boolean(svg);
+    }).catch(() => false);
   }
 
   /**

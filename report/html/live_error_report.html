@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocKnow Verification Report — Live Patient</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --pass-bg: #ecfdf5;
+      --pass-border: #86efac;
+      --pass-text: #15803d;
+      --fail-bg: #fef2f2;
+      --fail-border: #fca5a5;
+      --fail-text: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .header h1 { margin: 0 0 6px 0; font-size: 22px; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .kpi-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-value { font-size: 26px; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { font-size: 13px; margin-top: 4px; }
+    .pass-text { color: var(--pass-text); font-weight: 600; }
+    .fail-text { color: var(--fail-text); font-weight: 600; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-lg { padding: 8px 16px; font-size: 14px; }
+    .badge-pass { background: var(--pass-bg); color: var(--pass-text); border: 1px solid var(--pass-border); }
+    .badge-fail { background: var(--fail-bg); color: var(--fail-text); border: 1px solid var(--fail-border); }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #filter-all:checked ~ .toolbar label[for="filter-all"],
+    #filter-fail:checked ~ .toolbar label[for="filter-fail"],
+    #filter-pass:checked ~ .toolbar label[for="filter-pass"] {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    #filter-fail:checked ~ .report-sections .filter-item[data-status="pass"],
+    #filter-pass:checked ~ .report-sections .filter-item[data-status="fail"] {
+      display: none !important;
+    }
+    #filter-fail:checked ~ .report-sections .form-sections-card[data-has-fail="false"] {
+      display: none !important;
+    }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    .section-card h2 { margin: 0 0 14px 0; font-size: 17px; }
+    .section-group { margin-bottom: 22px; }
+    .section-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-group-header h3 { margin: 0; font-size: 15px; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; font-size: 12px; text-transform: uppercase; color: #334155; }
+    tr.row-pass { background: #ffffff; }
+    tr.row-fail { background: var(--fail-bg); }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+    .sub-id { font-size: 11px; color: var(--muted); }
+    .reason-text { color: var(--fail-text); font-size: 12px; font-weight: 500; }
+    .alert-chip { margin-top: 4px; font-size: 11px; color: #b45309; background: #fef3c7; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+    .post-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card-pass { border-left: 5px solid #16a34a; background: #fafffc; }
+    .card-fail { border-left: 5px solid #dc2626; background: var(--fail-bg); }
+    .post-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+    .index-chip { background: #e2e8f0; padding: 2px 7px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-right: 6px; }
+    .post-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .metric-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 13px;
+    }
+    .metric-pass { border-color: var(--pass-border); }
+    .metric-fail { border-color: var(--fail-border); background: #fff5f5; }
+    .metric-label { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .mini-table th, .mini-table td { padding: 6px 10px; font-size: 12px; }
+    .reason-banner {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #fee2e2;
+      color: var(--fail-text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    details summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+    .terminal-log {
+      margin-top: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 8px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12px;
+      max-height: 450px;
+      overflow: auto;
+    }
+    .log-line { white-space: pre-wrap; }
+    .log-pass { color: #4ade80; font-weight: 600; }
+    .log-fail { color: #f87171; font-weight: 700; }
+    .log-head { color: #38bdf8; font-weight: 600; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>DocKnow Verification Report — Live Patient</h1>
+        <div class="meta">
+          Document: <strong>Live Patient</strong> &nbsp;|&nbsp;
+          Folder: <strong>North Valley Medical Center</strong> &nbsp;|&nbsp;
+          Generated: 2026-12-04T13:50:42.011Z
+        </div>
+      </div>
+      <div>
+        <span class="badge badge-lg badge-fail">❌ 0 FAILED</span>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="kpi">
+        <div class="kpi-title">Overall Result</div>
+        <div class="kpi-value fail-text">0 / 0</div>
+        <div class="kpi-sub"><span class="pass-text">✅ 0 Passed</span> &nbsp; <span class="fail-text">❌ 0 Failed</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-title">Pre-Analysis Fields</div>
+        <div class="kpi-value">0</div>
+        <div class="kpi-sub"><span class="pass-text">✅ 0 Passed</span> &nbsp; <span class="fail-text">❌ 0 Failed</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-title">Post-Analysis (Magic Wand)</div>
+        <div class="kpi-value">0</div>
+        <div class="kpi-sub"><span class="pass-text">✅ 0 Passed</span> &nbsp; <span class="fail-text">❌ 0 Failed</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-title">Form Sections Loaded</div>
+        <div class="kpi-value">0 / 0</div>
+        <div class="kpi-sub">Supporting Docs Detected: <strong>0</strong></div>
+      </div>
+    </div>
+
+    <input class="filter-radio" type="radio" name="report-filter" id="filter-all" checked onchange="syncFilterGroups()" />
+    <input class="filter-radio" type="radio" name="report-filter" id="filter-fail" onchange="syncFilterGroups()" />
+    <input class="filter-radio" type="radio" name="report-filter" id="filter-pass" onchange="syncFilterGroups()" />
+
+    <div class="toolbar">
+      <strong>Filter Results:</strong>
+      <label class="btn" for="filter-all">All (0)</label>
+      <label class="btn" for="filter-fail">❌ Failed Only (0)</label>
+      <label class="btn" for="filter-pass">✅ Passed Only (0)</label>
+    </div>
+
+    <div class="report-sections">
+      
+
+      
+
+      
+    </div>
+
+    
+    <div class="section-card">
+      <details>
+        <summary>Full Execution Log (6 lines — Pass/Fail highlighted)</summary>
+        <div class="terminal-log"><div class="log-line log-head">=================================================================</div>
+<div class="log-line">  [SITE DOWN] DocKnow site is currently down or unreachable.</div>
+<div class="log-line">  Patient : Live Patient</div>
+<div class="log-line">  URL     : https://demo-docknow.onymos.net/</div>
+<div class="log-line">  Reason  : Page or element took too long to respond on the live site while testing &quot;Live Patient&quot; (URL: https://demo-docknow.onymos.net/).</div>
+<div class="log-line log-head">=================================================================</div></div>
+      </details>
+    </div>
+  </div>
+
+  <script>
+    function syncFilterGroups() {
+      const mode = document.getElementById('filter-fail').checked
+        ? 'fail'
+        : (document.getElementById('filter-pass').checked ? 'pass' : 'all');
+
+      document.querySelectorAll('.section-group').forEach(group => {
+        const items = group.querySelectorAll('.filter-item');
+        const visibleCount = Array.from(items).filter(el => {
+          return mode === 'all' || el.getAttribute('data-status') === mode;
+        }).length;
+        group.classList.toggle('hidden', visibleCount === 0);
+      });
+
+      document.querySelectorAll('.filterable-card').forEach(card => {
+        const visibleGroups = card.querySelectorAll('.section-group:not(.hidden)').length;
+        card.classList.toggle('hidden', visibleGroups === 0);
+      });
+    }
+  </script>
+</body>
+</html>

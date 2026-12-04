@@ -7,18 +7,12 @@
     "start": "node scripts/run_verification.js",
     "live": "node scripts/run_verification.js --live",
     "test:post": "node scripts/run_verification.js --post-only",
-    "test:post:maddie": "node scripts/run_verification.js maddie --post-only",
-    "test": "cucumber-js",
-    "test:maddie": "cucumber-js features/docknow_maddie_johnson.feature",
-    "test:casey": "cucumber-js features/docknow_casey_fossum.feature",
-    "report": "start cucumber-report.html"
+    "test:post:maddie": "node scripts/run_verification.js maddie --post-only"
   },
   "keywords": [
     "playwright",
     "automation",
-    "docknow",
-    "cucumber",
-    "bdd"
+    "docknow"
   ],
   "author": "",
   "license": "ISC",
@@ -28,7 +22,6 @@
     "playwright": "^1.65.1"
   },
   "devDependencies": {
-    "@cucumber/cucumber": "^11.2.0",
     "@playwright/test": "^1.50.0"
   }
 }

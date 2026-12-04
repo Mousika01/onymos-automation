@@ -20,7 +20,7 @@ const DigitizedFormPage = require('../pages/DigitizedFormPage');
 const { launchBrowser, createContextAndPage, openHtmlInBrowser } = require('../utils/browserHelper');
 const { DEFAULT_SECTIONS, slugifyName, getAvailablePatients, resolvePatientList, findMatchingReference, saveDraftReference } = require('../utils/referenceHelper');
 const { savePatientReports, buildSummaryRow, printPatientSummary, isLikelySiteDown, formatFriendlyError } = require('../utils/reportHelper');
-const { askTerminal, promptPatientSelection, promptLiveSelection } = require('../utils/promptHelper');
+const { askTerminal, promptPatientSelection, promptLiveSelection, promptAnalysisMode } = require('../utils/promptHelper');
 
 require('dotenv').config();
 
@@ -63,7 +63,29 @@ async function openFolderPath(docCenterPage, folderName, subfolder) {
   }
 }
 
-async function verifyPatient(page, patientConfig, isFirstPatient) {
+async function resolveAnalysisMode(digitizedFormPage, patientName, isPostOnly, allowPost = true, promptUser = true) {
+  if (isPostOnly) {
+    return { runPre: false, runPost: allowPost };
+  }
+  if (!allowPost) {
+    return { runPre: true, runPost: false };
+  }
+  const magicPenAvailable = await digitizedFormPage.hasMagicPen();
+  if (!magicPenAvailable) {
+    console.log('\n[MODE] Magic Pen is not available on this form — running Pre-Analysis only.');
+    return { runPre: true, runPost: false };
+  }
+  if (!promptUser) {
+    return { runPre: true, runPost: true };
+  }
+  const mode = await promptAnalysisMode(patientName);
+  return {
+    runPre: mode === 'pre' || mode === 'both',
+    runPost: mode === 'post' || mode === 'both',
+  };
+}
+
+async function verifyPatient(page, patientConfig, isFirstPatient, promptUser = false) {
   const { fileName, filePath, reportPath, htmlReportPath } = patientConfig;
   const ref = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 
@@ -97,7 +119,7 @@ async function verifyPatient(page, patientConfig, isFirstPatient) {
     if (isFirstPatient) {
       console.log('[STEP 1] Navigating to portal & validating login session...');
       await loginPage.navigateTo(ref.application.url);
-      await loginPage.loginWithMicrosoft(process.env.LOGIN_EMAIL || 'mousika.ganesan@piquota.com', process.env.LOGIN_PASSWORD || '2003@Trichy', authFile);
+      await loginPage.loginWithMicrosoft();
     } else {
       console.log('[STEP 1] Returning to Document Center for next patient...');
       await loginPage.navigateTo(ref.application.url);
@@ -121,17 +143,26 @@ async function verifyPatient(page, patientConfig, isFirstPatient) {
       sectionResults = await digitizedFormPage.validateSections(ref.sections);
     }
 
+    const { runPre, runPost } = await resolveAnalysisMode(
+      digitizedFormPage,
+      ref.patient,
+      isPostOnly,
+      postFieldsToVerify.length > 0,
+      promptUser
+    );
+
     let preResults = [];
-    if (!isPostOnly) {
+    if (runPre) {
       console.log('\n[STEP 6] Validating Pre-Analysis Form Fields...');
       preResults = await digitizedFormPage.validatePreAnalysisFields(ref.preAnalysis.fields);
     } else {
-      console.log('\n[PRE-ANALYSIS SKIPPED] Running in Post-Analysis Only Mode (--post-only).');
+      console.log('\n[PRE-ANALYSIS SKIPPED] Running in Post-Analysis Only Mode.');
     }
 
     let postResults = { totalSupportingDocs: 0, fieldResults: [] };
-    if (postFieldsToVerify.length > 0) {
+    if (runPost) {
       console.log('\n[STEP 7] Executing Magic Pen & Post-Analysis validation...');
+      console.log('[INFO] Post-Analysis may take 6 to 7 minutes depending on the form fields and sections. Please wait...');
       const penClicked = await digitizedFormPage.clickMagicPen();
       if (penClicked) {
         postResults = await digitizedFormPage.validatePostAnalysisFields(postFieldsToVerify);
@@ -139,7 +170,10 @@ async function verifyPatient(page, patientConfig, isFirstPatient) {
         console.log('[POST-ANALYSIS SKIPPED] Magic Pen is not available on this document.');
       }
     } else {
-      console.log('\n[POST-ANALYSIS SKIPPED] Reference data contains Pre-Analysis only.');
+      const reason = postFieldsToVerify.length === 0
+        ? 'Reference data contains Pre-Analysis only.'
+        : 'Skipped by selected analysis mode.';
+      console.log(`\n[POST-ANALYSIS SKIPPED] ${reason}`);
     }
 
     const folderSlugParts = [folderName, ...String(ref.subfolder || '').split(/\s*[>/]\s*/).filter(Boolean)].map(slugifyName);
@@ -174,7 +208,7 @@ async function verifyLivePatient(page, folderPathInput, patientName, alreadyInFo
   const matchedRef = findMatchingReference(availablePatients, folderName, subfolderParts, patientName);
   if (matchedRef) {
     console.log(`\n[LIVE -> REFERENCE MATCH] Using saved reference file: ${matchedRef.fileName}`);
-    return verifyPatient(page, matchedRef, false);
+    return verifyPatient(page, matchedRef, false, true);
   }
 
   const folderSlugParts = folderPathParts.map(slugifyName);
@@ -232,24 +266,30 @@ async function verifyLivePatient(page, folderPathInput, patientName, alreadyInFo
     }
 
     const isPostOnly = process.argv.includes('--post-only') || process.env.POST_ONLY === 'true';
+    const { runPre, runPost } = await resolveAnalysisMode(digitizedFormPage, patientName, isPostOnly, true, true);
     const discoveredPreFields = await digitizedFormPage.discoverLivePreFields(sectionResults);
 
     let preResults = [];
-    if (!isPostOnly) {
+    if (runPre) {
       console.log(`\n[STEP 6] Validating Pre-Analysis Form Fields (${discoveredPreFields.length} discovered)...`);
       preResults = await digitizedFormPage.validatePreAnalysisFields(discoveredPreFields);
     } else {
-      console.log('\n[PRE-ANALYSIS SKIPPED] Running in Post-Analysis Only Mode (--post-only).');
+      console.log('\n[PRE-ANALYSIS SKIPPED] Running in Post-Analysis Only Mode.');
     }
 
     let postResults = { totalSupportingDocs: 0, fieldResults: [] };
     let discoveredPostFields = [];
-    console.log('\n[STEP 7] Checking Magic Pen & Post-Analysis validation...');
-    if (await digitizedFormPage.clickMagicPen()) {
-      discoveredPostFields = await digitizedFormPage.discoverLivePostFields(discoveredPreFields);
-      postResults = await digitizedFormPage.validatePostAnalysisFields(discoveredPostFields);
+    if (runPost) {
+      console.log('\n[STEP 7] Checking Magic Pen & Post-Analysis validation...');
+      console.log('[INFO] Post-Analysis may take 6 to 7 minutes depending on the form fields and sections. Please wait...');
+      if (await digitizedFormPage.clickMagicPen()) {
+        discoveredPostFields = await digitizedFormPage.discoverLivePostFields(discoveredPreFields);
+        postResults = await digitizedFormPage.validatePostAnalysisFields(discoveredPostFields);
+      } else {
+        console.log('[POST-ANALYSIS SKIPPED] Magic Pen is not available on this document.');
+      }
     } else {
-      console.log('[POST-ANALYSIS SKIPPED] Magic Pen is not available on this document.');
+      console.log('\n[POST-ANALYSIS SKIPPED] Skipped by selected analysis mode (Pre-Analysis Only).');
     }
 
     const generatedRefPath = saveDraftReference(dataDir, folderPathParts, patientName, sectionResults, discoveredPreFields, discoveredPostFields);
@@ -282,7 +322,7 @@ async function runLiveExplorer(page, availablePatients, state) {
 
   console.log('[STEP 1] Navigating to portal & validating login session...');
   await loginPage.navigateTo(APP_URL);
-  await loginPage.loginWithMicrosoft(process.env.LOGIN_EMAIL || 'mousika.ganesan@piquota.com', process.env.LOGIN_PASSWORD || '2003@Trichy', authFile);
+  await loginPage.loginWithMicrosoft();
 
   const liveFolders = await settingsPage.getAvailableFolders();
   if (!liveFolders || liveFolders.length === 0) {
@@ -409,10 +449,10 @@ async function runLiveExplorer(page, availablePatients, state) {
 
   const browser = await launchBrowser({
     headless: process.env.HEADED === 'false',
-    slowMo: Number(process.env.SLOW_MO) || 300,
+    slowMo: process.env.SLOW_MO !== undefined ? Number(process.env.SLOW_MO) : 50,
   });
-  const { page, hasAuth } = await createContextAndPage(browser, authFile, 60000);
-  console.log(`[AUTH] Checking auth.json session: ${hasAuth ? 'Active session available' : 'Will authenticate'}`);
+  const { page } = await createContextAndPage(browser, null, 60000);
+  console.log('[AUTH] Fresh browser session — manual Microsoft sign-in required.');
 
   const state = {
     pipelineResults: [],

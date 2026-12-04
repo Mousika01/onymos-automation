@@ -499,17 +499,6 @@
         }
       },
       {
-        "id": "field_33",
-        "label": "Validate",
-        "section": "Primary Insurance Information",
-        "selector": "label:has-text('Validate') input, [name='field_33'], [name=''], #validate",
-        "expected": "unchecked",
-        "type": "checkbox",
-        "postAnalysis": {
-          "expected": "unchecked"
-        }
-      },
-      {
         "id": "policyHoldersFirstName",
         "label": "Policy Holder's First Name *",
         "section": "Primary Insurance Information",

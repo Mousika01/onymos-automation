@@ -14,11 +14,11 @@ class LoginPage extends BasePage {
   }
 
   async navigateTo(url) {
-    await this.page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await this.page.goto(url, { waitUntil: 'load', timeout: 120000 });
     await this.page.waitForTimeout(2000);
   }
 
-  async loginWithMicrosoft(email, password, authFilePath = null) {
+  async loginWithMicrosoft() {
     const currentUrl = this.page.url();
     console.log(`[LOGIN] Current URL: ${currentUrl}`);
 
@@ -30,47 +30,38 @@ class LoginPage extends BasePage {
       return;
     }
 
-    if (!isMicrosoftPage) {
-      const hasSignInBtn = await this.microsoftLoginButton.first().isVisible({ timeout: 3000 }).catch(() => false);
-      if (hasSignInBtn) {
-        console.log('[LOGIN] Clicking Microsoft Sign-In button...');
-        await this.microsoftLoginButton.first().click();
-        await this.page.waitForTimeout(2000);
-      } else {
-        console.log('[LOGIN] DocKnow page loaded successfully.');
-        return;
+    console.log('\n' + '-'.repeat(60));
+    console.log('[LOGIN] Manual sign-in required.');
+    console.log('[LOGIN] Please sign in with Microsoft in the browser (email, password, and MFA/Authenticator).');
+    console.log('[LOGIN] Automation will start automatically once the DocKnow dashboard loads...');
+    console.log('-'.repeat(60) + '\n');
+
+    const deadline = Date.now() + 600000;
+    while (Date.now() < deadline) {
+      const remaining = Math.max(1000, deadline - Date.now());
+      try {
+        await this.page.waitForFunction(() => {
+          if (!document.body) return false;
+          const isDocKnow = window.location.hostname.includes('demo-docknow.onymos.net');
+          const text = document.body.innerText || '';
+          const isNotLogin = !text.includes('Sign in to your account');
+          const hasDashboard = text.includes('Document Center') ||
+                               text.includes('Create New') ||
+                               text.includes('Metrics Dashboard');
+          return isDocKnow && isNotLogin && hasDashboard;
+        }, null, { timeout: remaining, polling: 1000 });
+        break;
+      } catch (err) {
+        const msg = err && err.message ? err.message : '';
+        if (msg.includes('Execution context was destroyed') || msg.includes('Cannot find context')) {
+          continue;
+        }
+        throw err;
       }
     }
 
-    console.log('[LOGIN] Entering Microsoft credentials...');
-
-    try {
-      await this.emailInput.waitFor({ state: 'visible', timeout: 15000 });
-      await this.emailInput.fill(email);
-      await this.nextButton.click();
-      await this.page.waitForTimeout(1000);
-    } catch {}
-
-    try {
-      await this.passwordInput.waitFor({ state: 'visible', timeout: 15000 });
-      await this.passwordInput.fill(password);
-      await this.signInButton.click();
-      await this.page.waitForTimeout(1000);
-    } catch {}
-
-    try {
-      if (await this.staySignedInYesButton.first().isVisible({ timeout: 6000 }).catch(() => false)) {
-        await this.staySignedInYesButton.first().click();
-      }
-    } catch {}
-
-    await this.dashboardIndicator.first().waitFor({ state: 'visible', timeout: 120000 });
+    await this.page.waitForTimeout(4000);
     console.log('[LOGIN] Microsoft authentication successful!');
-
-    if (authFilePath) {
-      await this.page.context().storageState({ path: authFilePath });
-      console.log(`[LOGIN] Saved session to: ${authFilePath}`);
-    }
   }
 }
 

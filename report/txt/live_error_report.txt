@@ -1,0 +1,6 @@
+=================================================================
+  [SITE DOWN] DocKnow site is currently down or unreachable.
+  Patient : Live Patient
+  URL     : https://demo-docknow.onymos.net/
+  Reason  : Page or element took too long to respond on the live site while testing "Live Patient" (URL: https://demo-docknow.onymos.net/).
+=================================================================

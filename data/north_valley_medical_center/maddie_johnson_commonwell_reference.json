@@ -1650,17 +1650,6 @@
         }
       },
       {
-        "id": "field_33",
-        "label": "Validate",
-        "section": "Primary Insurance Information",
-        "selector": "label:has-text('Validate') input, [name='field_33'], [name=''], #validate",
-        "expected": "unchecked",
-        "type": "checkbox",
-        "postAnalysis": {
-          "expected": "unchecked"
-        }
-      },
-      {
         "id": "history_row1_relationship",
         "label": "Family History Row 1 - Relationship",
         "section": "History",

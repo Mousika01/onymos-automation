@@ -6,16 +6,15 @@
 [CONFIG] Patient Target : Emily Johnson - 03.14.1982
 [CONFIG] Document       : Emily Johnson - 03.14.1982
 [CONFIG] Folder         : North Valley Medical Center
-[CONFIG] Pre-Analysis   : 160 active fields (0 temporarily commented out)
+[CONFIG] Pre-Analysis   : 159 active fields (0 temporarily commented out)
 [CONFIG] Post-Analysis  : None (Pre-Analysis only mode)
 ======================================================================
 
-[STEP 1] Navigating to portal & validating login session...
-[LOGIN] Current URL: https://demo-docknow.onymos.net/
-[LOGIN] DocKnow page loaded successfully.
+[STEP 1] Returning to Document Center for next patient...
 
 [STEP 2] Locating folder and patient document...
 [SETTINGS] Checking and pinning folder: "North Valley Medical Center"
+[SETTINGS] "North Valley Medical Center" is already pinned.
 [SETTINGS] "North Valley Medical Center" is confirmed pinned.
 [DOC CENTER] Opening folder: "North Valley Medical Center"
 
@@ -124,10 +123,10 @@
      Expected : "Springfield Oncology Cts"
      Actual   : "Springfield Oncology Cts"
      Status   : PASS
-  3. Field: "NPI #" (ID: #npi) [PASS]
+  3. Field: "NPI #" (ID: #npi) [FAIL]
      Expected : "215"
-     Actual   : "215"
-     Status   : PASS
+     Actual   : "896215"
+     Status   : FAIL — Value mismatch: Expected "215", but found "896215" (UC05)
   4. Field: "Account #" (ID: #account) [PASS]
      Expected : "ACCT- 921"
      Actual   : "ACCT- 921"
@@ -596,95 +595,83 @@
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-
-=================================================================
-  SECTION: PRIMARY INSURANCE INFORMATION
-=================================================================
-  1. Field: "Validate" (ID: #field_33) [PASS]
-     Expected : "unchecked"
-     Actual   : "unchecked"
-     Status   : PASS
-
-=================================================================
-  SECTION: HISTORY
-=================================================================
-  1. Field: "Family History Row 1 - Relationship" (ID: #history_row1_relationship) [PASS]
+  3. Field: "Family History Row 1 - Relationship" (ID: #history_row1_relationship) [PASS]
      Expected : "Mother"
      Actual   : "Mother"
      Status   : PASS
-  2. Field: "Family History Row 1 - Maternal" (ID: #history_row1_maternal) [PASS]
+  4. Field: "Family History Row 1 - Maternal" (ID: #history_row1_maternal) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  3. Field: "Family History Row 1 - Paternal" (ID: #history_row1_paternal) [PASS]
+  5. Field: "Family History Row 1 - Paternal" (ID: #history_row1_paternal) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  4. Field: "Family History Row 1 - Age at Diagnosis" (ID: #history_row1_age) [PASS]
+  6. Field: "Family History Row 1 - Age at Diagnosis" (ID: #history_row1_age) [PASS]
      Expected : "52"
      Actual   : "52"
      Status   : PASS
-  5. Field: "Family History Row 1 - Relevant Details" (ID: #history_row1_details) [PASS]
+  7. Field: "Family History Row 1 - Relevant Details" (ID: #history_row1_details) [PASS]
      Expected : "Ovarian Cancer, Stage 111"
      Actual   : "Ovarian Cancer, Stage 111"
      Status   : PASS
-  6. Field: "Family History Row 2 - Relationship" (ID: #history_row2_relationship) [PASS]
+  8. Field: "Family History Row 2 - Relationship" (ID: #history_row2_relationship) [PASS]
      Expected : "Father"
      Actual   : "Father"
      Status   : PASS
-  7. Field: "Family History Row 2 - Maternal" (ID: #history_row2_maternal) [PASS]
+  9. Field: "Family History Row 2 - Maternal" (ID: #history_row2_maternal) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  8. Field: "Family History Row 2 - Paternal" (ID: #history_row2_paternal) [PASS]
+  10. Field: "Family History Row 2 - Paternal" (ID: #history_row2_paternal) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  9. Field: "Family History Row 2 - Age at Diagnosis" (ID: #history_row2_age) [PASS]
+  11. Field: "Family History Row 2 - Age at Diagnosis" (ID: #history_row2_age) [PASS]
      Expected : "60"
      Actual   : "60"
      Status   : PASS
-  10. Field: "Family History Row 2 - Relevant Details" (ID: #history_row2_details) [PASS]
+  12. Field: "Family History Row 2 - Relevant Details" (ID: #history_row2_details) [PASS]
      Expected : "Prostate Cancer"
      Actual   : "Prostate Cancer"
      Status   : PASS
-  11. Field: "Family History Row 3 - Relationship" (ID: #history_row3_relationship) [PASS]
+  13. Field: "Family History Row 3 - Relationship" (ID: #history_row3_relationship) [PASS]
      Expected : "Sister"
      Actual   : "Sister"
      Status   : PASS
-  12. Field: "Family History Row 3 - Maternal" (ID: #history_row3_maternal) [PASS]
+  14. Field: "Family History Row 3 - Maternal" (ID: #history_row3_maternal) [PASS]
      Expected : "checked"
      Actual   : "checked"
      Status   : PASS
-  13. Field: "Family History Row 3 - Paternal" (ID: #history_row3_paternal) [PASS]
+  15. Field: "Family History Row 3 - Paternal" (ID: #history_row3_paternal) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  14. Field: "Family History Row 3 - Age at Diagnosis" (ID: #history_row3_age) [PASS]
+  16. Field: "Family History Row 3 - Age at Diagnosis" (ID: #history_row3_age) [PASS]
      Expected : "38"
      Actual   : "38"
      Status   : PASS
-  15. Field: "Family History Row 3 - Relevant Details" (ID: #history_row3_details) [PASS]
+  17. Field: "Family History Row 3 - Relevant Details" (ID: #history_row3_details) [PASS]
      Expected : "Breast Cancer, BRCA1+"
      Actual   : "Breast Cancer, BRCA1+"
      Status   : PASS
-  16. Field: "Family History Row 4 - Relationship" (ID: #history_row4_relationship) [PASS]
+  18. Field: "Family History Row 4 - Relationship" (ID: #history_row4_relationship) [PASS]
      Expected : " "
      Actual   : " "
      Status   : PASS
-  17. Field: "Family History Row 4 - Maternal" (ID: #history_row4_maternal) [PASS]
+  19. Field: "Family History Row 4 - Maternal" (ID: #history_row4_maternal) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  18. Field: "Family History Row 4 - Paternal" (ID: #history_row4_paternal) [PASS]
+  20. Field: "Family History Row 4 - Paternal" (ID: #history_row4_paternal) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
      Status   : PASS
-  19. Field: "Family History Row 4 - Age at Diagnosis" (ID: #history_row4_age) [PASS]
+  21. Field: "Family History Row 4 - Age at Diagnosis" (ID: #history_row4_age) [PASS]
      Expected : " "
      Actual   : " "
      Status   : PASS
-  20. Field: "Family History Row 4 - Relevant Details" (ID: #history_row4_details) [PASS]
+  22. Field: "Family History Row 4 - Relevant Details" (ID: #history_row4_details) [PASS]
      Expected : " "
      Actual   : " "
      Status   : PASS
@@ -696,10 +683,10 @@
      Expected : "SIGNED"
      Actual   : "SIGNED"
      Status   : PASS
-  2. Field: "Provider Signature Date" (ID: #providerSignatureDate) [PASS]
+  2. Field: "Provider Signature Date" (ID: #providerSignatureDate) [FAIL]
      Expected : "31/52/025"
-     Actual   : "31/52/025"
-     Status   : PASS
+     Actual   : "03/15/2025"
+     Status   : FAIL — Value mismatch: Expected "31/52/025", but found "03/15/2025" (UC05)
   3. Field: "Validate" (ID: #validateProviderSignature) [PASS]
      Expected : "unchecked"
      Actual   : "unchecked"
@@ -746,9 +733,9 @@
 =================================================================
   PATIENT SUMMARY: EMILY JOHNSON - 03.14.1982
 =================================================================
-  Pre-Analysis  -> Checked: 160 | Passed: 160 | Failed: 0
+  Pre-Analysis  -> Checked: 159 | Passed: 157 | Failed: 2
   Post-Analysis -> Checked: 0 | Passed: 0 | Failed: 0
-  Text Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\txt\emily_johnson_report.txt
-  HTML Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\html\emily_johnson_report.html
+  Text Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\txt\north_valley_medical_center\emily_johnson_report.txt
+  HTML Report   -> C:\Users\DELL\Desktop\Onymos Automation\report\html\north_valley_medical_center\emily_johnson_report.html
 =================================================================
 

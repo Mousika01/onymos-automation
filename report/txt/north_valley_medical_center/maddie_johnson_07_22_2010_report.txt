@@ -1,0 +1,6 @@
+=================================================================
+  [STOPPED] Verification could not proceed for this document.
+  Patient : Maddie Johnson - 07.22.2010
+  URL     : https://demo-docknow.onymos.net/
+  Reason  : Browser window was closed unexpectedly while testing "Maddie Johnson - 07.22.2010".
+=================================================================

@@ -1,0 +1,6 @@
+=================================================================
+  [STOPPED] Verification could not proceed for this document.
+  Patient : Casey Fossum - 05.06.1976
+  URL     : https://demo-docknow.onymos.net/
+  Reason  : Browser window was closed unexpectedly while testing "Casey Fossum - 05.06.1976".
+=================================================================
