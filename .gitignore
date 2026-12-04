@@ -2,6 +2,7 @@
 node_modules/
 
 # Environment and sensitive credentials
+.env
 auth.json
 
 # Scratch & temporary test files
